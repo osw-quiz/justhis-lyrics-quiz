@@ -7,6 +7,10 @@
 <meta name="description" content="저스디스 본인 벌스 전용 가사 퀴즈! 쉬움·보통·어려움 3단계, 오답노트, 7단계 티어 도전.">
 <meta name="theme-color" content="#0f0f10">
 <link rel="canonical" href="https://oldsouthway.github.io/justhis-lyrics-quiz/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="저스디스 가사 퀴즈">
 <meta property="og:locale" content="ko_KR">
@@ -170,7 +174,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
   body {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     line-height: 1.5;
     background-image:
       radial-gradient(circle at 18% -10%, var(--glow1), transparent 45%),
@@ -642,26 +646,6 @@
   .ext-row input { flex: 1; min-width: 0; }
   .ext-row button { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper-2); font-size: 12px; font-weight: 800; cursor: pointer; color: var(--ink-2); }
 
-  /* 구글 폼 건의 CTA (정사각형) */
-  .form-cta {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 10px; text-align: center;
-    width: min(250px, 74vw); aspect-ratio: 1 / 1; margin: 22px auto 14px;
-    padding: 22px 18px; border-radius: 26px; text-decoration: none;
-    background: var(--accent); border: 1.5px solid var(--accent-ink); color: var(--on-accent);
-    box-shadow: 0 16px 32px -16px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.35);
-    transition: transform .12s ease, box-shadow .12s ease;
-  }
-  .form-cta:active { transform: translateY(2px) scale(.97); box-shadow: 0 8px 18px -10px rgba(0,0,0,.35); }
-  .form-cta .fc-ico { font-size: 46px; line-height: 1; flex: none; }
-  .form-cta .fc-tx { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .form-cta .fc-tx b { font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
-  .form-cta .fc-tx small { font-size: 12px; opacity: .88; line-height: 1.45; }
-  .form-cta .fc-go {
-    margin-top: 4px; padding: 6px 14px; border-radius: 999px;
-    background: rgba(255,255,255,.22); font-size: 12.5px; font-weight: 800; flex: none;
-  }
-
   /* 결과 티어 쇼케이스 */
   .tier-card {
     position: relative; overflow: hidden; border-radius: 22px; padding: 22px 18px 18px; text-align: center;
@@ -713,7 +697,7 @@
   .copy-sheet textarea {
     width: 100%; min-height: 132px; resize: vertical; padding: 11px; border-radius: 11px;
     border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 13px;
-    line-height: 1.55; user-select: text; -webkit-user-select: text; font-family: 'Pretendard', sans-serif;
+    line-height: 1.55; user-select: text; -webkit-user-select: text; font-family: 'Pretendard Variable', Pretendard, sans-serif;
   }
   .copy-sheet .row { display: flex; gap: 8px; margin-top: 8px; }
   .copy-sheet .row button {
@@ -877,6 +861,94 @@
   @media (min-width: 800px) {
     #view-home { display: block; max-width: 640px; margin: 0 auto; }
   }
+
+  /* ---------- 2026-12-13 · 익명 게시판 / 실시간 랭킹 / 크레딧 ---------- */
+  .menu-btn.wide { grid-column: 1 / -1; }
+  .sub-tools { display: flex; gap: 6px; flex-shrink: 0; }
+  .home-credit {
+    text-align: center; margin: 16px 0 2px; color: var(--muted); opacity: .8;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: .06em;
+  }
+  .sug-row2 { display: flex; gap: 8px; }
+  .sug-row2 .field { flex: 1; min-width: 0; }
+  .cat-row { display: flex; gap: 5px; flex-wrap: wrap; margin: 9px 0; }
+  .cat-chip {
+    padding: 6px 11px; border-radius: 999px; border: 1px dashed var(--line); background: transparent;
+    color: var(--ink-2); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .cat-chip.on { border-style: solid; border-color: var(--accent-ink); background: var(--accent-soft); color: var(--accent-ink); }
+  .sug-form textarea.field { min-height: 84px; }
+  .sug-send-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .sug-count { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+  .rs-btn {
+    margin-left: auto; padding: 10px 16px; border-radius: 11px; border: 1px solid var(--accent-ink);
+    background: var(--accent); color: var(--on-accent); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .rs-btn:disabled { opacity: .5; cursor: default; }
+  .rs-note { margin: 7px 0 0; font-size: 11px; color: var(--muted); line-height: 1.45; }
+  .rs-note.bad { color: var(--bad); font-weight: 700; }
+  .mini-refresh {
+    margin-left: auto; border: 1px solid var(--line); background: var(--paper); color: var(--muted);
+    border-radius: 8px; width: 26px; height: 26px; line-height: 1; font-size: 13px; cursor: pointer; flex-shrink: 0;
+  }
+  .sug-nick { font-size: 12px; font-weight: 800; color: var(--ink); }
+  .sug-head .sug-m { margin: 0 0 0 auto; }
+  .sug-kind.err { background: var(--bad-soft); color: var(--bad); }
+  .sug-kind.fix { background: var(--gold-soft); color: var(--gold); }
+  .cmt-toggle {
+    border: 1px solid var(--line); background: var(--paper-2); border-radius: 999px; padding: 5px 10px;
+    font-size: 11.5px; font-weight: 800; color: var(--ink-2); cursor: pointer;
+  }
+  .cmt-toggle.on { border-color: var(--accent-ink); color: var(--accent-ink); }
+  .cmt-empty { font-size: 11.5px; color: var(--muted); padding: 3px 0; }
+  .cmt-add input.n { flex: 0 0 70px; }
+  .sug-empty { text-align: center; color: var(--muted); font-size: 13px; line-height: 1.6; padding: 26px 8px; }
+  .sug-empty small { font-size: 11px; }
+  .retry-btn {
+    margin-top: 8px; padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--paper-2); color: var(--ink-2); font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .sug-form-link {
+    display: block; text-align: center; margin: 16px auto 0; font-size: 11px; color: var(--muted);
+    text-decoration: none; border-bottom: 1px dashed var(--line); width: fit-content; padding-bottom: 2px;
+  }
+  .rank-list { display: grid; gap: 6px; margin-top: 4px; }
+  .lb-row {
+    display: flex; align-items: center; gap: 10px; padding: 9px 11px; background: var(--paper);
+    border: 1px solid var(--line); border-radius: 12px; min-width: 0;
+  }
+  .lb-row.mine { border-color: var(--accent-ink); background: var(--accent-soft); }
+  .lb-rank {
+    width: 26px; height: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    color: var(--muted); background: var(--paper-2);
+  }
+  .lb-rank.r1 { background: linear-gradient(160deg,#FACC15,#B45309); color: #2B1A06; font-size: 14px; }
+  .lb-rank.r2 { background: linear-gradient(160deg,#E5E7EB,#6B7280); color: #1F2937; font-size: 14px; }
+  .lb-rank.r3 { background: linear-gradient(160deg,#D97706,#7C2D12); color: #FFF7ED; font-size: 14px; }
+  .lb-mid { min-width: 0; flex: 1; }
+  .lb-mid b { display: block; font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-mid small { display: block; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-me {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 1px 5px;
+    border-radius: 999px; background: var(--accent); color: var(--on-accent); vertical-align: 1px;
+  }
+  .lb-score { text-align: right; flex-shrink: 0; }
+  .lb-score b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: var(--accent-ink); }
+  .lb-score b small { font-size: 9.5px; color: var(--muted); font-weight: 700; }
+  .lb-score > small { font-size: 10px; color: var(--muted); font-weight: 700; }
+  .rs-box {
+    margin-top: 14px; padding: 13px; background: var(--paper); border: 1px solid var(--line);
+    border-radius: 16px; box-shadow: var(--shadow);
+  }
+  .rs-box.done { border-color: var(--accent-ink); background: var(--accent-soft); }
+  .rs-box > b { display: block; font-size: 14px; }
+  .rs-box > p { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .rs-row { display: flex; gap: 7px; margin-top: 10px; }
+  .rs-row .field { flex: 1; min-width: 0; padding: 10px 11px; font-size: 13px; }
+  .rs-row .rs-btn { margin-left: 0; flex-shrink: 0; padding: 10px 14px; }
+  .rs-box .btn-ghost { margin-top: 10px; width: 100%; padding: 11px; font-size: 12.5px; }
 </style>
 </head>
 <body>
@@ -979,9 +1051,16 @@
       </button>
       <button class="menu-btn" id="sug-open" type="button">
         <span class="em">💬</span>
-        <span class="mtx"><b>건의·제보</b><small id="sug-mini">구글 폼</small></span>
+        <span class="mtx"><b>건의·제보</b><small id="sug-mini">익명 게시판</small></span>
+      </button>
+      <button class="menu-btn wide" id="rank-open" type="button">
+        <span class="em">🥇</span>
+        <span class="mtx"><b>실시간 랭킹</b><small id="rank-mini">명예의 전당 · 1~20위</small></span>
+        <span style="margin-left:auto;color:var(--muted);font-weight:700">→</span>
       </button>
     </div>
+
+    <p class="home-credit">made by osw</p>
   </section>
 
   <!-- PLAY -->
@@ -1089,22 +1168,69 @@
     <div class="song-list" id="song-list"></div>
   </section>
 
-  <!-- SUGGESTIONS -->
+  <!-- SUGGESTIONS (익명 게시판) -->
   <section id="view-sug" class="hidden">
     <div class="sub-top">
       <div>
-        <span class="tag">FEEDBACK</span>
-        <h2 class="sub-title">✍️ 건의 · 오류 제보</h2>
+        <span class="tag">ANONYMOUS BOARD</span>
+        <h2 class="sub-title">💬 건의 · 제보</h2>
       </div>
       <button class="icon-btn" id="sug-close" type="button" aria-label="홈으로">✕</button>
     </div>
-    <div id="sug-ctx" class="sug-ctx hidden" style="margin-bottom:12px"></div>
-    <a class="form-cta" id="sug-form-a" href="https://docs.google.com/forms/d/e/1FAIpQLSdlrYIV8zIm8p7kDawpvagwpu_I5l_M2VMYfe_AIk5y91dDwg/viewform" target="_blank" rel="noopener noreferrer">
-      <span class="fc-ico">📮</span>
-      <span class="fc-tx"><b>구글 폼으로 제보하기</b><small>이름 안 써도 돼요<br>보내면 바로 전달</small></span>
-      <span class="fc-go">열기 →</span>
-    </a>
-    <p class="hint" style="text-align:center">이상한 문제·오타 제보, 곡 추가 요청, 기능 건의를 남겨 주세요.</p>
+    <p class="hint" style="margin:0 0 10px">로그인 없이 익명으로 남겨 주세요. 오타·가사 수정, 곡 추가, 기능 건의 모두 환영해요.</p>
+    <div id="sug-ctx" class="sug-ctx hidden" style="margin-bottom:10px"></div>
+
+    <div class="sug-form">
+      <div class="sug-row2">
+        <input class="field" id="sug-nick" type="text" maxlength="24" placeholder="닉네임 (비우면 익명)" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="cat-row" id="sug-cat">
+        <button class="cat-chip on" data-c="건의" type="button">건의</button>
+        <button class="cat-chip" data-c="오류제보" type="button">오류제보</button>
+        <button class="cat-chip" data-c="가사수정" type="button">가사수정</button>
+        <button class="cat-chip" data-c="곡추가" type="button">곡추가</button>
+      </div>
+      <textarea class="field" id="sug-body" maxlength="500" placeholder="예) 〈LIT〉 2절 '간다 하더라도' 가 아니라 '가더라도' 같아요 (최대 500자)"></textarea>
+      <div class="sug-send-row">
+        <span class="sug-count" id="sug-count">0 / 500</span>
+        <button class="rs-btn" id="sug-send" type="button">등록하기</button>
+      </div>
+      <p class="rs-note" id="sug-msg"></p>
+    </div>
+
+    <div class="sort-bar" style="margin-top:14px">
+      <span class="lbl">SORT</span>
+      <div class="sv" id="sug-sort">
+        <button class="sort-chip on" data-s="new" type="button">최신순</button>
+        <button class="sort-chip" data-s="like" type="button">추천순</button>
+      </div>
+      <button class="mini-refresh" id="sug-refresh" type="button" aria-label="새로고침">↻</button>
+    </div>
+    <div id="sug-list"></div>
+    <a class="sug-form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdlrYIV8zIm8p7kDawpvagwpu_I5l_M2VMYfe_AIk5y91dDwg/viewform" target="_blank" rel="noopener noreferrer">구글 폼으로도 제보할 수 있어요 →</a>
+  </section>
+
+  <!-- LIVE LEADERBOARD (실시간 랭킹) -->
+  <section id="view-rank" class="hidden">
+    <div class="sub-top">
+      <div>
+        <span class="tag">LIVE LEADERBOARD</span>
+        <h2 class="sub-title">🏆 실시간 랭킹</h2>
+      </div>
+      <div class="sub-tools">
+        <button class="icon-btn" id="rank-refresh" type="button" aria-label="새로고침">↻</button>
+        <button class="icon-btn" id="rank-close" type="button" aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <p class="hint" id="rank-sub" style="margin:0 0 8px">로그인 없이 등록된 명예의 전당 · 정답률 순 1~20위</p>
+    <div class="seg" id="rank-diff" style="margin-top:2px">
+      <button class="on" data-d="all" type="button">전체</button>
+      <button data-d="easy" type="button">쉬움</button>
+      <button data-d="normal" type="button">보통</button>
+      <button data-d="hard" type="button">어려움</button>
+    </div>
+    <div class="rank-list" id="rank-list"></div>
+    <p class="hint" style="text-align:center;margin-top:16px">퀴즈를 마치면 결과 화면에서 점수를 바로 등록할 수 있어요.</p>
   </section>
 
   <!-- RESULT -->
@@ -1131,6 +1257,7 @@
       <button class="btn-primary" id="share-btn" type="button" style="width:100%;margin-top:14px">점수 자랑 복사 📋</button>
       <div class="wrong-list" id="wrong-list"></div>
       <div id="result-extra"></div>
+      <div id="rank-submit"></div>
       <div class="result-actions">
         <button class="btn-primary" id="again-btn" type="button" style="width:100%">같은 모드로 다시</button>
         <button class="btn-ghost" id="home-btn" type="button" style="width:100%;margin-top:8px">홈으로</button>
@@ -1174,7 +1301,8 @@
     mode: 'mixed', diff: 'all', len: 20, type: null,
     deck: [], idx: 0, score: 0, streak: 0, bestStreak: 0,
     correct: 0, locked: false, wrong: [], results: [], song: '', newMastered: 0, graduated: 0, finished: false,
-    hints: 0, prevDiff: 'all', prevLen: 20, qHints: 0, qHintMsgs: []
+    hints: 0, prevDiff: 'all', prevLen: 20, qHints: 0, qHintMsgs: [],
+    rankDone: false, rankNick: ''
   };
 
   /* ---------------- storage ---------------- */
@@ -1442,7 +1570,7 @@
     if ($('nb-open')) $('nb-open').disabled = false;
     const songs = Object.keys(SONG_STATS).length;
     if ($('songs-mini')) $('songs-mini').textContent = songs + '곡';
-    if ($('sug-mini')) $('sug-mini').textContent = '구글 폼';
+    if ($('sug-mini')) $('sug-mini').textContent = '익명 게시판';
     syncHomeChips();
   }
 
@@ -1564,8 +1692,10 @@
     state.graduated = 0;
     state.hints = 0;
     state.finished = false;
+    state.rankDone = false;
     $('view-home').classList.add('hidden');
     $('view-result').classList.add('hidden');
+    $('view-rank').classList.add('hidden');
     $('view-stats').classList.add('hidden');
     $('view-play').classList.remove('hidden');
     renderQuestion();
@@ -1589,6 +1719,7 @@
     state.graduated = 0;
     state.finished = false;
     state.hints = 0;
+    state.rankDone = false;
     document.querySelectorAll('.mode-card').forEach(x => x.classList.remove('active'));
     $('view-home').classList.add('hidden');
     $('view-notebook').classList.add('hidden');
@@ -2066,6 +2197,7 @@
         ? '<p class="hint" style="margin-top:10px;color:var(--ok);font-weight:700">🎉 오답노트 ' + state.graduated + '문제를 정복했어요.</p>'
         : '');
     if ($('res-nb')) $('res-nb').onclick = () => openNotebook();
+    renderRankSubmit();
     renderHome();
   }
 
@@ -2081,6 +2213,7 @@
     $('view-songs').classList.add('hidden');
     $('view-sug').classList.add('hidden');
     $('view-stats').classList.add('hidden');
+    $('view-rank').classList.add('hidden');
     $('view-home').classList.remove('hidden');
     if (state.mode !== 'beginner') setMode('mixed');
     renderHome();
@@ -2369,6 +2502,7 @@
     state.idx = 0; state.score = 0; state.streak = 0; state.bestStreak = 0;
     state.correct = 0; state.wrong = []; state.results = [];
     state.newMastered = 0; state.graduated = 0; state.finished = false; state.hints = 0;
+    state.rankDone = false;
     document.querySelectorAll('.mode-card').forEach(x => x.classList.remove('active'));
     $('view-home').classList.add('hidden');
     $('view-songs').classList.add('hidden');
@@ -2401,6 +2535,7 @@
     $('view-result').classList.add('hidden');
     $('view-stats').classList.add('hidden');
     $('view-sug').classList.remove('hidden');
+    if (typeof openBoard === 'function') openBoard();
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
   }
   function closeSug() {
@@ -2542,6 +2677,419 @@
   };
   $('nb-sug').onclick = () => openSug(null, 'notebook');
 
+  /* ---------------- Supabase · 익명 게시판 / 실시간 랭킹 ---------------- */
+  const SB_URL = 'https://dcrrtxtwanwfhltxertv.supabase.co';
+  const SB_KEY = 'sb_publishable_n-5KfL3kw81zzWgte3ipOQ_sY-diy_A';
+  const SUG_CATS = ['건의', '오류제보', '가사수정', '곡추가'];
+  const CAT_CLASS = { '건의': '', '오류제보': ' err', '가사수정': ' fix', '곡추가': ' add' };
+  const board = {
+    items: [], comments: {}, loaded: false, loading: false,
+    sort: ls.get('sug_sort', 'new') === 'like' ? 'like' : 'new', cat: '건의'
+  };
+  const lb = { rows: [], diff: 'all', loading: false, loaded: false };
+  let rankFrom = 'home';
+
+  function sbFetch(path, opts) {
+    const o = opts || {};
+    const headers = Object.assign({ apikey: SB_KEY, 'Content-Type': 'application/json' }, o.headers || {});
+    return fetch(SB_URL + path, { method: o.method || 'GET', headers: headers, body: o.body }).then(function (res) {
+      return res.text().then(function (txt) {
+        let data = null;
+        if (txt) { try { data = JSON.parse(txt); } catch (e) { data = txt; } }
+        if (!res.ok) {
+          const m = (data && data.message) ? data.message : ('HTTP ' + res.status);
+          throw new Error(m);
+        }
+        return data;
+      });
+    });
+  }
+
+  function relTime(iso) {
+    if (!iso) return '';
+    const t = new Date(iso).getTime();
+    if (!t) return '';
+    const d = Math.floor((Date.now() - t) / 1000);
+    if (d < 60) return '방금 전';
+    if (d < 3600) return Math.floor(d / 60) + '분 전';
+    if (d < 86400) return Math.floor(d / 3600) + '시간 전';
+    if (d < 604800) return Math.floor(d / 86400) + '일 전';
+    const dt = new Date(t);
+    return dt.getFullYear() + '.' + ('0' + (dt.getMonth() + 1)).slice(-2) + '.' + ('0' + dt.getDate()).slice(-2);
+  }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    const dt = new Date(iso);
+    if (isNaN(dt.getTime())) return '';
+    return (dt.getMonth() + 1) + '/' + dt.getDate();
+  }
+
+  /* ---- 건의 · 제보 게시판 ---- */
+  function loadCommentsFor(ids) {
+    const need = (ids || []).filter(function (id) { return !board.comments[id]; });
+    if (!need.length) return Promise.resolve();
+    const q = '/rest/v1/suggestion_comments?select=id,suggestion_id,nickname,content,created_at' +
+      '&suggestion_id=in.(' + need.join(',') + ')&order=created_at.asc&limit=500';
+    return sbFetch(q).then(function (rows) {
+      need.forEach(function (id) { board.comments[id] = []; });
+      (rows || []).forEach(function (r) {
+        if (!board.comments[r.suggestion_id]) board.comments[r.suggestion_id] = [];
+        board.comments[r.suggestion_id].push(r);
+      });
+    }).catch(function () {
+      need.forEach(function (id) { if (!board.comments[id]) board.comments[id] = []; });
+    });
+  }
+
+  function cmtListHtml(id) {
+    const rows = board.comments[id];
+    if (!rows) return '<div class="cmt-empty">불러오는 중…</div>';
+    if (!rows.length) return '<div class="cmt-empty">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</div>';
+    return rows.map(function (c) {
+      return '<div class="cmt-row"><b>' + esc(c.nickname || '익명') + '</b> ' + esc(c.content) +
+        ' <span class="sug-m" style="display:inline;margin:0;font-size:9.5px">' + esc(relTime(c.created_at)) + '</span></div>';
+    }).join('');
+  }
+  function cmtFormHtml() {
+    return '<div class="cmt-add">' +
+      '<input class="n" type="text" maxlength="24" placeholder="닉네임" data-f="nick" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<input type="text" maxlength="300" placeholder="댓글 남기기 (최대 300자)" data-f="body" autocomplete="off">' +
+      '<button type="button" data-act="csend">등록</button>' +
+      '</div>';
+  }
+  function sugCardHtml(s) {
+    const liked = !!ls.get('liked_sug_' + s.id, '');
+    const cmts = board.comments[s.id] || [];
+    return '<article class="sug-item" data-id="' + esc(s.id) + '">' +
+      '<div class="sug-head">' +
+        '<span class="sug-kind' + (CAT_CLASS[s.category] || '') + '">' + esc(s.category) + '</span>' +
+        '<span class="sug-nick">' + esc(s.nickname || '익명') + '</span>' +
+        '<span class="sug-m">' + esc(relTime(s.created_at)) + '</span>' +
+      '</div>' +
+      '<p class="sug-b">' + esc(s.content) + '</p>' +
+      '<div class="sug-foot">' +
+        '<button class="like-btn' + (liked ? ' on' : '') + '" data-act="like" type="button">👍 추천 <b>' + (s.likes || 0) + '</b></button>' +
+        '<button class="cmt-toggle" data-act="cmt" type="button">💬 댓글 <b>' + cmts.length + '</b></button>' +
+      '</div>' +
+      '<div class="cmt hidden" data-cmt>' +
+        '<div data-cmt-rows>' + cmtListHtml(s.id) + '</div>' +
+        cmtFormHtml() +
+      '</div>' +
+    '</article>';
+  }
+  function renderSuggestions() {
+    const list = $('sug-list');
+    if (!list) return;
+    if (!board.items.length) {
+      list.innerHTML = '<div class="sug-empty">아직 등록된 글이 없어요.<br>첫 번째 건의·제보를 남겨 보세요!</div>';
+      return;
+    }
+    list.innerHTML = board.items.map(sugCardHtml).join('');
+  }
+  function syncBoardChips() {
+    document.querySelectorAll('#sug-cat .cat-chip').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.c === board.cat);
+    });
+    document.querySelectorAll('#sug-sort .sort-chip').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.s === board.sort);
+    });
+  }
+  function loadSuggestions(silent) {
+    const list = $('sug-list');
+    if (!list || board.loading) return;
+    board.loading = true;
+    if (!silent && !board.loaded) list.innerHTML = '<p class="sug-empty">불러오는 중…</p>';
+    const order = board.sort === 'like' ? 'likes.desc,created_at.desc' : 'created_at.desc';
+    sbFetch('/rest/v1/suggestions?select=id,nickname,category,content,likes,created_at&order=' + order + '&limit=50')
+      .then(function (rows) {
+        board.items = rows || [];
+        board.loaded = true;
+        return loadCommentsFor(board.items.map(function (r) { return r.id; }));
+      })
+      .then(function () { renderSuggestions(); })
+      .catch(function (e) {
+        list.innerHTML = '<div class="sug-empty">게시판을 불러오지 못했어요.<br><small>' + esc(e.message || String(e)) +
+          '</small><br><button class="retry-btn" type="button" id="sug-retry">다시 시도</button></div>';
+        const rb = $('sug-retry');
+        if (rb) rb.onclick = function () { loadSuggestions(false); };
+      })
+      .then(function () { board.loading = false; });
+  }
+  function openBoard() {
+    syncBoardChips();
+    const nick = $('sug-nick');
+    if (nick && !nick.value) nick.value = ls.get('sug_nick', '');
+    updateSugCount();
+    loadSuggestions(board.loaded);
+  }
+  function updateSugCount() {
+    const body = $('sug-body'), cnt = $('sug-count');
+    if (!body || !cnt) return;
+    cnt.textContent = (body.value || '').length + ' / 500';
+  }
+  function sendSuggestion() {
+    const nickEl = $('sug-nick'), bodyEl = $('sug-body'), msg = $('sug-msg'), send = $('sug-send');
+    const content = (bodyEl.value || '').trim();
+    msg.className = 'rs-note';
+    if (!content) { msg.className = 'rs-note bad'; msg.textContent = '내용을 입력해 주세요.'; bodyEl.focus(); return; }
+    if (content.length > 500) { msg.className = 'rs-note bad'; msg.textContent = '500자까지 쓸 수 있어요.'; return; }
+    const nickname = ((nickEl.value || '').trim().slice(0, 24)) || '익명';
+    send.disabled = true;
+    msg.textContent = '등록 중…';
+    sbFetch('/rest/v1/suggestions?select=id,nickname,category,content,likes,created_at', {
+      method: 'POST',
+      headers: { Prefer: 'return=representation' },
+      body: JSON.stringify({ nickname: nickname, category: board.cat, content: content })
+    }).then(function (rows) {
+      const row = (rows && rows[0]) || {
+        id: 'tmp-' + Date.now(), nickname: nickname, category: board.cat, content: content,
+        likes: 0, created_at: new Date().toISOString()
+      };
+      board.comments[row.id] = [];
+      board.items.unshift(row);
+      ls.set('sug_nick', nickname);
+      bodyEl.value = '';
+      updateSugCount();
+      msg.textContent = '';
+      renderSuggestions();
+      showToast('등록했어요! 고마워요 🙏');
+    }).catch(function (e) {
+      msg.className = 'rs-note bad';
+      msg.textContent = '등록 실패 · ' + String(e.message || e);
+    }).then(function () { send.disabled = false; });
+  }
+  function likeSuggestion(id, btn) {
+    if (ls.get('liked_sug_' + id, '')) { showToast('이미 추천했어요.'); return; }
+    btn.disabled = true;
+    sbFetch('/rest/v1/rpc/like_suggestion', { method: 'POST', body: JSON.stringify({ row_id: id }) })
+      .then(function (n) {
+        ls.set('liked_sug_' + id, String(Date.now()));
+        btn.classList.add('on');
+        const b = btn.querySelector('b');
+        if (b) b.textContent = String(typeof n === 'number' ? n : 0);
+        board.items.forEach(function (x) { if (x.id === id) x.likes = (typeof n === 'number' ? n : x.likes + 1); });
+        showToast('추천했어요 👍');
+      })
+      .catch(function () { showToast('추천하지 못했어요. 잠시 후 다시.'); })
+      .then(function () { btn.disabled = false; });
+  }
+  function sendComment(card, id, btn) {
+    const box = card.querySelector('[data-cmt]');
+    const nickEl = box.querySelector('input[data-f="nick"]');
+    const bodyEl = box.querySelector('input[data-f="body"]');
+    const content = (bodyEl.value || '').trim();
+    if (!content) { showToast('댓글 내용을 입력해 주세요.'); bodyEl.focus(); return; }
+    const nickname = ((nickEl.value || '').trim().slice(0, 24)) || '익명';
+    btn.disabled = true;
+    sbFetch('/rest/v1/suggestion_comments?select=id,suggestion_id,nickname,content,created_at', {
+      method: 'POST',
+      headers: { Prefer: 'return=representation' },
+      body: JSON.stringify({ suggestion_id: id, nickname: nickname, content: content })
+    }).then(function (rows) {
+      const row = (rows && rows[0]) || { id: 'tmp-' + Date.now(), nickname: nickname, content: content, created_at: new Date().toISOString() };
+      if (!board.comments[id]) board.comments[id] = [];
+      board.comments[id].push(row);
+      bodyEl.value = '';
+      const rowsBox = box.querySelector('[data-cmt-rows]');
+      if (rowsBox) rowsBox.innerHTML = cmtListHtml(id);
+      const cnt = card.querySelector('.cmt-toggle b');
+      if (cnt) cnt.textContent = String(board.comments[id].length);
+      showToast('댓글을 남겼어요.');
+    }).catch(function (e) {
+      showToast('댓글 등록 실패 · ' + String(e.message || e));
+    }).then(function () { btn.disabled = false; });
+  }
+  function openCommentBox(card, id) {
+    const box = card.querySelector('[data-cmt]');
+    if (!box) return;
+    const willOpen = box.classList.contains('hidden');
+    box.classList.toggle('hidden', !willOpen);
+    if (willOpen && board.comments[id] === undefined) {
+      const rowsBox = box.querySelector('[data-cmt-rows]');
+      if (rowsBox) rowsBox.innerHTML = '<div class="cmt-empty">불러오는 중…</div>';
+      loadCommentsFor([id]).then(function () { if (rowsBox) rowsBox.innerHTML = cmtListHtml(id); });
+    }
+    if (willOpen) {
+      const nick = box.querySelector('input[data-f="nick"]');
+      if (nick && !nick.value) nick.value = ls.get('sug_nick', '');
+    }
+  }
+
+  /* ---- 실시간 랭킹 ---- */
+  function maxScoreFor(mode, n) {
+    if (!n) return 0;
+    if (mode === 'beginner') return 100 * n;
+    let s = 0;
+    for (let i = 0; i < n; i++) s += 10 + Math.min(i, 10) * 2;
+    return s;
+  }
+  function lbRowHtml(r, i) {
+    const mine = ls.get('my_lb_id', '') === r.id;
+    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1);
+    const dl = DIFF_LABEL[r.difficulty] || '전체';
+    const modeTxt = r.mode === 'beginner' ? '초보자' : r.mode === 'song' ? '곡별' : '믹스';
+    const tierTxt = r.tier || tierOf(r.pct).name;
+    return '<div class="lb-row' + (mine ? ' mine' : '') + '">' +
+      '<span class="lb-rank r' + (i < 3 ? i + 1 : 0) + '">' + medal + '</span>' +
+      '<div class="lb-mid"><b>' + esc(r.nickname || '익명') + (mine ? ' <span class="lb-me">내 기록</span>' : '') + '</b>' +
+        '<small>' + esc(dl) + ' · ' + esc(modeTxt) + ' · ' + esc(tierTxt) + ' · ' + esc(fmtDate(r.created_at)) + '</small></div>' +
+      '<div class="lb-score"><b>' + (r.score || 0) + '<small>/' + (r.max_score || 0) + '점</small></b>' +
+        '<small>' + (r.pct || 0) + '%</small></div>' +
+    '</div>';
+  }
+  function renderLeaderboard() {
+    const box = $('rank-list');
+    if (!box) return;
+    if (!lb.rows.length) {
+      box.innerHTML = '<div class="sug-empty">아직 등록된 기록이 없어요.<br>퀴즈를 마치고 첫 기록의 주인공이 되어 보세요!</div>';
+      return;
+    }
+    box.innerHTML = lb.rows.map(lbRowHtml).join('');
+  }
+  function loadLeaderboard() {
+    const box = $('rank-list');
+    if (!box || lb.loading) return;
+    lb.loading = true;
+    if (!lb.loaded) box.innerHTML = '<p class="sug-empty">불러오는 중…</p>';
+    let q = '/rest/v1/leaderboard?select=id,nickname,difficulty,mode,score,max_score,pct,tier,created_at' +
+      '&order=pct.desc,score.desc,created_at.asc&limit=20';
+    if (lb.diff !== 'all') q += '&difficulty=eq.' + lb.diff;
+    sbFetch(q).then(function (rows) {
+      lb.rows = rows || [];
+      lb.loaded = true;
+      renderLeaderboard();
+    }).catch(function (e) {
+      box.innerHTML = '<div class="sug-empty">랭킹을 불러오지 못했어요.<br><small>' + esc(e.message || String(e)) +
+        '</small><br><button class="retry-btn" type="button" id="lb-retry">다시 시도</button></div>';
+      const rb = $('lb-retry');
+      if (rb) rb.onclick = loadLeaderboard;
+    }).then(function () { lb.loading = false; });
+  }
+  function syncRankChips() {
+    document.querySelectorAll('#rank-diff button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.d === lb.diff);
+    });
+  }
+  function openRank(diff, from) {
+    lb.diff = (diff === 'easy' || diff === 'normal' || diff === 'hard') ? diff : 'all';
+    rankFrom = from || 'home';
+    ['view-home', 'view-play', 'view-result', 'view-notebook', 'view-songs', 'view-sug', 'view-stats'].forEach(function (id) {
+      const el = $(id);
+      if (el) el.classList.add('hidden');
+    });
+    $('view-rank').classList.remove('hidden');
+    syncRankChips();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    loadLeaderboard();
+  }
+  function closeRank() {
+    $('view-rank').classList.add('hidden');
+    if (rankFrom === 'result') { $('view-result').classList.remove('hidden'); return; }
+    $('view-home').classList.remove('hidden');
+    renderHome();
+  }
+
+  /* ---- 결과 화면 : 랭킹 등록 ---- */
+  function renderRankSubmit() {
+    const box = $('rank-submit');
+    if (!box) return;
+    const answered = state.results.length || 0;
+    if (!answered) { box.innerHTML = ''; return; }
+    const pct = Math.round((state.correct / answered) * 100);
+    const t = tierOf(pct);
+    const max = maxScoreFor(state.mode, (state.deck || []).length);
+    const dl = DIFF_LABEL[state.diff] || '전체';
+    if (state.rankDone) {
+      box.innerHTML = '<div class="rs-box done"><b>🏆 랭킹에 등록했어요</b>' +
+        '<p>' + esc(state.rankNick || '익명') + ' · ' + state.score + ' / ' + max + '점 · ' + pct + '% · ' + esc(t.emoji + ' ' + t.name) + '</p>' +
+        '<button class="btn-ghost" type="button" data-rs="view">실시간 랭킹에서 내 기록 보기 →</button></div>';
+    } else {
+      box.innerHTML = '<div class="rs-box"><b>🏆 랭킹에 점수 등록</b>' +
+        '<p>익명으로 명예의 전당에 남겨 보세요. 로그인 없이 한 번에 등록돼요.</p>' +
+        '<div class="rs-row">' +
+          '<input class="field" id="rs-nick" type="text" maxlength="20" placeholder="닉네임 (기본 익명)" value="' + esc(ls.get('lb_nick', '')) + '" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+          '<button class="rs-btn" id="rs-send" type="button">등록하기</button>' +
+        '</div>' +
+        '<p class="rs-note" id="rs-msg">' + esc(dl) + ' 난이도 · ' + state.score + '점 / 만점 ' + max + '점 · ' + pct + '% · ' + esc(t.emoji + ' ' + t.name) + '</p></div>';
+    }
+    const send = $('rs-send');
+    if (send) send.onclick = submitScore;
+    const nickEl = $('rs-nick');
+    if (nickEl) nickEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitScore(); } });
+    const viewBtn = box.querySelector('[data-rs="view"]');
+    if (viewBtn) viewBtn.onclick = function () { openRank(state.diff, 'result'); };
+  }
+  function submitScore() {
+    if (state.rankDone) return;
+    const nickEl = $('rs-nick'), send = $('rs-send'), msg = $('rs-msg');
+    const answered = state.results.length || 0;
+    if (!answered) return;
+    const pct = Math.round((state.correct / answered) * 100);
+    const t = tierOf(pct);
+    const max = maxScoreFor(state.mode, (state.deck || []).length);
+    const nickname = (((nickEl && nickEl.value) || '').trim().slice(0, 20)) || '익명';
+    const diff = (state.diff === 'easy' || state.diff === 'normal' || state.diff === 'hard') ? state.diff : 'all';
+    const mode = state.mode === 'beginner' ? 'beginner' : (state.mode === 'song' ? 'song' : 'mixed');
+    if (send) send.disabled = true;
+    if (msg) { msg.className = 'rs-note'; msg.textContent = '등록 중…'; }
+    sbFetch('/rest/v1/leaderboard?select=id', {
+      method: 'POST',
+      headers: { Prefer: 'return=representation' },
+      body: JSON.stringify({ nickname: nickname, difficulty: diff, mode: mode, score: state.score, max_score: max, pct: pct, tier: t.name })
+    }).then(function (rows) {
+      const row = (rows && rows[0]) || {};
+      state.rankDone = true;
+      state.rankNick = nickname;
+      ls.set('lb_nick', nickname);
+      if (row.id) ls.set('my_lb_id', row.id);
+      renderRankSubmit();
+      showToast('랭킹에 등록했어요 🏆');
+    }).catch(function (e) {
+      if (send) send.disabled = false;
+      if (msg) { msg.className = 'rs-note bad'; msg.textContent = '등록하지 못했어요 · ' + String(e.message || e); }
+    });
+  }
+
+  /* ---- bindings ---- */
+  $('rank-open').onclick = function () { openRank('all', 'home'); };
+  $('rank-close').onclick = closeRank;
+  $('rank-refresh').onclick = loadLeaderboard;
+  $('rank-diff').addEventListener('click', function (e) {
+    const b = e.target.closest('button');
+    if (!b || !b.dataset.d) return;
+    lb.diff = b.dataset.d;
+    syncRankChips();
+    loadLeaderboard();
+  });
+  $('sug-cat').addEventListener('click', function (e) {
+    const b = e.target.closest('.cat-chip');
+    if (!b || !b.dataset.c) return;
+    board.cat = b.dataset.c;
+    syncBoardChips();
+  });
+  $('sug-body').addEventListener('input', updateSugCount);
+  $('sug-send').onclick = sendSuggestion;
+  $('sug-refresh').onclick = function () { loadSuggestions(false); };
+  $('sug-sort').addEventListener('click', function (e) {
+    const b = e.target.closest('button');
+    if (!b || !b.dataset.s) return;
+    board.sort = b.dataset.s;
+    ls.set('sug_sort', board.sort);
+    syncBoardChips();
+    loadSuggestions(false);
+  });
+  $('sug-list').addEventListener('click', function (e) {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const card = btn.closest('.sug-item');
+    if (!card) return;
+    const id = card.dataset.id;
+    if (btn.dataset.act === 'like') likeSuggestion(id, btn);
+    else if (btn.dataset.act === 'cmt') openCommentBox(card, id);
+    else if (btn.dataset.act === 'csend') sendComment(card, id, btn);
+  });
+  syncBoardChips();
+
   /* 테스트/디버그용 최소 훅 (앱 UI에는 노출되지 않음) */
   window.JQ_DEBUG = {
     tierOf: tierOf, buildShareText: buildShareText, songs: SONG_STATS,
@@ -2549,6 +3097,9 @@
     deck: () => state.deck, state: () => state, shareCopy: () => copyText(buildShareText(), '점수 자랑 문구를 복사했어요!'),
     renderQuestion: renderQuestion, poolFor: poolFor, beginnerPool: beginnerPool, beginnerDeck: beginnerDeck, popSongs: POP_SONGS,
     hint: showBeginnerHint, setMode: setMode, renderStats: renderStats,
+    openRank: openRank, openBoard: openBoard, loadLeaderboard: loadLeaderboard,
+    loadSuggestions: loadSuggestions, board: () => board, lb: () => lb, submitScore: submitScore,
+    maxScoreFor: maxScoreFor, relTime: relTime,
     beginnerPts: beginnerPts, hintStepFor: hintStepFor, eliminateOneWrong: eliminateOneWrong,
     themes: THEMES, applyTheme: applyTheme, theme: () => curTheme.key
   };
