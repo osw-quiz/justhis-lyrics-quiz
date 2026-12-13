@@ -2996,6 +2996,12 @@
     if (!box) return;
     const answered = state.results.length || 0;
     if (!answered) { box.innerHTML = ''; return; }
+    const total = (state.deck || []).length;
+    if (total && answered < total) {
+      box.innerHTML = '<p class="rs-note" style="text-align:center;padding:10px;background:var(--paper);border:1px dashed var(--line);border-radius:12px">' +
+        '🏆 랭킹 등록은 문제를 끝까지 풀면 열려요 · ' + answered + ' / ' + total + '</p>';
+      return;
+    }
     const pct = Math.round((state.correct / answered) * 100);
     const t = tierOf(pct);
     const max = maxScoreFor(state.mode, (state.deck || []).length);
@@ -3025,6 +3031,7 @@
     const nickEl = $('rs-nick'), send = $('rs-send'), msg = $('rs-msg');
     const answered = state.results.length || 0;
     if (!answered) return;
+    if ((state.deck || []).length && answered < state.deck.length) return;
     const pct = Math.round((state.correct / answered) * 100);
     const t = tierOf(pct);
     const max = maxScoreFor(state.mode, (state.deck || []).length);
