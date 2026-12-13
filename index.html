@@ -1401,6 +1401,13 @@
       .toLowerCase()
       .replace(/[\s\-_.,!?'"“”‘’()\[\]{}·:;~`^&%$#@*+=/\\|<>\u2013\u2014]/g, '');
   }
+  /* 곡 제목용 — (Feat. …)·(Prod. …) 같은 부기와 괄호, 끝에 붙은 ‘/ 저스디스’ 표기를 떼고 비교 */
+  function titleNorm(s) {
+    return norm(String(s || '')
+      .replace(/\([^)]*\)|\[[^\]]*\]/g, ' ')
+      .replace(/\b(feat|feat\.|ft|ft\.|featuring|prod|prod\.|with|ver|version)\b[\s\S]*$/i, ' ')
+      .replace(/\/\s*(저스디스|justhis)[\s\S]*$/i, ' '));
+  }
   function lev(a, b) {
     const m = a.length, n = b.length;
     if (!m) return n; if (!n) return m;
@@ -1421,6 +1428,16 @@
     const cands = [q.answer].concat(q.accepted || []).map(norm).filter(Boolean);
     for (const c of cands) {
       if (u === c) return { ok: true, fuzzy: false };
+    }
+    /* 제목 문제: 공식 제목에 붙는 (Feat. …)·(Prod. …)나 ‘feat. 아티스트’를
+       같이 적어도 정답 처리 (예: House / Keepin’ (Feat. JUSTHIS)) */
+    if (q.type === 'subj_track') {
+      const t = titleNorm(input);
+      if (t) {
+        for (const c of [q.answer].concat(q.accepted || []).map(titleNorm)) {
+          if (c && t === c) return { ok: true, fuzzy: false };
+        }
+      }
     }
     for (const c of cands) {
       const maxD = c.length <= 3 ? 1 : c.length <= 6 ? 2 : c.length <= 12 ? 3 : Math.min(6, Math.floor(c.length * 0.16));
