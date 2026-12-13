@@ -893,7 +893,7 @@
     border-radius: 8px; width: 26px; height: 26px; line-height: 1; font-size: 13px; cursor: pointer; flex-shrink: 0;
   }
   .sug-nick { font-size: 12px; font-weight: 800; color: var(--ink); }
-  .sug-head .sug-m { margin: 0 0 0 auto; }
+  .sug-head .sug-m { margin: 0 0 0 auto; white-space: nowrap; flex-shrink: 0; }
   .sug-kind.err { background: var(--bad-soft); color: var(--bad); }
   .sug-kind.fix { background: var(--gold-soft); color: var(--gold); }
   .cmt-toggle {
@@ -931,6 +931,7 @@
   .lb-mid b { display: block; font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lb-mid small { display: block; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lb-me {
+    display: inline-block; white-space: nowrap;
     font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 1px 5px;
     border-radius: 999px; background: var(--accent); color: var(--on-accent); vertical-align: 1px;
   }
