@@ -864,6 +864,18 @@
 
   /* ---------- 2026-12-13 · 익명 게시판 / 실시간 랭킹 / 크레딧 ---------- */
   .menu-btn.wide { grid-column: 1 / -1; }
+  /* 2026-12-14 · 라방·인터뷰 아카이브 상호 링크 */
+  .archive-cta {
+    display: flex; align-items: center; gap: 9px; margin-top: 8px; padding: 12px 13px;
+    border: 1px solid var(--accent-ink); border-radius: 13px; background: var(--accent-soft); color: var(--ink);
+    text-decoration: none;
+  }
+  .archive-cta:hover { text-decoration: none; filter: brightness(.985); }
+  .archive-cta .em { font-size: 17px; line-height: 1; }
+  .archive-cta .mtx { min-width: 0; }
+  .archive-cta b { display: block; font-size: 12.5px; font-weight: 800; color: var(--accent-ink); }
+  .archive-cta small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; color: var(--muted); }
+  .archive-cta .arrow { margin-left: auto; color: var(--accent-ink); font-weight: 700; }
   .sub-tools { display: flex; gap: 6px; flex-shrink: 0; }
   .home-credit {
     text-align: center; margin: 16px 0 2px; color: var(--muted); opacity: .8;
@@ -1060,6 +1072,12 @@
         <span style="margin-left:auto;color:var(--muted);font-weight:700">→</span>
       </button>
     </div>
+
+    <a class="archive-cta" href="https://osw-quiz.github.io/justhis-archive/" target="_blank" rel="noopener">
+      <span class="em">📚</span>
+      <span class="mtx"><b>저스디스 라방·인터뷰 아카이브</b><small>발언 94건 · 원문 타임스탬프</small></span>
+      <span class="arrow">↗</span>
+    </a>
 
     <p class="home-credit">made by osw</p>
   </section>
