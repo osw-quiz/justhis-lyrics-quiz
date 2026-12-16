@@ -241,10 +241,10 @@ main { display: block; }
 .hero { padding: 24px 0 0; }
 .hero-grid {
   display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
-  gap: 56px; align-items: start;
+  gap: 56px; align-items: stretch;
   padding-bottom: 30px;
 }
-.hero-left { min-width: 0; }
+.hero-left { min-width: 0; display: flex; flex-direction: column; }
 .hero-left > .kicker { margin-bottom: 16px; }
 .mast {
   margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--ink);
@@ -287,7 +287,7 @@ main { display: block; }
 }
 .hero-meta {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px;
-  align-items: end; margin-top: 26px;
+  align-items: end; margin-top: auto; padding-top: 30px;
 }
 .spec {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1045,7 +1045,7 @@ body[data-view="mobile"] .m-no { font-size: 8px; letter-spacing: .16em; }
 body[data-view="mobile"] .m-tag { padding-bottom: 0; }
 body[data-view="mobile"] .lede { font-size: 15px; margin-top: 14px; }
 body[data-view="mobile"] .hero-sub { font-size: 12px; margin-top: 10px; }
-body[data-view="mobile"] .hero-meta { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; margin-top: 14px; }
+body[data-view="mobile"] .hero-meta { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; margin-top: 14px; padding-top: 0; }
 body[data-view="mobile"] .spec li { padding: 8px 8px 7px; }
 body[data-view="mobile"] .spec span { font-size: 7px; letter-spacing: .18em; }
 body[data-view="mobile"] .spec b { font-size: 18px; }
