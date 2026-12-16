@@ -408,8 +408,8 @@ main { display: block; }
 .spec b { font-family: var(--display); font-size: clamp(24px, 2vw, 30px); font-weight: 700; letter-spacing: -.03em; line-height: 1; }
 .spec li:nth-child(1) b { color: var(--accent); }
 .spec li:nth-child(2) b { color: var(--blue-ink); }
-.dial { position: relative; width: 78px; height: 78px; flex: none; }
-.dial svg { width: 78px; height: 78px; transform: rotate(-90deg); }
+.dial { position: relative; width: 88px; height: 88px; flex: none; }
+.dial svg { width: 88px; height: 88px; transform: rotate(-90deg); }
 .dial .ring-num {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 1px;
