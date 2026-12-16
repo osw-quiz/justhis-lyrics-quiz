@@ -9,7 +9,7 @@
    한글·영문 본문    SUIT Variable
    영문 디스플레이    Space Grotesk
    숫자·라벨·모노     Space Mono
-   마스트헤드 QUIZ    MVLD Display (Poppins Black 서브셋 · HOME과 같은 레터링)
+   마스트헤드 QUIZ    Quiz Display (Prompt Black 서브셋 · Q 꼬리가 바닥선 위에서 끝난다)
    ─────────────────────────────────────────────────────────── */
 @font-face {
   font-family: 'SUIT Variable';
@@ -34,6 +34,11 @@
 @font-face {
   font-family: 'MVLD Display';
   src: url('../fonts/MVLDQuiz.woff2') format('woff2');
+  font-weight: 900; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: 'Quiz Display';
+  src: url('../fonts/QuizDisplay.woff2') format('woff2');
   font-weight: 900; font-style: normal; font-display: block;
 }
 @font-face {
@@ -332,7 +337,7 @@ main { display: block; }
 .mast {
   margin: 0; padding-bottom: clamp(20px, 1.9vw, 28px); border-bottom: 1px solid var(--ink);
   word-break: keep-all;
-  --word: clamp(112px, 11.6vw, 168px);
+  --word: clamp(124px, 12.8vw, 188px);
 }
 .m-kick {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -344,21 +349,21 @@ main { display: block; }
 }
 .mast-lead { min-width: 0; }
 .m-tx {
-  font-family: var(--mono); font-size: 12px; letter-spacing: .38em; text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .26em; text-transform: uppercase;
   color: var(--dim); white-space: nowrap;
 }
 .m-no {
   font-family: var(--mono); font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase;
   color: var(--dim); white-space: nowrap;
 }
-.m-core { display: flex; align-items: flex-end; gap: 8px; margin: 0; }
+.m-core { display: flex; align-items: baseline; gap: 10px; margin: 0; }
 .m-word {
-  font-family: 'MVLD Display', var(--display); font-size: var(--word); font-weight: 900;
+  font-family: 'Quiz Display', var(--display); font-size: var(--word); font-weight: 900;
   line-height: .76; letter-spacing: -.055em; display: block;
 }
 .m-tag {
   font-family: var(--mono); font-weight: 400; font-size: calc(var(--word) * .2);
-  line-height: .96; letter-spacing: .06em; color: var(--dim); padding-bottom: 4px;
+  line-height: .96; letter-spacing: .06em; color: var(--dim); padding-bottom: 0;
 }
 
 /* 마스트헤드 왼쪽 기둥 — QUIZ.page 아래 한 줄 캡션 (인용구는 걷어냈다) */
@@ -373,10 +378,18 @@ main { display: block; }
   font-size: 12.5px; line-height: 1.6; color: var(--dim);
   letter-spacing: -.01em; max-width: 62ch;
 }
-/* 마스트헤드 오른쪽 기둥 — 스펙 원장 표 + MASTERED 다이얼. 오른쪽 끝에 바닥을 맞춘다 */
+/* 마스트헤드 오른쪽 기둥 — 스펙 원장 표 + MASTERED 다이얼.
+   다이얼은 원장의 네 번째 칸: 헤어라인으로 이어 붙이고 원장 높이에 수직 중앙 정렬한다. */
 .lead-spec {
-  display: flex; align-items: flex-end; gap: clamp(18px, 1.6vw, 24px);
+  display: flex; align-items: stretch; gap: 0;
   width: 100%; min-width: 0;
+}
+.dial-col {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  margin-left: clamp(20px, 1.9vw, 30px); padding-left: clamp(18px, 1.7vw, 26px);
+  border-left: 1px solid var(--hair);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
 }
 .spec {
   flex: 1 1 auto; min-width: 0;
@@ -395,15 +408,15 @@ main { display: block; }
 .spec b { font-family: var(--display); font-size: clamp(24px, 2vw, 30px); font-weight: 700; letter-spacing: -.03em; line-height: 1; }
 .spec li:nth-child(1) b { color: var(--accent); }
 .spec li:nth-child(2) b { color: var(--blue-ink); }
-.dial { position: relative; width: 70px; height: 70px; flex: none; }
-.dial svg { width: 70px; height: 70px; transform: rotate(-90deg); }
+.dial { position: relative; width: 78px; height: 78px; flex: none; }
+.dial svg { width: 78px; height: 78px; transform: rotate(-90deg); }
 .dial .ring-num {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 1px;
-  font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+  font-family: var(--mono); font-size: 13px; font-weight: 700;
 }
 .dial .ring-num small {
-  font-size: 6.5px; letter-spacing: .16em; color: var(--dim); font-weight: 400;
+  font-size: 7px; letter-spacing: .14em; color: var(--dim); font-weight: 400;
 }
 
 /* ══ 본문 2단 — 01 / SETUP + 02 / INDEX ════════════════════ */
@@ -1174,23 +1187,29 @@ body[data-view="mobile"] .th-glyph { font-size: 9px; }
 
 /* ── 히어로: 한 줄에 한 덩어리씩, 마스트헤드 규칙 하나만 남긴다 ── */
 body[data-view="mobile"] .hero { padding-top: 14px; }
-body[data-view="mobile"] .mast { --word: clamp(54px, 15vw, 64px); padding-bottom: 14px; }
+body[data-view="mobile"] .mast { --word: clamp(62px, 17.4vw, 74px); padding-bottom: 14px; }
 body[data-view="mobile"] .m-kick { padding-bottom: 10px; }
-body[data-view="mobile"] .m-tx { font-size: 8.5px; letter-spacing: .3em; }
+body[data-view="mobile"] .m-tx { font-size: 8.5px; letter-spacing: .21em; }
 body[data-view="mobile"] .m-no { font-size: 8px; letter-spacing: .16em; }
 body[data-view="mobile"] .m-tag { padding-bottom: 0; }
 body[data-view="mobile"] .mast-grid { grid-template-columns: 1fr; align-items: start; row-gap: 14px; }
 body[data-view="mobile"] .mast-lead { justify-content: flex-start; }
 body[data-view="mobile"] .mast-lead .hero-sub { margin-top: 10px; padding-top: 9px; max-width: none; }
 body[data-view="mobile"] .hero-sub { font-size: 11.5px; line-height: 1.55; }
-body[data-view="mobile"] .lead-spec { gap: 14px; width: 100%; align-items: stretch; }
+body[data-view="mobile"] .lead-spec { gap: 0; width: 100%; align-items: stretch; }
+body[data-view="mobile"] .dial-col {
+  margin-left: 12px; padding-left: 12px;
+  border-left: 1px solid var(--hair);
+  border-top: 1px solid var(--hair-2);
+  border-bottom: 1px solid var(--hair);
+}
 body[data-view="mobile"] .spec { flex: 1 1 auto; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hair-2); border-bottom: 1px solid var(--hair); }
 body[data-view="mobile"] .spec li { padding: 9px 10px 8px; border-bottom: 0; border-left: 1px solid var(--hair); display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 body[data-view="mobile"] .spec li:first-child { border-left: 0; padding-left: 0; }
 body[data-view="mobile"] .spec span { font-size: 7px; letter-spacing: .16em; }
 body[data-view="mobile"] .spec b { font-size: 18px; }
-body[data-view="mobile"] .dial { width: 56px; height: 56px; align-self: flex-end; }
-body[data-view="mobile"] .dial svg { width: 56px; height: 56px; }
+body[data-view="mobile"] .dial { width: 48px; height: 48px; }
+body[data-view="mobile"] .dial svg { width: 48px; height: 48px; }
 body[data-view="mobile"] .dial .ring-num { font-size: 11px; }
 body[data-view="mobile"] .dial .ring-num small { font-size: 6px; letter-spacing: .1em; }
 
