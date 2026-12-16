@@ -1452,7 +1452,7 @@
     }));
     $('stats-records').innerHTML = rows.length ? rows.join('') : '<p class="hint">아직 점수 기록이 없어요.</p>';
     $('stats-ladder').innerHTML = TIERS.map(x =>
-      '<div class="tr' + (x.key === t.key && topPct > 0 ? ' now' : '') + '"><span>' + x.emoji + '</span><span>' + x.name + '</span>' +
+      '<div class="tr' + (x.key === t.key && topPct > 0 ? ' now' : '') + '"><span>' + x.name + '</span>' +
       '<span class="p">' + (x.min ? x.min + '%+' : '0%') + '</span></div>'
     ).join('');
   }
