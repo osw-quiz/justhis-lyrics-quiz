@@ -38,7 +38,7 @@
 }
 @font-face {
   font-family: 'Quiz Display';
-  src: url('../fonts/QuizDisplay.woff2') format('woff2');
+  src: url('../fonts/QuizDisplay.woff2?v=20261217f') format('woff2');
   font-weight: 900; font-style: normal; font-display: block;
 }
 @font-face {
