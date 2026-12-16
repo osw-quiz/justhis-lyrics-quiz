@@ -1122,6 +1122,7 @@ body[data-view="mobile"] .mbar-btn.is-on { color: var(--ink); box-shadow: inset 
 /* 모바일 집중 모드 — 플레이 중에는 상단 바·탭바·인덱스 줄을 감춘다 */
 body[data-view="mobile"][data-screen="play"] .bar,
 body[data-view="mobile"][data-screen="play"] .lead,
+body[data-view="mobile"][data-screen="play"] .foot,
 body[data-view="mobile"][data-screen="play"] .mbar { display: none !important; }
 body[data-view="mobile"][data-screen="play"] #view-play { padding-top: 20px; padding-bottom: 40px; }
 
