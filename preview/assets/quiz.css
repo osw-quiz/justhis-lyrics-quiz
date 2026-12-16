@@ -1144,3 +1144,6 @@ body[data-view="mobile"][data-screen="play"] #view-play { padding-top: 20px; pad
   .confetti i { display: none; }
   .new-best.on { animation: none; }
 }
+
+/* 유형 배지는 이미 한글 라벨에 분류가 들어 있어 영문 분류 배지는 감춘다 */
+#b-cat { display: none; }
