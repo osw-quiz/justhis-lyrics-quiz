@@ -447,7 +447,8 @@ main { display: block; }
 .setup { min-width: 0; }
 .set-row {
   display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 22px;
-  align-items: center; padding: clamp(10px, .95vw, 14px) 0; border-bottom: 1px solid var(--hair);
+  /* TRACK 04(앨범)가 늘어난 만큼 행 사이 호흡을 조금 줄여 첫 화면 구성을 지킨다 */
+  align-items: center; padding: clamp(6px, .62vw, 9px) 0; border-bottom: 1px solid var(--hair);
 }
 .set-lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: .2em; color: var(--dim); line-height: 1.7; }
 .set-lbl b { display: block; font-family: var(--sans); font-size: 12.5px; letter-spacing: -.01em; color: var(--ink-2); font-weight: 700; }
@@ -509,9 +510,9 @@ main { display: block; }
 .alb-sel.on { background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
 .alb-sel.on .al-mt { color: var(--accent-ink); }
 
-.hint { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--dim); margin-top: 12px; line-height: 1.6; }
+.hint { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--dim); margin-top: 8px; line-height: 1.6; }
 .hint.warn { color: var(--bad-ink); }
-.sc-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-top: 18px; }
+.sc-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-top: 12px; }
 .start-btn {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 18px 20px; background: var(--accent); color: var(--on-accent);
@@ -530,7 +531,7 @@ main { display: block; }
 .beg-btn:hover { border-color: var(--accent-2); color: var(--blue-ink); background: var(--accent2-soft); }
 .beg-btn.on { background: var(--accent2-soft); border-color: var(--accent-2); color: var(--blue-ink); box-shadow: inset 0 0 0 1px var(--accent-2); }
 .packs {
-  display: flex; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px;
+  display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-top: 9px;
   border-top: 1px solid var(--hair);
 }
 .packs > span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .24em; color: var(--dim); }
