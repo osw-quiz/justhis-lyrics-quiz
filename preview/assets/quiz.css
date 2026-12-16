@@ -359,7 +359,7 @@ main { display: block; }
 .m-core { display: flex; align-items: baseline; gap: 10px; margin: 0; }
 .m-word {
   font-family: 'Quiz Display', var(--display); font-size: var(--word); font-weight: 900;
-  line-height: .76; letter-spacing: -.055em; display: block;
+  line-height: .76; letter-spacing: -.07em; display: block;
 }
 .m-tag {
   font-family: var(--mono); font-weight: 400; font-size: calc(var(--word) * .2);
