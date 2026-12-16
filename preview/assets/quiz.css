@@ -1011,8 +1011,8 @@ body[data-theme="light"] .th-row.on { background: var(--panel); }
 .mbar { display: none; }
 
 /* ══ 넓은 화면(PC 뷰) ═══════════════════════════════════════ */
-body[data-view="pc"] #view-play { max-width: 760px; }
-body[data-view="pc"] #view-result { max-width: 720px; }
+body[data-view="pc"] #view-play { max-width: 780px; margin-left: auto; margin-right: auto; }
+body[data-view="pc"] #view-result { max-width: 760px; margin-left: auto; margin-right: auto; }
 body[data-view="pc"] .sheet { left: 50%; right: auto; width: 600px; transform: translate(-50%, 102%); }
 body[data-view="pc"] .sheet.open { transform: translate(-50%, 0); }
 
