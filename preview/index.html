@@ -11,7 +11,7 @@
 <link rel="icon" href="../og-image.png">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/quiz.css?v=20261216l">
+<link rel="stylesheet" href="assets/quiz.css?v=20261216m">
 </head>
 <body data-view="pc" data-theme="dark" data-pack="lit">
 <script>
@@ -86,33 +86,36 @@
     <!-- ══ HOME ══ -->
     <section id="view-home">
       <div class="hero">
-        <div class="hero-grid">
-          <div class="hero-left">
-            <h1 class="mast">
-              <span class="m-kick"><span class="m-tx">Welcome to My</span><span class="m-no">QUIZ No. 002</span></span>
-              <span class="m-core"><span class="m-word">QUIZ</span><span class="m-tag">.page</span></span>
-            </h1>
+        <h1 class="mast">
+          <span class="m-kick"><span class="m-tx">Welcome to My</span><span class="m-no">QUIZ No. 002</span></span>
+          <span class="m-core"><span class="m-word">QUIZ</span><span class="m-tag">.page</span></span>
+        </h1>
+
+        <div class="hero-lead">
+          <div class="lead-quote">
             <p class="lede">“<b>니가 처음 저스디스를 듣는 사람이라면.</b>”<span class="lede-song">— Motherfucker —</span></p>
             <p class="hero-sub" id="hero-sub">피처링이든 본인 곡이든, 저스디스가 뱉은 벌스만 골라 냅니다.</p>
-            <div class="hero-meta">
-              <ul class="spec" aria-label="퀴즈 개요">
-                <li><span>QUESTIONS</span><b id="st-total">0</b></li>
-                <li><span>SONGS</span><b id="st-songs">0</b></li>
-                <li><span>TYPES</span><b id="st-types">0</b></li>
-              </ul>
-              <div class="dial" aria-label="정복률">
-                <svg viewBox="0 0 78 78" aria-hidden="true">
-                  <circle cx="39" cy="39" r="33" fill="none" stroke="var(--hair-2)" stroke-width="1.5"/>
-                  <circle id="ring-fill" cx="39" cy="39" r="33" fill="none" stroke="var(--accent)" stroke-width="3"
-                          stroke-dasharray="207.3" stroke-dashoffset="207.3"/>
-                </svg>
-                <div class="ring-num"><span id="ring-pct">0%</span><small>MASTERED</small></div>
-              </div>
+          </div>
+          <div class="lead-spec">
+            <ul class="spec" aria-label="퀴즈 개요">
+              <li><span>QUESTIONS</span><b id="st-total">0</b></li>
+              <li><span>SONGS</span><b id="st-songs">0</b></li>
+              <li><span>TYPES</span><b id="st-types">0</b></li>
+            </ul>
+            <div class="dial" aria-label="정복률">
+              <svg viewBox="0 0 78 78" aria-hidden="true">
+                <circle cx="39" cy="39" r="33" fill="none" stroke="var(--hair-2)" stroke-width="1.5"/>
+                <circle id="ring-fill" cx="39" cy="39" r="33" fill="none" stroke="var(--accent)" stroke-width="3"
+                        stroke-dasharray="207.3" stroke-dashoffset="207.3"/>
+              </svg>
+              <div class="ring-num"><span id="ring-pct">0%</span><small>MASTERED</small></div>
             </div>
           </div>
+        </div>
 
+        <div class="home-body">
           <div class="setup">
-            <p class="setup-hd"><span>TRACKLIST</span><b>오늘의 세팅</b></p>
+            <p class="col-hd"><span class="no">01</span><span class="sep">/</span><span class="cap">SETUP</span><b>오늘의 세팅</b></p>
             <div class="set-row">
               <span class="set-lbl">TRACK 01<b>난이도</b></span>
               <div class="diff-row" id="diff-row">
@@ -154,31 +157,31 @@
               </button>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div class="idx">
-        <div class="idx-head"><span class="no">INDEX</span><span class="cap">둘러보기</span><span class="side">01 — 05</span></div>
-        <button class="idx-row" id="songs-open" type="button">
-          <span class="n">01</span><span><b>수록곡</b><small>곡별로 골라 풀기</small></span>
-          <span class="cnt" id="songs-mini">0곡</span><span class="arr">→</span>
-        </button>
-        <button class="idx-row" id="nb-open" type="button">
-          <span class="n">02</span><span><b>오답노트</b><small>틀린 문제만 다시</small></span>
-          <span class="cnt" id="nb-count">0</span><span class="arr">→</span>
-        </button>
-        <button class="idx-row" id="stats-open" type="button">
-          <span class="n">03</span><span><b>내 기록</b><small>티어 · 최고 점수</small></span>
-          <span class="cnt mono">RECORD</span><span class="arr">→</span>
-        </button>
-        <button class="idx-row" id="rank-open" type="button">
-          <span class="n">04</span><span><b>랭킹</b><small>실시간 명예의 전당</small></span>
-          <span class="cnt mono">LIVE</span><span class="arr">→</span>
-        </button>
-        <button class="idx-row" id="sug-open" type="button">
-          <span class="n">05</span><span><b>건의 게시판</b><small>오류 제보 · 곡 추가 요청</small></span>
-          <span class="cnt mono">OPEN</span><span class="arr">→</span>
-        </button>
+          <div class="idx">
+            <p class="col-hd"><span class="no">02</span><span class="sep">/</span><span class="cap">INDEX</span><b class="mono">01 — 05</b></p>
+            <button class="idx-row" id="songs-open" type="button">
+              <span class="n">01</span><span><b>수록곡</b><small>곡별로 골라 풀기</small></span>
+              <span class="cnt" id="songs-mini">0곡</span><span class="arr">→</span>
+            </button>
+            <button class="idx-row" id="nb-open" type="button">
+              <span class="n">02</span><span><b>오답노트</b><small>틀린 문제만 다시</small></span>
+              <span class="cnt" id="nb-count">0</span><span class="arr">→</span>
+            </button>
+            <button class="idx-row" id="stats-open" type="button">
+              <span class="n">03</span><span><b>내 기록</b><small>티어 · 최고 점수</small></span>
+              <span class="cnt mono">RECORD</span><span class="arr">→</span>
+            </button>
+            <button class="idx-row" id="rank-open" type="button">
+              <span class="n">04</span><span><b>랭킹</b><small>실시간 명예의 전당</small></span>
+              <span class="cnt mono">LIVE</span><span class="arr">→</span>
+            </button>
+            <button class="idx-row" id="sug-open" type="button">
+              <span class="n">05</span><span><b>건의 게시판</b><small>오류 제보 · 곡 추가 요청</small></span>
+              <span class="cnt mono">OPEN</span><span class="arr">→</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <a class="archive-banner" href="https://osw-quiz.github.io/welcometomyhomepage/" target="_blank" rel="noopener noreferrer">
