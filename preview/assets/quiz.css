@@ -247,7 +247,7 @@ main { display: block; }
 .hero-left { min-width: 0; }
 .hero-left > .kicker { margin-bottom: 16px; }
 .mast {
-  margin: 0; padding-bottom: 18px; border-bottom: 1px solid var(--ink);
+  margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--ink);
   word-break: keep-all;
   --word: 132px;
 }
@@ -272,13 +272,22 @@ main { display: block; }
   font-family: var(--mono); font-weight: 400; font-size: calc(var(--word) * .23);
   line-height: .96; letter-spacing: .06em; color: var(--dim); padding-bottom: 2px;
 }
+.lede {
+  margin-top: 20px; font-size: clamp(16px, 1.7vw, 21px); font-weight: 700;
+  line-height: 1.4; letter-spacing: -.03em; color: var(--ink);
+}
+.lede b { font-weight: 700; color: var(--ink); }
+.lede-song {
+  display: block; margin-top: 7px; font-family: var(--mono); font-weight: 400;
+  font-size: 10.5px; letter-spacing: .1em; color: var(--dim);
+}
 .hero-sub {
-  margin-top: 16px; font-size: 14px; line-height: 1.75; color: var(--ink-2);
+  margin-top: 14px; font-size: 13px; line-height: 1.7; color: var(--dim);
   letter-spacing: -.01em; max-width: 46ch;
 }
 .hero-meta {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px;
-  align-items: end; margin-top: 22px;
+  align-items: end; margin-top: 26px;
 }
 .spec {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -308,7 +317,7 @@ main { display: block; }
 }
 
 /* ══ 설정 = 트랙리스트 ═════════════════════════════════════ */
-.setup { min-width: 0; border-top: 1px solid var(--ink); }
+.setup { min-width: 0; border-top: 1px solid var(--ink); border-left: 1px solid var(--hair); padding-left: 40px; }
 .setup-hd {
   display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
   padding: 12px 0 12px; border-bottom: 1px solid var(--hair);
@@ -319,7 +328,7 @@ main { display: block; }
 .setup-hd b { font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: -.02em; }
 .set-row {
   display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 16px;
-  align-items: center; padding: 13px 0; border-bottom: 1px solid var(--hair);
+  align-items: center; padding: 11px 0; border-bottom: 1px solid var(--hair);
 }
 .set-lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: .2em; color: var(--dim); line-height: 1.7; }
 .set-lbl b { display: block; font-family: var(--sans); font-size: 12px; letter-spacing: -.01em; color: var(--ink-2); font-weight: 700; }
@@ -396,9 +405,10 @@ body[data-theme="light"] .mode-card:hover { background: var(--panel); }
 /* ══ INDEX ═════════════════════════════════════════════════ */
 .idx { padding: 34px 0 0; }
 .idx-head {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+  display: flex; align-items: baseline; gap: 14px;
   border-bottom: 1px solid var(--ink); padding-bottom: 10px;
 }
+.idx-head .side { margin-left: auto; }
 .idx-head .no { font-family: var(--mono); font-size: 9.5px; letter-spacing: .3em; color: var(--accent-ink); }
 .idx-head .cap { font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: -.02em; }
 .idx-head .side { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: var(--dim); }
@@ -1030,13 +1040,15 @@ body[data-view="mobile"] .th-glyph { font-size: 9px; }
 
 body[data-view="mobile"] .hero { padding-top: 12px; }
 body[data-view="mobile"] .hero-grid { grid-template-columns: 1fr; gap: 22px; padding-bottom: 22px; }
+body[data-view="mobile"] .setup { border-left: 0; padding-left: 0; }
 body[data-view="mobile"] .hero-left > .kicker { display: none; }
 body[data-view="mobile"] .mast { --word: 62px; padding-bottom: 12px; }
 body[data-view="mobile"] .m-kick { padding-bottom: 8px; }
 body[data-view="mobile"] .m-tx { font-size: 8.5px; letter-spacing: .3em; }
 body[data-view="mobile"] .m-no { font-size: 8px; letter-spacing: .16em; }
 body[data-view="mobile"] .m-tag { padding-bottom: 0; }
-body[data-view="mobile"] .hero-sub { font-size: 12.5px; margin-top: 11px; line-height: 1.65; }
+body[data-view="mobile"] .lede { font-size: 15px; margin-top: 14px; }
+body[data-view="mobile"] .hero-sub { font-size: 12px; margin-top: 10px; }
 body[data-view="mobile"] .hero-meta { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; margin-top: 14px; }
 body[data-view="mobile"] .spec li { padding: 8px 8px 7px; }
 body[data-view="mobile"] .spec span { font-size: 7px; letter-spacing: .18em; }

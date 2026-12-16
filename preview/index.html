@@ -30,9 +30,7 @@
   document.body.setAttribute('data-view', v);
   try {
     var t = localStorage.getItem('ja2_theme');
-    if (t !== 'light' && t !== 'dark') {
-      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
-    }
+    if (t !== 'light' && t !== 'dark') { t = 'dark'; }
     document.body.setAttribute('data-theme', t);
   } catch (e) {}
   try {
@@ -99,6 +97,7 @@
               <span class="m-kick"><span class="m-tx">Welcome to My</span><span class="m-no">QUIZ No. 002</span></span>
               <span class="m-core"><span class="m-word">QUIZ</span><span class="m-tag">.page</span></span>
             </h1>
+            <p class="lede">“<b>니가 처음 저스디스를 듣는 사람이라면.</b>”<span class="lede-song">— Motherfucker —</span></p>
             <p class="hero-sub" id="hero-sub">피처링이든 본인 곡이든, 저스디스가 뱉은 벌스만 골라 냅니다.</p>
             <div class="hero-meta">
               <ul class="spec" aria-label="퀴즈 개요">
@@ -710,8 +709,8 @@
     const pct = Math.round((m / TOTAL) * 100);
     $('ring-pct').textContent = pct + '%';
     $('ring-fill').setAttribute('stroke-dashoffset', String(207.3 * (1 - m / TOTAL)));
-    $('mastered-pill').textContent = m + '/' + TOTAL;
-    $('st-total').textContent = TOTAL;
+    $('mastered-pill').textContent = m.toLocaleString() + ' / ' + TOTAL.toLocaleString();
+    $('st-total').textContent = TOTAL.toLocaleString();
     $('st-songs').textContent = new Set(QS.map(q => q.song)).size;
     $('st-types').textContent = Object.keys(TYPES).length;
 
