@@ -272,8 +272,8 @@ main { display: block; }
 
 /* 마스트헤드 바로 아래 한 줄 — 인용(왼쪽) + 스펙(오른쪽). 세로 빈 공간을 두지 않는다 */
 .hero-lead {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end; gap: 18px 64px;
+  display: grid; grid-template-columns: minmax(0, 1fr) min(46%, 520px);
+  align-items: end; gap: 18px 56px;
   padding-top: 26px;
 }
 .lead-quote { min-width: 0; }
@@ -290,7 +290,7 @@ main { display: block; }
   margin-top: 8px; font-size: 12.5px; line-height: 1.6; color: var(--dim);
   letter-spacing: -.01em; max-width: 62ch;
 }
-.lead-spec { display: flex; align-items: flex-end; gap: 28px; width: min(520px, 100%); }
+.lead-spec { display: flex; align-items: flex-end; gap: 28px; width: 100%; min-width: 0; }
 .spec {
   flex: 1 1 auto;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
