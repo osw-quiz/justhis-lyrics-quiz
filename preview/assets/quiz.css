@@ -290,11 +290,15 @@ main { display: block; }
   margin-top: 8px; font-size: 12.5px; line-height: 1.6; color: var(--dim);
   letter-spacing: -.01em; max-width: 62ch;
 }
-.lead-spec { display: flex; align-items: flex-end; gap: 28px; width: 100%; min-width: 0; }
+.lead-spec {
+  display: flex; align-items: flex-end; gap: 26px; width: 100%; min-width: 0;
+  /* 아래 헤어라인은 다이얼까지 이어져 오른쪽 여백에 딱 붙는다 */
+  border-bottom: 1px solid var(--hair); padding-bottom: 0;
+}
 .spec {
   flex: 1 1 auto;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--hair-2); border-bottom: 1px solid var(--hair);
+  border-top: 1px solid var(--hair-2);
 }
 .spec li {
   padding: 11px 22px 10px; border-left: 1px solid var(--hair);
