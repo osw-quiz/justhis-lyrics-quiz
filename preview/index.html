@@ -11,7 +11,7 @@
 <link rel="icon" href="../og-image.png">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/quiz.css?v=20261216g">
+<link rel="stylesheet" href="assets/quiz.css?v=20261216h">
 </head>
 <body data-view="pc" data-theme="dark" data-pack="lit">
 <script>
@@ -1941,7 +1941,7 @@
       '</div>' +
       '<p class="sug-b">' + esc(s.content) + '</p>' +
       '<div class="sug-foot">' +
-        '<button class="like-btn' + (liked ? ' on' : '') + '" data-act="like" type="button">👍 추천 <b>' + (s.likes || 0) + '</b></button>' +
+        '<button class="like-btn' + (liked ? ' on' : '') + '" data-act="like" type="button">추천 <b>' + (s.likes || 0) + '</b></button>' +
         '<button class="cmt-toggle" data-act="cmt" type="button">댓글 <b>' + cmts.length + '</b></button>' +
       '</div>' +
       '<div class="cmt hidden" data-cmt>' +
@@ -2041,7 +2041,7 @@
         const b = btn.querySelector('b');
         if (b) b.textContent = String(typeof n === 'number' ? n : 0);
         board.items.forEach(function (x) { if (x.id === id) x.likes = (typeof n === 'number' ? n : x.likes + 1); });
-        showToast('추천했어요 👍');
+        showToast('추천했어요 ');
       })
       .catch(function () { showToast('추천하지 못했어요. 잠시 후 다시.'); })
       .then(function () { btn.disabled = false; });
