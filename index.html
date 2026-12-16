@@ -11,7 +11,7 @@
 <link rel="icon" href="og-image.png">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/quiz.css?v=20261217j">
+<link rel="stylesheet" href="assets/quiz.css?v=20261217l">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="저스디스 가사 퀴즈">
 <meta property="og:locale" content="ko_KR">
@@ -51,6 +51,13 @@
   try {
     var p = localStorage.getItem('theme_pack');
     if (p) document.body.setAttribute('data-pack', p);
+  } catch (e) {}
+  /* OS — welcometomyhomepage 와 같은 규칙. Windows 는 ClearType 로 작은 모노 라벨이
+     얇게 죽어 보여서 CSS 의 body[data-os="win"] 보정을 따로 건다. */
+  try {
+    var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+    var os = /Mac|iPhone|iPad|iPod/i.test(ua) ? 'mac' : (/Win/i.test(ua) ? 'win' : 'other');
+    document.body.setAttribute('data-os', os);
   } catch (e) {}
   var isPhone = (window.screen && window.screen.width <= 820) ||
     /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
@@ -157,6 +164,14 @@
                 <button class="mode-card" data-mode="mc" type="button"><b>객관식</b></button>
                 <button class="mode-card" data-mode="type" type="button"><b>유형</b><i class="th" id="type-hint">선택</i></button>
               </div>
+            </div>
+            <div class="set-row set-row-alb">
+              <span class="set-lbl">TRACK 04<b>앨범</b></span>
+              <button class="alb-sel" id="alb-btn" type="button" aria-haspopup="dialog" aria-controls="alb-sheet">
+                <span class="al-nm" id="alb-name">전체 앨범</span>
+                <span class="al-mt" id="alb-cnt">0문제</span>
+                <span class="al-ar" aria-hidden="true">▾</span>
+              </button>
             </div>
             <p class="hint" id="pool-info"></p>
             <p class="hint" id="diff-note" style="display:none"></p>
@@ -289,6 +304,10 @@
       <button class="icon-btn" id="songs-close" type="button" aria-label="홈으로">✕</button>
     </div>
     <p class="hint" id="songs-sub"></p>
+    <div class="seg song-tab" id="song-tab">
+      <button class="stab-btn on" data-tab="song" type="button">곡별</button>
+      <button class="stab-btn" data-tab="album" type="button">앨범별</button>
+    </div>
     <input class="field" id="song-q" type="text" placeholder="곡명 · 아티스트 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div class="seg" id="song-kind">
       <button class="sk-btn on" data-k="all" type="button">전체</button>
@@ -452,8 +471,14 @@
 <div class="sheet-bg" id="sheet-bg"></div>
 <div class="sheet" id="sheet">
   <div class="sheet-handle"></div>
-  <h3>유형별 골라 풀기 <span id="sheet-diff" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)"></span></h3>
+  <h3>유형별 골라 풀기 <span class="sheet-note" id="sheet-diff"></span></h3>
   <div id="type-list"></div>
+</div>
+<div class="sheet-bg" id="alb-bg"></div>
+<div class="sheet" id="alb-sheet">
+  <div class="sheet-handle"></div>
+  <h3>앨범별 골라 풀기 <span class="sheet-note" id="alb-sheet-note"></span></h3>
+  <div id="alb-list"></div>
 </div>
 
 <script src="questions.js"></script>
@@ -474,7 +499,7 @@
   const state = {
     mode: 'mixed', diff: 'all', len: 20, type: null,
     deck: [], idx: 0, score: 0, streak: 0, bestStreak: 0,
-    correct: 0, locked: false, wrong: [], results: [], song: '', newMastered: 0, graduated: 0, finished: false,
+    correct: 0, locked: false, wrong: [], results: [], song: '', album: '', newMastered: 0, graduated: 0, finished: false,
     hints: 0, prevDiff: 'all', prevLen: 20, qHints: 0, qHintMsgs: [],
     rankDone: false, rankNick: ''
   };
@@ -671,7 +696,9 @@
   /* ---------------- pool / mode ---------------- */
   function catOf(q) { return (TYPES[q.type] || ['', 'mc'])[1]; }
   function diffPass(q) { return state.diff === 'all' || q.difficulty === state.diff; }
-  function diffPool() { return QS.filter(diffPass); }
+  /* 앨범을 고르면 그 앨범 곡의 문제만 — 난이도·모드·문항 수와 함께 걸린다 */
+  function albumPass(q) { return !state.album || albumOf(q.song) === state.album; }
+  function diffPool() { return QS.filter(q => diffPass(q) && albumPass(q)); }
   /* 초보자 연습 — 대표곡·인기곡 위주 (실제 데이터의 곡명) */
   const POP_SONGS = [
     'LIT', '내가 뭐라고', '내놔', 'VIVID', 'XXX', '친구', 'THISISJUSTHIS Pt. III',
@@ -682,7 +709,7 @@
   ];
   /* 쉬운 난이도 · 본인 발매 앨범 · 객관식/O·X 문제만 */
   function beginnerPool() {
-    return QS.filter(q => q.difficulty === 'easy' && catOf(q) !== 'subj' && albumOwn(albumOf(q.song)));
+    return QS.filter(q => q.difficulty === 'easy' && catOf(q) !== 'subj' && albumOwn(albumOf(q.song)) && albumPass(q));
   }
   /* 초보자 덱: 대표곡 먼저 → 아직 정복 못한 곡 먼저 → 한 곡씩 번갈아 뽑아 곡이 겹치지 않게 */
   function beginnerDeck(n) {
@@ -734,24 +761,33 @@
     $('st-songs').textContent = new Set(QS.map(q => q.song)).size;
     $('st-types').textContent = Object.keys(TYPES).length;
 
-    const counts = { all: TOTAL, easy: 0, normal: 0, hard: 0 };
-    QS.forEach(q => { counts[q.difficulty] = (counts[q.difficulty] || 0) + 1; });
+    /* 앨범을 고르면 난이도 칸의 숫자도 그 앨범 문제만 센다 */
+    const scopeQS = state.album ? QS.filter(albumPass) : QS;
+    const counts = { all: scopeQS.length, easy: 0, normal: 0, hard: 0 };
+    let scopeMastered = 0;
+    scopeQS.forEach(q => {
+      counts[q.difficulty] = (counts[q.difficulty] || 0) + 1;
+      if (isMastered(q.id)) scopeMastered++;
+    });
     Object.keys(counts).forEach(k => { const el = $('d-' + k); if (el) el.textContent = counts[k]; });
 
     const pool = poolFor(state.mode, state.type);
     const info = $('pool-info');
+    const albTag = state.album ? '〈' + state.album + '〉 ' : '';
     info.classList.remove('warn');
     if (state.mode === 'type' && !state.type) {
-      info.textContent = '유형을 먼저 골라 주세요.';
+      info.textContent = albTag + '유형을 먼저 골라 주세요.';
     } else if (state.mode === 'beginner') {
-      info.textContent = '초보자 연습 · 쉬운 ' + pool.length + '문제 · 힌트와 해설 포함';
+      info.textContent = albTag + '초보자 연습 · 쉬운 ' + pool.length + '문제 · 힌트와 해설 포함';
     } else if (!pool.length) {
       const dl = state.diff === 'all' ? '' : DIFF_LABEL[state.diff] + ' 난이도에는 ';
-      info.textContent = dl + '이 모드 문제가 없어요. 난이도나 모드를 바꿔 주세요.';
+      info.textContent = albTag + dl + '이 모드 문제가 없어요. 난이도나 모드를 바꿔 주세요.';
       info.classList.add('warn');
     } else {
-      info.textContent = '이 모드 ' + pool.length.toLocaleString() + '문제 · 정복 ' + m + '문제';
+      info.textContent = albTag + '이 모드 ' + pool.length.toLocaleString() + '문제 · 정복 ' + scopeMastered + '문제'
+        + (state.album && pool.length < state.len ? ' · 전체 ' + pool.length + '문제로 진행' : '');
     }
+    syncAlbumChip();
     $('start-btn').disabled = pool.length === 0;
     const note = state.mode === 'beginner' ? '쉬움 고정 · 단독곡 위주 · 객관식 + 힌트'
       : state.diff === 'easy' ? '쉬움 · 저스디스 단독곡 · 2~3줄 문맥 + 객관식 위주'
@@ -778,6 +814,17 @@
     document.querySelectorAll('.len-btn').forEach(x => x.classList.toggle('active', Number(x.dataset.len) === state.len));
     const beg = $('beg-open');
     if (beg) beg.classList.toggle('on', state.mode === 'beginner');
+  }
+  /* TRACK 04 — 지금 고른 앨범을 그 자리에서 보여 준다 */
+  function syncAlbumChip() {
+    const btn = $('alb-btn'), nm = $('alb-name'), mt = $('alb-cnt');
+    if (!btn || !nm || !mt) return;
+    const a = state.album ? ALBUM_STATS[state.album] : null;
+    btn.classList.toggle('on', !!a);
+    nm.textContent = a ? a.album : '전체 앨범';
+    mt.textContent = a
+      ? a.songCount + '곡 · ' + a.total.toLocaleString() + '문제'
+      : new Set(QS.map(q => q.song)).size + '곡 · ' + QS.length.toLocaleString() + '문제';
   }
   /* 초보자 연습: 난이도(쉬움)·문항(10)을 고정하고, 다른 모드로 돌아오면 원래 설정을 되돌린다 */
   function setMode(mode) {
@@ -864,6 +911,61 @@
     closeSheet();
     renderHome();
     startRound();
+  });
+
+  /* ---------------- 앨범 시트 (TRACK 04) ---------------- */
+  function scopeTotal(f) { return f === 'all' ? TOTAL : QS.reduce((n, q) => n + (q.difficulty === f ? 1 : 0), 0); }
+  function scopeDone(f) { return QS.reduce((n, q) => n + (isMastered(q.id) && (f === 'all' || q.difficulty === f) ? 1 : 0), 0); }
+  /* 앨범 한 줄 설명 — 앨범 정보가 없는 곡 묶음은 '기타' 대신 사정을 밝힌다 */
+  function albumMeta(a) {
+    if (a.album === NO_ALBUM) return '앨범 미상';
+    return (a.year ? a.year + ' · ' : '') + (a.own ? '본인 발매' : '피처링 · 참여');
+  }
+  function albumDone(a, f) {
+    let n = 0;
+    for (let i = 0; i < QS.length; i++) {
+      const q = QS[i];
+      if (!isMastered(q.id) || albumOf(q.song) !== a.album) continue;
+      if (f !== 'all' && q.difficulty !== f) continue;
+      n++;
+    }
+    return n;
+  }
+  function openAlbumSheet() {
+    const list = $('alb-list');
+    if (!list) return;
+    const f = state.diff;
+    $('alb-sheet-note').textContent = f === 'all' ? '· 전체 난이도' : '· ' + DIFF_LABEL[f] + ' 난이도';
+    list.innerHTML =
+      '<div class="type-row alb-row' + (state.album ? '' : ' on') + '" data-album="">' +
+        '<div><div class="tl">전체 앨범</div><div class="ts">모든 발매 · ' + new Set(QS.map(q => q.song)).size + '곡 · ' + TOTAL.toLocaleString() + '문제</div></div>' +
+        '<div class="cnt"><b>' + scopeDone(f) + '</b>/' + scopeTotal(f).toLocaleString() + '</div>' +
+      '</div>' +
+      albumOrder().map(a => {
+        const n = f === 'all' ? a.total : a.n[f];
+        const done = albumDone(a, f);
+        const off = n === 0;
+        return '<div class="type-row alb-row' + (off ? ' off' : '') + (state.album === a.album ? ' on' : '') + '" data-album="' + esc(a.album) + '"' + (off ? ' data-off="1"' : '') + '>' +
+          '<div><div class="tl">' + esc(a.album) + '</div><div class="ts">' + albumMeta(a) + ' · ' + a.songCount + '곡 · ' + a.total.toLocaleString() + '문제' + (off ? ' · 이 난이도엔 없음' : '') + '</div></div>' +
+          '<div class="cnt"><b>' + done + '</b>/' + n + '</div>' +
+        '</div>';
+      }).join('');
+    $('alb-sheet').classList.add('open');
+    $('alb-bg').classList.add('open');
+  }
+  function closeAlbumSheet() {
+    const s = $('alb-sheet'), bg = $('alb-bg');
+    if (s) s.classList.remove('open');
+    if (bg) bg.classList.remove('open');
+  }
+  $('alb-bg').onclick = closeAlbumSheet;
+  $('alb-btn').onclick = openAlbumSheet;
+  $('alb-list').addEventListener('click', e => {
+    const r = e.target.closest('.alb-row');
+    if (!r || r.dataset.off === '1') return;
+    state.album = r.dataset.album || '';
+    closeAlbumSheet();
+    renderHome();
   });
 
   /* ---------------- round ---------------- */
@@ -1409,7 +1511,8 @@
     $('r-new').textContent = state.newMastered;
 
     const tier = tierOf(pct);
-    $('rank').textContent = 'RANK · ' + (state.diff === 'all' ? '전체 난이도' : (DIFF_LABEL[state.diff] || '') + ' 난이도') + ' · ' + modeName();
+    $('rank').textContent = 'RANK · ' + (state.diff === 'all' ? '전체 난이도' : (DIFF_LABEL[state.diff] || '') + ' 난이도') + ' · ' + modeName()
+      + (state.mode !== 'album' && state.album ? ' · ' + state.album : '');
     $('result-sub').textContent = (state.diff === 'all' ? '전체' : DIFF_LABEL[state.diff]) + ' 난이도 · ' + pct + '% 정답 · 최고 기록 ' + Math.max(best, state.score) + '점 · 전체 정복 ' +
       masteredCount() + '/' + TOTAL + (state.hints ? ' · 힌트 ' + state.hints + '회' : '') + (state.graduated ? ' · 오답노트 졸업 ' + state.graduated : '');
 
@@ -1601,6 +1704,28 @@
   const albumOwn = a => { const i = ALBUM_INFO[a]; return !!(i && i.own); };
   const trackNo = song => { const n = TRACK_NO[song]; return typeof n === 'number' && n > 0 ? n : 0; };
 
+  /* 앨범별 문제 수 — albums(곡 → 앨범)를 뒤집어 센다. TRACK 04 · 앨범별 탭이 함께 쓴다 */
+  const ALBUM_STATS = (function () {
+    const m = {};
+    QS.forEach(q => {
+      const a = albumOf(q.song);
+      if (!m[a]) m[a] = { album: a, year: albumYear(a), own: albumOwn(a), songs: {}, songCount: 0, total: 0, n: { easy: 0, normal: 0, hard: 0 } };
+      const row = m[a];
+      if (!row.songs[q.song]) { row.songs[q.song] = 1; row.songCount++; }
+      row.total++;
+      row.n[q.difficulty] = (row.n[q.difficulty] || 0) + 1;
+    });
+    return m;
+  })();
+  /* 본인 발매 먼저 → 최신 → 문제 많은 순 (기타는 맨 끝) */
+  function albumOrder() {
+    return Object.keys(ALBUM_STATS).map(k => ALBUM_STATS[k]).sort((x, y) => {
+      const gx = x.album === NO_ALBUM ? 1 : 0, gy = y.album === NO_ALBUM ? 1 : 0;
+      if (gx !== gy) return gx - gy;
+      return (y.own - x.own) || (y.year - x.year) || (y.total - x.total) || String(x.album).localeCompare(String(y.album));
+    });
+  }
+
   const SONG_STATS = (function () {
     const m = {};
     QS.forEach(q => {
@@ -1615,7 +1740,7 @@
   const SONG_KEYS = Object.keys(SONG_STATS);
   const SONG_SORTS = ['q', 'album', 'name'];
   const savedSort = ssGet('song_sort', 'q');
-  const songView = { filter: 'all', q: '', sort: SONG_SORTS.indexOf(savedSort) >= 0 ? savedSort : 'q', kind: ssGet('song_kind', 'all') };
+  const songView = { tab: ssGet('song_tab', 'song') === 'album' ? 'album' : 'song', filter: 'all', q: '', sort: SONG_SORTS.indexOf(savedSort) >= 0 ? savedSort : 'q', kind: ssGet('song_kind', 'all') };
   const SORT_NOTE = { q: '문제 많은 순', album: '앨범별', name: '가나다순' };
 
   function openSongs() {
@@ -1699,6 +1824,8 @@
   }
   function renderSongs() {
     const f = songView.filter, qq = norm(songView.q), mode = songView.sort, kind = songView.kind || 'all';
+    syncSongTab();
+    if (songView.tab === 'album') { renderAlbumList(f, qq); return; }
     const rows = SONG_KEYS.map(k => SONG_STATS[k]).filter(r => {
       if (f !== 'all' && !r.n[f]) return false;
       if (qq && norm(r.song).indexOf(qq) < 0 && norm(r.artist).indexOf(qq) < 0) return false;
@@ -1722,6 +1849,71 @@
     if (kind !== 'feat' && ownRows.length) html += songSectionHead('own', ownRows) + songBodyHTML(ownRows, f, mode);
     if (kind !== 'own' && featRows.length) html += songSectionHead('feat', featRows) + songBodyHTML(featRows, f, mode);
     $('song-list').innerHTML = html;
+  }
+  /* ── 앨범별 탭 — 앨범 카드를 누르면 그 앨범 문제로 바로 시작 ── */
+  function syncSongTab() {
+    const tab = songView.tab === 'album' ? 'album' : 'song';
+    document.querySelectorAll('.stab-btn').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    const kindEl = $('song-kind'), sortEl = $('song-sort'), qEl = $('song-q');
+    if (kindEl) kindEl.style.display = tab === 'album' ? 'none' : '';
+    if (sortEl) sortEl.style.display = tab === 'album' ? 'none' : '';
+    if (qEl) qEl.placeholder = tab === 'album' ? '앨범명 검색' : '곡명 · 아티스트 검색';
+  }
+  function renderAlbumList(f, qq) {
+    const rows = albumOrder().filter(a => {
+      if ((f === 'all' ? a.total : a.n[f]) === 0) return false;
+      if (qq && norm(a.album).indexOf(qq) < 0) return false;
+      return true;
+    });
+    const totalQ = rows.reduce((n, a) => n + (f === 'all' ? a.total : a.n[f]), 0);
+    const songsN = rows.reduce((n, a) => n + a.songCount, 0);
+    $('songs-sub').textContent = '앨범 ' + rows.length + '개 · ' + songsN + '곡 · ' + totalQ.toLocaleString() + '문제'
+      + (f === 'all' ? '' : ' (' + DIFF_LABEL[f] + ')') + (qq ? ' · 검색어 “' + songView.q + '”' : '');
+    if (!rows.length) {
+      $('song-list').innerHTML = '<div class="nb-empty"><br>해당하는 앨범이 없어요.<br>검색어나 난이도를 바꿔 보세요.</div>';
+      return;
+    }
+    $('song-list').innerHTML = rows.map((a, i) => {
+      const n = f === 'all' ? a.total : a.n[f];
+      const done = albumDone(a, f);
+      const pct = n ? Math.round((done / n) * 100) : 0;
+      const chips = (f === 'all' ? ['easy', 'normal', 'hard'] : [f]).map(d =>
+        '<span class="chip-cnt ' + d.charAt(0) + '">' + DIFF_LABEL[d].charAt(0) + ' ' + a.n[d] + '</span>').join('');
+      return '<button class="album-card" data-album="' + esc(a.album) + '" type="button" aria-label="' + esc(a.album) + ' 문제 풀기">' +
+        '<span class="ac-n">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<span class="ac-b">' +
+          '<b class="ac-nm">' + esc(a.album) + '</b>' +
+          '<span class="ac-mt">' + albumMeta(a) + ' · ' + a.songCount + '곡 · ' + n.toLocaleString() + '문제</span>' +
+          '<span class="ac-cs">' + chips + '</span>' +
+          '<span class="ac-pg"><span class="tk"><i style="width:' + pct + '%"></i></span><em>' + pct + '% 정복</em></span>' +
+        '</span>' +
+        '<span class="ac-go">풀기 <em aria-hidden="true">→</em></span>' +
+      '</button>';
+    }).join('');
+  }
+  function startAlbumRound(album) {
+    const f = songView.filter;
+    const pool = QS.filter(q => albumOf(q.song) === album && (f === 'all' || q.difficulty === f));
+    if (!pool.length) { showToast('이 앨범에는 ' + (f === 'all' ? '' : DIFF_LABEL[f] + ' ') + '문제가 없어요'); return; }
+    state.mode = 'album';
+    state.type = null;
+    state.song = '';
+    state.album = album;
+    state.diff = f;
+    state.deck = shuffle(pool).slice(0, Math.min(state.len, pool.length));
+    state.idx = 0; state.score = 0; state.streak = 0; state.bestStreak = 0;
+    state.correct = 0; state.wrong = []; state.results = [];
+    state.newMastered = 0; state.graduated = 0; state.finished = false; state.hints = 0;
+    state.rankDone = false;
+    document.querySelectorAll('.mode-card').forEach(x => x.classList.remove('active'));
+    $('view-home').classList.add('hidden');
+    $('view-songs').classList.add('hidden');
+    $('view-notebook').classList.add('hidden');
+    $('view-sug').classList.add('hidden');
+    $('view-result').classList.add('hidden');
+    $('view-stats').classList.add('hidden');
+    $('view-play').classList.remove('hidden');
+    renderQuestion();
   }
   function startSongRound(song) {
     const pool = QS.filter(q => q.song === song);
@@ -1787,6 +1979,7 @@
   function modeName() {
     if (state.mode === 'notebook') return '오답노트';
     if (state.mode === 'song') return '곡별 ' + (state.song || '');
+    if (state.mode === 'album') return '앨범 ' + (state.album || '');
     if (state.mode === 'beginner') return '초보자 연습';
     if (state.mode === 'type') return state.type ? typeLabel(state.type) : '유형 선택';
     if (state.mode === 'subj') return '주관식 집중';
@@ -1810,7 +2003,7 @@
     return [
       '저스디스 가사 퀴즈',
       t.emoji + ' ' + t.name + ' · ' + t.tag,
-      dl + ' · ' + modeName() + ' · ' + answered + '문제',
+      dl + ' · ' + modeName() + (state.mode !== 'album' && state.album ? ' · 앨범 〈' + state.album + '〉' : '') + ' · ' + answered + '문제',
       '정답 ' + state.correct + '/' + answered + ' (' + pct + '%) · ' + state.score + '점 · 최대 연속 ' + state.bestStreak,
       grid
     ].filter(Boolean).join('\n');
@@ -1870,6 +2063,13 @@
   $('songs-close').onclick = closeSongs;
   $('stats-open').onclick = openStats;
   $('stats-close').onclick = closeStats;
+  $('song-tab').addEventListener('click', e => {
+    const b = e.target.closest('.stab-btn');
+    if (!b || !b.dataset.tab || b.dataset.tab === songView.tab) return;
+    songView.tab = b.dataset.tab;
+    ssSet('song_tab', songView.tab);
+    renderSongs();
+  });
   $('song-q').oninput = e => { songView.q = (e.target && e.target.value) || ''; renderSongs(); };
   $('song-kind').addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -1893,8 +2093,10 @@
     renderSongs();
   });
   $('song-list').addEventListener('click', e => {
+    const card = e.target.closest('.album-card');
+    if (card && card.dataset.album) { startAlbumRound(card.dataset.album); return; }
     const b = e.target.closest('.go');
-    if (!b) return;
+    if (!b || !b.dataset.song) return;
     startSongRound(b.dataset.song);
   });
 
@@ -2332,6 +2534,8 @@
   window.JQ_DEBUG = {
     tierOf: tierOf, buildShareText: buildShareText, songs: SONG_STATS,
     albums: ALBUMS, albumInfo: ALBUM_INFO, trackNo: TRACK_NO, albumGroups: albumGroups, songView: songView,
+    albumStats: ALBUM_STATS, albumOrder: albumOrder, albumDone: albumDone,
+    startAlbumRound: startAlbumRound, renderAlbumList: renderAlbumList, openAlbumSheet: openAlbumSheet,
     deck: () => state.deck, state: () => state, shareCopy: () => copyText(buildShareText(), '점수 자랑 문구를 복사했어요!'),
     renderQuestion: renderQuestion, poolFor: poolFor, beginnerPool: beginnerPool, beginnerDeck: beginnerDeck, popSongs: POP_SONGS,
     hint: showBeginnerHint, setMode: setMode, renderStats: renderStats,
@@ -2353,6 +2557,7 @@
     home: function () {
       if (typeof closeTheme === 'function') closeTheme();
       if (typeof closeSheet === 'function') closeSheet();
+      if (typeof closeAlbumSheet === 'function') closeAlbumSheet();
       hideAllViews();
       $('view-home').classList.remove('hidden');
       renderHome();

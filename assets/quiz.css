@@ -978,7 +978,7 @@ body[data-theme="light"] .opt:hover:not(:disabled) { background: var(--panel); }
 }
 .album-card .ac-cs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
 .album-card .ac-pg { display: flex; align-items: center; gap: 9px; margin-top: 9px; }
-.album-card .ac-pg .tk { position: relative; flex: 0 1 220px; height: 2px; background: var(--hair-2); }
+.album-card .ac-pg .tk { position: relative; flex: 1 1 auto; max-width: 320px; height: 2px; background: var(--hair-2); }
 .album-card .ac-pg .tk i { position: absolute; left: 0; top: 0; bottom: 0; display: block; background: var(--accent); }
 .album-card .ac-pg em { font-family: var(--mono); font-style: normal; font-size: 9px; letter-spacing: .1em; color: var(--dim); }
 .album-card .ac-go {

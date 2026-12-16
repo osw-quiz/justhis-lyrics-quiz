@@ -901,6 +901,11 @@
   /* ---------------- 앨범 시트 (TRACK 04) ---------------- */
   function scopeTotal(f) { return f === 'all' ? TOTAL : QS.reduce((n, q) => n + (q.difficulty === f ? 1 : 0), 0); }
   function scopeDone(f) { return QS.reduce((n, q) => n + (isMastered(q.id) && (f === 'all' || q.difficulty === f) ? 1 : 0), 0); }
+  /* 앨범 한 줄 설명 — 앨범 정보가 없는 곡 묶음은 '기타' 대신 사정을 밝힌다 */
+  function albumMeta(a) {
+    if (a.album === NO_ALBUM) return '앨범 미상';
+    return (a.year ? a.year + ' · ' : '') + (a.own ? '본인 발매' : '피처링 · 참여');
+  }
   function albumDone(a, f) {
     let n = 0;
     for (let i = 0; i < QS.length; i++) {
@@ -926,7 +931,7 @@
         const done = albumDone(a, f);
         const off = n === 0;
         return '<div class="type-row alb-row' + (off ? ' off' : '') + (state.album === a.album ? ' on' : '') + '" data-album="' + esc(a.album) + '"' + (off ? ' data-off="1"' : '') + '>' +
-          '<div><div class="tl">' + esc(a.album) + '</div><div class="ts">' + (a.year ? a.year + ' · ' : '') + (a.own ? '본인 발매' : '피처링 · 참여') + ' · ' + a.songCount + '곡 · ' + a.total.toLocaleString() + '문제' + (off ? ' · 이 난이도엔 없음' : '') + '</div></div>' +
+          '<div><div class="tl">' + esc(a.album) + '</div><div class="ts">' + albumMeta(a) + ' · ' + a.songCount + '곡 · ' + a.total.toLocaleString() + '문제' + (off ? ' · 이 난이도엔 없음' : '') + '</div></div>' +
           '<div class="cnt"><b>' + done + '</b>/' + n + '</div>' +
         '</div>';
       }).join('');
@@ -1491,7 +1496,8 @@
     $('r-new').textContent = state.newMastered;
 
     const tier = tierOf(pct);
-    $('rank').textContent = 'RANK · ' + (state.diff === 'all' ? '전체 난이도' : (DIFF_LABEL[state.diff] || '') + ' 난이도') + ' · ' + modeName();
+    $('rank').textContent = 'RANK · ' + (state.diff === 'all' ? '전체 난이도' : (DIFF_LABEL[state.diff] || '') + ' 난이도') + ' · ' + modeName()
+      + (state.mode !== 'album' && state.album ? ' · ' + state.album : '');
     $('result-sub').textContent = (state.diff === 'all' ? '전체' : DIFF_LABEL[state.diff]) + ' 난이도 · ' + pct + '% 정답 · 최고 기록 ' + Math.max(best, state.score) + '점 · 전체 정복 ' +
       masteredCount() + '/' + TOTAL + (state.hints ? ' · 힌트 ' + state.hints + '회' : '') + (state.graduated ? ' · 오답노트 졸업 ' + state.graduated : '');
 
@@ -1846,7 +1852,7 @@
     });
     const totalQ = rows.reduce((n, a) => n + (f === 'all' ? a.total : a.n[f]), 0);
     const songsN = rows.reduce((n, a) => n + a.songCount, 0);
-    $('songs-sub').textContent = rows.length + '앨범 · ' + songsN + '곡 · ' + totalQ.toLocaleString() + '문제'
+    $('songs-sub').textContent = '앨범 ' + rows.length + '개 · ' + songsN + '곡 · ' + totalQ.toLocaleString() + '문제'
       + (f === 'all' ? '' : ' (' + DIFF_LABEL[f] + ')') + (qq ? ' · 검색어 “' + songView.q + '”' : '');
     if (!rows.length) {
       $('song-list').innerHTML = '<div class="nb-empty"><br>해당하는 앨범이 없어요.<br>검색어나 난이도를 바꿔 보세요.</div>';
@@ -1862,7 +1868,7 @@
         '<span class="ac-n">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<span class="ac-b">' +
           '<b class="ac-nm">' + esc(a.album) + '</b>' +
-          '<span class="ac-mt">' + (a.year ? a.year + ' · ' : '') + (a.own ? '본인 발매' : '피처링 · 참여') + ' · ' + a.songCount + '곡 · ' + n.toLocaleString() + '문제</span>' +
+          '<span class="ac-mt">' + albumMeta(a) + ' · ' + a.songCount + '곡 · ' + n.toLocaleString() + '문제</span>' +
           '<span class="ac-cs">' + chips + '</span>' +
           '<span class="ac-pg"><span class="tk"><i style="width:' + pct + '%"></i></span><em>' + pct + '% 정복</em></span>' +
         '</span>' +
