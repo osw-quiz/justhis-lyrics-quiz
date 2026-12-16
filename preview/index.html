@@ -11,7 +11,7 @@
 <link rel="icon" href="../og-image.png">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/quiz.css?v=20261216d">
+<link rel="stylesheet" href="assets/quiz.css?v=20261216e">
 </head>
 <body data-view="pc" data-theme="dark" data-pack="lit">
 <script>
@@ -239,7 +239,7 @@
     <p class="hint" id="nb-sub"></p>
     <div class="nb-actions">
       <button class="btn-primary" id="nb-retry" type="button">오답만 다시 풀기</button>
-      <button class="btn-ghost" id="nb-sug" type="button">✍️ 건의 · 제보</button>
+      <button class="btn-ghost" id="nb-sug" type="button">건의 · 제보</button>
     </div>
     <div class="nb-sheet" id="nb-list"></div>
   </section>
@@ -249,7 +249,7 @@
     <div class="sub-top">
       <div>
         <span class="tag">TIERS &amp; RECORDS</span>
-        <h2 class="sub-title">🏆 티어 · 기록</h2>
+        <h2 class="sub-title">티어 · 기록</h2>
       </div>
       <button class="icon-btn" id="stats-close" type="button" aria-label="홈으로">✕</button>
     </div>
@@ -266,7 +266,7 @@
     <div class="sub-top">
       <div>
         <span class="tag">TRACK LIST</span>
-        <h2 class="sub-title">🎼 수록곡 목록</h2>
+        <h2 class="sub-title">수록곡 목록</h2>
       </div>
       <button class="icon-btn" id="songs-close" type="button" aria-label="홈으로">✕</button>
     </div>
@@ -274,8 +274,8 @@
     <input class="field" id="song-q" type="text" placeholder="곡명 · 아티스트 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div class="seg" id="song-kind">
       <button class="sk-btn on" data-k="all" type="button">전체</button>
-      <button class="sk-btn" data-k="own" type="button">💿 본인 발매</button>
-      <button class="sk-btn" data-k="feat" type="button">🎤 피처링·참여</button>
+      <button class="sk-btn" data-k="own" type="button">본인 발매</button>
+      <button class="sk-btn" data-k="feat" type="button">피처링·참여</button>
     </div>
     <div class="seg" id="song-filter">
       <button class="sf-btn on" data-f="all" type="button">전체</button>
@@ -287,7 +287,7 @@
       <span class="lbl">SORT</span>
       <div class="sv" id="song-sort-list">
         <button class="sort-chip on" data-s="q" type="button">문제 많은 순</button>
-        <button class="sort-chip" data-s="album" type="button">💿 앨범별</button>
+        <button class="sort-chip" data-s="album" type="button">앨범별</button>
         <button class="sort-chip" data-s="name" type="button">가나다순</button>
       </div>
     </div>
@@ -299,7 +299,7 @@
     <div class="sub-top">
       <div>
         <span class="tag">ANONYMOUS BOARD</span>
-        <h2 class="sub-title">💬 건의 · 제보</h2>
+        <h2 class="sub-title">건의 · 제보</h2>
       </div>
       <button class="icon-btn" id="sug-close" type="button" aria-label="홈으로">✕</button>
     </div>
@@ -341,7 +341,7 @@
     <div class="sub-top">
       <div>
         <span class="tag">LIVE LEADERBOARD</span>
-        <h2 class="sub-title">🏆 실시간 랭킹</h2>
+        <h2 class="sub-title">실시간 랭킹</h2>
       </div>
       <div class="sub-tools">
         <button class="icon-btn" id="rank-refresh" type="button" aria-label="새로고침">↻</button>
@@ -1409,7 +1409,7 @@
 
   /* ---------------- tiers ---------------- */
   const TIERS = [
-    { min: 100, key: 'challenger', emoji: '🔥', name: '챌린저', tag: 'THISISJUSTHIS', cmt: '완벽 그 자체. 이쯤 되면 본인이 허승.' },
+    { min: 100, key: 'challenger', emoji: '', name: '챌린저', tag: 'THISISJUSTHIS', cmt: '완벽 그 자체. 이쯤 되면 본인이 허승.' },
     { min: 90, key: 'master', emoji: '🔮', name: '마스터', tag: 'ALL CAPS', cmt: 'ALL CAPS. 이 정도면 저스디스 덕후 인증.' },
     { min: 75, key: 'diamond', emoji: '💎', name: '다이아', tag: '도플갱어', cmt: '도플갱어급 기억력! 웬만한 벌스는 다 꿰뚫었네요.' },
     { min: 60, key: 'platinum', emoji: '🩵', name: '플래티넘', tag: 'LIT 독파', cmt: 'LIT을 독파하는 중. 벌스가 귀에 붙었네요.' },
@@ -1603,7 +1603,7 @@
     const counts = (f === 'all' ? ['easy', 'normal', 'hard'] : [f]).map(d =>
       '<span class="chip-cnt ' + d.charAt(0) + '">' + DIFF_LABEL[d].charAt(0) + ' ' + r.n[d] + '</span>').join('');
     const own = albumOwn(r.album);
-    const albumLine = grouped ? '' : '<div class="alb' + (own ? '' : ' feat') + '">' + (own ? '💿 ' : '🎤 ') + esc(r.album) + (r.track ? ' · ' + r.track + '번 트랙' : '') + '</div>';
+    const albumLine = grouped ? '' : '<div class="alb' + (own ? '' : ' feat') + '">' + (own ? '' : '') + esc(r.album) + (r.track ? ' · ' + r.track + '번 트랙' : '') + '</div>';
     const art = grouped && r.track
       ? '<div class="art num" aria-label="' + r.track + '번 트랙">' + String(r.track).padStart(2, '0') + '</div>'
       : '<div class="art">·</div>';
@@ -1615,7 +1615,7 @@
   }
   function albHeadHTML(g) {
     return '<div class="alb-head' + (g.rows.length === 1 ? ' solo' : '') + '" data-album="' + esc(g.album) + '">' +
-      '<span class="disc">💿</span>' +
+      '<span class="disc"></span>' +
       '<span class="nm">' + esc(g.album) + '</span>' +
       (g.own ? '<span class="own">본인</span>' : '') +
       '<span class="mt">' + (g.year ? g.year + ' · ' : '') + g.rows.length + '곡</span>' +
@@ -1625,7 +1625,7 @@
   function songSectionHead(kind, rows) {
     const qn = rows.reduce((n, r) => n + r.total, 0);
     return '<div class="own-sec' + (kind === 'feat' ? ' feat' : '') + '" data-sec="' + kind + '">' +
-      '<span class="em">' + (kind === 'own' ? '💿' : '🎤') + '</span>' +
+      '<span class="em">' + (kind === 'own' ? '' : '') + '</span>' +
       '<span class="t">' + (kind === 'own' ? '저스디스 본인 발매' : '피처링 · 참여곡') + '</span>' +
       '<span class="ct">' + rows.length + '곡 · ' + qn + '문제</span></div>';
   }
@@ -1657,7 +1657,7 @@
     $('songs-mini').textContent = SONG_KEYS.length + '곡';
     syncSortChips();
     if (!shown.length) {
-      $('song-list').innerHTML = '<div class="nb-empty">🎼<br>해당하는 곡이 없어요.<br>검색어나 난이도를 바꿔 보세요.</div>';
+      $('song-list').innerHTML = '<div class="nb-empty"><br>해당하는 곡이 없어요.<br>검색어나 난이도를 바꿔 보세요.</div>';
       return;
     }
     let html = '';
@@ -1750,7 +1750,7 @@
       grid = rows.join('\n');
     }
     return [
-      '🎤 저스디스 가사 퀴즈',
+      '저스디스 가사 퀴즈',
       t.emoji + ' ' + t.name + ' · ' + t.tag,
       dl + ' · ' + modeName() + ' · ' + answered + '문제',
       '정답 ' + state.correct + '/' + answered + ' (' + pct + '%) · ' + state.score + '점 · 최대 연속 ' + state.bestStreak,
@@ -1942,7 +1942,7 @@
       '<p class="sug-b">' + esc(s.content) + '</p>' +
       '<div class="sug-foot">' +
         '<button class="like-btn' + (liked ? ' on' : '') + '" data-act="like" type="button">👍 추천 <b>' + (s.likes || 0) + '</b></button>' +
-        '<button class="cmt-toggle" data-act="cmt" type="button">💬 댓글 <b>' + cmts.length + '</b></button>' +
+        '<button class="cmt-toggle" data-act="cmt" type="button">댓글 <b>' + cmts.length + '</b></button>' +
       '</div>' +
       '<div class="cmt hidden" data-cmt>' +
         '<div data-cmt-rows>' + cmtListHtml(s.id) + '</div>' +
