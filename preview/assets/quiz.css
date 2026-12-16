@@ -224,7 +224,7 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
   font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--dim);
 }
 .theme-btn:hover { color: var(--ink); }
-.th-glyph { font-size: 11px; }
+.th-glyph { display: none; }
 .th-tx { display: inline; }
 .mode-card .th {
   font-family: var(--mono); font-style: normal; font-size: 8px; letter-spacing: .06em;
@@ -1023,11 +1023,7 @@ body[data-view="mobile"] .bar-in,
 body[data-view="mobile"] .lead-in,
 body[data-view="mobile"] .wrap,
 body[data-view="mobile"] .foot-in { max-width: 448px; margin-left: auto; margin-right: auto; }
-body[data-view="mobile"] .lead-in { padding: 8px var(--gut) 9px; gap: 8px; }
-body[data-view="mobile"] .kicker { font-size: 8px; letter-spacing: .16em; gap: 7px; }
-body[data-view="mobile"] .lead-stat { font-size: 8px; letter-spacing: .12em; gap: 6px; }
-body[data-view="mobile"] .lead-stat b { font-size: 10.5px; }
-body[data-view="mobile"] .lead-stat .lb { font-size: 8px; padding-left: 7px; }
+body[data-view="mobile"] .lead { display: none; }
 body[data-view="mobile"] .bar-nav { gap: 12px; }
 body[data-view="mobile"] .bar-link { display: none; }
 body[data-view="mobile"] .bar-quiz { display: none; }
@@ -1038,8 +1034,8 @@ body[data-view="mobile"] .viewsw-btn { padding: 5px 7px; font-size: 8px; letter-
 body[data-view="mobile"] .theme-btn { gap: 4px; font-size: 8px; letter-spacing: .1em; }
 body[data-view="mobile"] .th-glyph { font-size: 9px; }
 
-body[data-view="mobile"] .hero { padding-top: 12px; }
-body[data-view="mobile"] .hero-grid { grid-template-columns: 1fr; gap: 22px; padding-bottom: 22px; }
+body[data-view="mobile"] .hero { padding-top: 14px; }
+body[data-view="mobile"] .hero-grid { grid-template-columns: 1fr; gap: 18px; padding-bottom: 16px; }
 body[data-view="mobile"] .setup { border-left: 0; padding-left: 0; }
 body[data-view="mobile"] .hero-left > .kicker { display: none; }
 body[data-view="mobile"] .mast { --word: 62px; padding-bottom: 12px; }
@@ -1053,14 +1049,14 @@ body[data-view="mobile"] .hero-meta { grid-template-columns: minmax(0, 1fr) auto
 body[data-view="mobile"] .spec li { padding: 8px 8px 7px; }
 body[data-view="mobile"] .spec span { font-size: 7px; letter-spacing: .18em; }
 body[data-view="mobile"] .spec b { font-size: 18px; }
-body[data-view="mobile"] .dial { width: 54px; height: 54px; }
-body[data-view="mobile"] .dial svg { width: 54px; height: 54px; }
-body[data-view="mobile"] .dial .ring-num { font-size: 11px; }
-body[data-view="mobile"] .dial .ring-num small { font-size: 6px; letter-spacing: .12em; }
+body[data-view="mobile"] .dial { width: 62px; height: 62px; }
+body[data-view="mobile"] .dial svg { width: 62px; height: 62px; }
+body[data-view="mobile"] .dial .ring-num { font-size: 12px; }
+body[data-view="mobile"] .dial .ring-num small { font-size: 6px; letter-spacing: .1em; }
 
 body[data-view="mobile"] .setup-hd { padding: 9px 0; }
 body[data-view="mobile"] .setup-hd b { font-size: 13px; }
-body[data-view="mobile"] .set-row { grid-template-columns: 1fr; gap: 8px; padding: 11px 0; }
+body[data-view="mobile"] .set-row { grid-template-columns: 1fr; gap: 6px; padding: 9px 0; }
 body[data-view="mobile"] .set-lbl { display: flex; align-items: baseline; gap: 8px; }
 body[data-view="mobile"] .set-lbl b { display: inline; font-size: 11.5px; }
 body[data-view="mobile"] .diff-btn { padding: 8px 2px 7px; }

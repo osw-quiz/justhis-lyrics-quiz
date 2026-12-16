@@ -11,7 +11,7 @@
 <link rel="icon" href="../og-image.png">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/quiz.css?v=20261216b">
+<link rel="stylesheet" href="assets/quiz.css?v=20261216c">
 </head>
 <body data-view="pc" data-theme="dark" data-pack="lit">
 <script>
@@ -730,7 +730,7 @@
       info.textContent = dl + '이 모드 문제가 없어요. 난이도나 모드를 바꿔 주세요.';
       info.classList.add('warn');
     } else {
-      info.textContent = '이 모드 ' + pool.length + '문제 · 정복 ' + m + '문제';
+      info.textContent = '이 모드 ' + pool.length.toLocaleString() + '문제 · 정복 ' + m + '문제';
     }
     $('start-btn').disabled = pool.length === 0;
     const note = state.mode === 'beginner' ? '쉬움 고정 · 단독곡 위주 · 객관식 + 힌트'
@@ -742,7 +742,7 @@
     const best = ls.get('best_' + state.mode + (state.diff === 'all' ? '' : '_' + state.diff), '0');
     const dname = state.mode === 'beginner' ? '초보자 연습 · '
       : state.diff === 'all' ? '' : DIFF_LABEL[state.diff] + ' · ';
-    $('hero-sub').textContent = '최고 ' + best + '점 · ' + dname + pool.length + '문제 풀 수 있어요.';
+    $('hero-sub').textContent = '최고 ' + best + '점 · ' + dname + pool.length.toLocaleString() + '문제 풀 수 있어요.';
     const nb = notebookCount();
     $('nb-count').textContent = nb;
     if ($('nb-open')) $('nb-open').disabled = false;
