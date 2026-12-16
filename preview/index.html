@@ -11,7 +11,7 @@
 <link rel="icon" href="../og-image.png">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/quiz.css?v=20261217b">
+<link rel="stylesheet" href="assets/quiz.css?v=20261217c">
 </head>
 <body data-view="pc" data-theme="dark" data-pack="lit">
 <script>
@@ -1049,21 +1049,23 @@
       const chips = shuffle(q.chips || []);
       area.innerHTML = '<div class="build" id="build"><span class="ph">단어를 순서대로 눌러 보세요</span></div>' +
         '<div class="chips-wrap" id="chips">' + chips.map((w, i) =>
-          '<button class="chip" data-i="' + i + '" type="button">' + esc(w) + '</button>').join('') + '</div>' +
+          '<button class="chip" data-i="' + i + '" type="button" aria-pressed="false">' + esc(w) + '</button>').join('') + '</div>' +
         '<div class="actions"><button class="btn-primary" id="chip-submit" type="button">정답 확인</button>' +
         '<button class="btn-ghost" id="chip-clear" type="button">지우기</button></div>';
       setupChips(area, q, chips);
     } else if (q.type === 'order') {
       const items = q.items || [];
       const order = shuffle(items.map((t, i) => i));
-      area.innerHTML = '<div class="seq" id="seq"><span class="ph" style="font-size:12.5px;color:var(--muted)">아래 줄을 순서대로 탭하세요</span></div>' +
-        '<div class="order-list" id="order-list">' + order.map(i =>
-          '<button class="order-item" data-i="' + i + '" type="button">' + esc(items[i]) + '</button>').join('') + '</div>' +
-        '<div class="actions"><button class="btn-primary" id="order-submit" type="button">정답 확인</button>' +
+      area.innerHTML = '<div class="seq" id="seq"><span class="ph">아래 줄을 순서대로 탭하세요</span></div>' +
+        '<div class="order-list" id="order-list">' + order.map((i, pos) =>
+          '<button class="order-item" data-i="' + i + '" data-pos="' + pos + '" type="button" aria-pressed="false">' +
+            '<span class="num" aria-hidden="true">' + String(pos + 1).padStart(2, '0') + '</span>' +
+            '<span class="tx">' + esc(items[i]) + '</span></button>').join('') + '</div>' +
+        '<div class="actions"><button class="btn-primary" id="order-submit" type="button" disabled>정답 확인</button>' +
         '<button class="btn-ghost" id="order-clear" type="button">지우기</button></div>';
       setupOrder(area, q);
     } else {
-      area.innerHTML = '<input class="input" id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="정답 입력">' +
+      area.innerHTML = '<input class="input" id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="정답 입력">' +
         '<div class="actions"><button class="btn-primary" id="sub-submit" type="button">정답 확인</button></div>' +
         '<p class="hint">띄어쓰기·대소문자·철자가 조금 달라도 뉘앙스가 맞으면 정답이에요.</p>';
       const input = $('ans');
@@ -1083,9 +1085,15 @@
         build.innerHTML = '<span class="ph">단어를 순서대로 눌러 보세요</span>';
       } else {
         build.innerHTML = chosen.map((i, k) =>
-          '<span class="tok" data-k="' + k + '">' + esc(wordsList[i]) + '</span>').join('');
+          '<span class="tok" data-k="' + k + '" role="button" tabindex="0" aria-label="' + esc(wordsList[i]) + ' 빼기">' + esc(wordsList[i]) + '</span>').join('');
       }
-      chips.forEach(c => c.classList.toggle('used', chosen.includes(Number(c.dataset.i))));
+      chips.forEach(c => {
+        const used = chosen.includes(Number(c.dataset.i));
+        c.classList.toggle('used', used);
+        c.setAttribute('aria-pressed', used ? 'true' : 'false');
+      });
+      const sub = $('chip-submit');
+      if (sub) sub.disabled = state.locked || !chosen.length;
     }
     chips.forEach(c => c.onclick = () => {
       if (state.locked) return;
@@ -1111,6 +1119,13 @@
       if (!t || state.locked) return;
       chosen.splice(Number(t.dataset.k), 1); draw();
     };
+    build.onkeydown = e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const t = e.target.closest('.tok');
+      if (!t || state.locked) return;
+      e.preventDefault();
+      chosen.splice(Number(t.dataset.k), 1); draw();
+    };
     $('chip-clear').onclick = () => { chosen.length = 0; draw(); };
     $('chip-submit').onclick = () => {
       if (state.locked) return;
@@ -1128,19 +1143,28 @@
     const items = q.items;
     let chosen = [];
     const seq = $('seq');
+    const submit = $('order-submit');
     function draw() {
       seq.innerHTML = chosen.length
-        ? chosen.map((i, k) => '<div class="item" data-k="' + k + '">' + (k + 1) + '. ' + esc(items[i]) + '</div>').join('')
-        : '<span class="ph" style="font-size:12.5px;color:var(--muted)">아래 줄을 순서대로 탭하세요</span>';
+        ? chosen.map((i, k) => '<div class="item" data-k="' + k + '" role="button" tabindex="0" aria-label="' + (k + 1) + '번째 줄 빼기">' +
+            '<span class="sn">' + (k + 1) + '</span><span class="st">' + esc(items[i]) + '</span>' +
+            '<span class="sx" aria-hidden="true">취소</span></div>').join('')
+        : '<span class="ph">아래 줄을 순서대로 탭하세요</span>';
       area.querySelectorAll('.order-item').forEach(b => {
-        b.style.opacity = chosen.includes(Number(b.dataset.i)) ? '.35' : '1';
+        const at = chosen.indexOf(Number(b.dataset.i));
+        b.classList.toggle('picked', at >= 0);
+        b.setAttribute('aria-pressed', at >= 0 ? 'true' : 'false');
+        const n = b.querySelector('.num');
+        if (n) n.textContent = String((at >= 0 ? at : Number(b.dataset.pos)) + 1).padStart(2, '0');
       });
+      if (submit) submit.disabled = state.locked || chosen.length < items.length;
     }
     area.querySelectorAll('.order-item').forEach(b => b.onclick = () => {
       if (state.locked) return;
       const i = Number(b.dataset.i);
-      if (chosen.includes(i)) return;
-      chosen.push(i); draw();
+      const at = chosen.indexOf(i);
+      if (at >= 0) chosen.splice(at, 1); else chosen.push(i);   /* 고른 줄을 다시 탭하면 바로 빼진다 */
+      draw();
     });
     /* 초보자 힌트: 정답 순서대로 앞줄부터 고정 */
     orderHintHook = function (step) {
@@ -1159,13 +1183,21 @@
       if (!t || state.locked) return;
       chosen.splice(Number(t.dataset.k), 1); draw();
     };
+    seq.onkeydown = e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const t = e.target.closest('.item');
+      if (!t || state.locked) return;
+      e.preventDefault();
+      chosen.splice(Number(t.dataset.k), 1); draw();
+    };
     $('order-clear').onclick = () => { chosen = []; draw(); };
     $('order-submit').onclick = () => {
       if (state.locked || chosen.length < items.length) return;
       const made = chosen.map(i => items[i]);
       const ok = made.join('|') === q.answer;
       state.locked = true;
-      seq.classList.add(ok ? 'correct' : 'wrong');
+      seq.classList.add(ok ? 'correct' : 'wrong', 'locked');
+      area.querySelectorAll('.order-item').forEach(b => { b.disabled = true; });
       showFeedback(ok, false, q, made.join(' → '));
     };
     draw();
@@ -2314,6 +2346,28 @@
     rank: function () { hideAllViews(); openRank('all', 'home'); },
     board: function () { hideAllViews(); openSug(null, 'home'); }
   };
+
+  /* ---------------- PC 키보드 편의 — 1~9번 보기 선택, Enter로 다음 문제 ---------------- */
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (document.querySelector('.sheet.open') || document.querySelector('.theme-pop:not(.hidden)')) return;
+    if ($('view-play').classList.contains('hidden')) return;
+    if (e.key === 'Enter') {
+      const next = $('next-btn');
+      if ($('fb').classList.contains('open') && next) { e.preventDefault(); next.click(); }
+      return;
+    }
+    if (/^[1-9]$/.test(e.key) && !state.locked) {
+      const n = Number(e.key);
+      const area = $('answer-area');
+      const opts = area.querySelectorAll('.opt');
+      if (opts.length && n <= opts.length) { e.preventDefault(); opts[n - 1].click(); return; }
+      const ox = area.querySelectorAll('.ox-btn');
+      if (ox.length && n <= 2) { e.preventDefault(); ox[n - 1].click(); }
+    }
+  });
 
   /* ---------------- boot ---------------- */
   renderHome();

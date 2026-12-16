@@ -2,15 +2,16 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" id="viewport-meta">
 <title>저스디스 가사 퀴즈 (1,569문제 · 228곡)</title>
-<meta name="description" content="저스디스 본인 벌스 전용 가사 퀴즈! 쉬움·보통·어려움 3단계, 오답노트, 7단계 티어 도전.">
-<meta name="theme-color" content="#0f0f10">
+<meta name="description" content="저스디스 본인 벌스 전용 가사 퀴즈! 쉬움·보통·어려움 3단계, 오답노트, 7단계 티어 도전. 빈칸·다음 줄·곡 제목·순서 배열까지 20유형.">
+<meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://osw-quiz.github.io/justhis-lyrics-quiz/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=JetBrains+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="og-image.png">
+<link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/quiz.css?v=20261217c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="저스디스 가사 퀴즈">
 <meta property="og:locale" content="ko_KR">
@@ -26,1070 +27,192 @@
 <meta name="twitter:title" content="저스디스 가사 퀴즈 (1,569문제 · 228곡)">
 <meta name="twitter:description" content="저스디스 본인 벌스 전용 가사 퀴즈! 쉬움·보통·어려움 3단계, 오답노트, 7단계 티어 도전.">
 <meta name="twitter:image" content="https://osw-quiz.github.io/justhis-lyrics-quiz/og-image.png">
-<style>
-  :root {
-    --bg: #F3EFE6;
-    --paper: #FBF8F1;
-    --paper-2: #EDE6D8;
-    --ink: #14100C;
-    --ink-2: #4C443A;
-    --muted: #857A69;
-    --line: rgba(20, 16, 12, 0.14);
-    --accent: #C2410C;
-    --accent-ink: #C2410C;
-    --accent-soft: rgba(194, 65, 12, 0.12);
-    --gold: #A16207;
-    --gold-soft: rgba(161, 98, 7, 0.15);
-    --accent2: #14100C;
-    --on-accent2: #FFFFFF;
-    --accent2-ink: #14100C;
-    --accent2-soft: rgba(20, 16, 12, 0.08);
-    --btn-secondary-bg: #14100C;
-    --btn-secondary-fg: #FFFFFF;
-    --btn-secondary-border: #14100C;
-    --ok: var(--accent2-ink);
-    --ok-soft: var(--accent2-soft);
-    --on-ok: var(--on-accent2);
-    --bad: #B91C1C;
-    --bad-soft: rgba(185, 28, 28, 0.10);
-    --on-accent: #FFFFFF;
-    --glow1: rgba(194, 65, 12, 0.10);
-    --glow2: rgba(161, 98, 7, 0.08);
-    --shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 10px 24px -18px rgba(20,16,12,.55);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0C0A09;
-      --paper: #17130F;
-      --paper-2: #221C16;
-      --ink: #F6F1E7;
-      --ink-2: #C3B8A6;
-      --muted: #8B8071;
-      --line: rgba(246, 241, 231, 0.14);
-      --accent: #F97316;
-      --accent-ink: #FDBA74;
-      --accent-soft: rgba(249, 115, 22, 0.16);
-      --gold: #EAB308;
-      --gold-soft: rgba(234, 179, 8, 0.16);
-      --accent2: #F6F1E7;
-      --on-accent2: #10100E;
-      --accent2-ink: #F6F1E7;
-      --accent2-soft: rgba(246, 241, 231, 0.12);
-      --btn-secondary-bg: #F6F1E7;
-      --btn-secondary-fg: #10100E;
-      --btn-secondary-border: #F6F1E7;
-      --ok: var(--accent2-ink);
-      --ok-soft: var(--accent2-soft);
-      --on-ok: var(--on-accent2);
-      --bad: #F87171;
-      --bad-soft: rgba(248, 113, 113, 0.14);
-      --shadow: 0 10px 26px -20px rgba(0,0,0,.9);
-    }
-  }
-  :root[data-theme="light"] {
-    --bg: #F3EFE6; --paper: #FBF8F1; --paper-2: #EDE6D8; --ink: #14100C; --ink-2: #4C443A;
-    --muted: #857A69; --line: rgba(20,16,12,.14); --accent: #C2410C; --accent-ink: #C2410C; --accent-soft: rgba(194,65,12,.12);
-    --gold: #A16207; --gold-soft: rgba(161,98,7,.15); --accent2: #14100C; --on-accent2: #FFFFFF; --accent2-ink: #14100C; --accent2-soft: rgba(20,16,12,.08); --btn-secondary-bg: #14100C; --btn-secondary-fg: #FFFFFF; --btn-secondary-border: #14100C; --ok: var(--accent2-ink); --ok-soft: var(--accent2-soft); --on-ok: var(--on-accent2);
-    --bad: #B91C1C; --bad-soft: rgba(185,28,28,.10);
-  }
-  :root[data-theme="dark"] {
-    --bg: #0C0A09; --paper: #17130F; --paper-2: #221C16; --ink: #F6F1E7; --ink-2: #C3B8A6;
-    --muted: #8B8071; --line: rgba(246,241,231,.14); --accent: #F97316; --accent-ink: #FDBA74; --accent-soft: rgba(249,115,22,.16);
-    --gold: #EAB308; --gold-soft: rgba(234,179,8,.16); --accent2: #F6F1E7; --on-accent2: #10100E; --accent2-ink: #F6F1E7; --accent2-soft: rgba(246,241,231,.12);
-    --btn-secondary-bg: #F6F1E7; --btn-secondary-fg: #10100E; --btn-secondary-border: #F6F1E7;
-    --bad: #F87171; --bad-soft: rgba(248,113,113,.14); --ok: var(--accent2-ink); --ok-soft: var(--accent2-soft); --on-ok: var(--on-accent2);
-  }
-
-  /* ---------- 앨범 색조합 테마 5종 (실제 앨범 커버 색감 / 2026-12-13) ----------
-     accent  = 주 강조색 (시작 버튼·진행바·선택 칩·포인트)
-     accent2 = 보조 강조색 (초보자 연습 버튼·정답/쉬움 강조)
-     gold    = 3번째 톤 (보통 난이도·힌트 박스)   bad = 오답 톤
-     ok/ok-soft/on-ok 는 accent2 계열 별칭 — 초록을 테마 색으로 교체 */
-  /* LIT — 하양 · 검정 · 주황 */
-  :root[data-theme="theme-lit"] {
-    --bg: #f7f7f7; --paper: #ffffff; --paper-2: #f0efec; --ink: #111111; --ink-2: #3b3b3b;
-    --muted: #6b6b6b; --line: rgba(17,17,17,.14);
-    --accent: #f97316; --on-accent: #1a1005; --accent-ink: #c2410c; --accent-soft: rgba(249,115,22,.13);
-    --accent2: #111111; --on-accent2: #ffffff; --accent2-ink: #111111; --accent2-soft: rgba(17,17,17,.08);
-    --btn-secondary-bg: #111111; --btn-secondary-fg: #ffffff; --btn-secondary-border: #111111;
-    --gold: #92400e; --gold-soft: rgba(180,83,9,.12);
-    --ok: var(--accent2-ink); --ok-soft: var(--accent2-soft); --on-ok: var(--on-accent2);
-    --bad: #b91c1c; --bad-soft: rgba(185,28,28,.10);
-    --glow1: rgba(249,115,22,.10); --glow2: rgba(17,17,17,.05);
-    --shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 24px -18px rgba(17,17,17,.35);
-  }
-  /* 2 MANY HOMES 4 1 KID — 검정 · 레드 · 그린 */
-  :root[data-theme="theme-2mh41k"] {
-    --bg: #090906; --paper: #16150f; --paper-2: #23211a; --ink: #f5f2e9; --ink-2: #cfc9ba;
-    --muted: #9a9384; --line: rgba(245,242,233,.16);
-    --accent: #dc2626; --on-accent: #fff5f5; --accent-ink: #f87171; --accent-soft: rgba(220,38,38,.20);
-    --accent2: #439f36; --on-accent2: #061206; --accent2-ink: #6ee7a0; --accent2-soft: rgba(67,159,54,.22);
-    --btn-secondary-bg: #439f36; --btn-secondary-fg: #061206; --btn-secondary-border: #439f36;
-    --gold: #d5c9b5; --gold-soft: rgba(213,201,181,.14);
-    --ok: var(--accent2-ink); --ok-soft: var(--accent2-soft); --on-ok: var(--on-accent2);
-    --bad: #f87171; --bad-soft: rgba(248,113,113,.16);
-    --glow1: rgba(220,38,38,.16); --glow2: rgba(67,159,54,.10);
-    --shadow: 0 10px 26px -20px rgba(0,0,0,.95);
-  }
-  /* 4 the Youth — 스카이블루 · 블랙 */
-  :root[data-theme="theme-4ty"] {
-    --bg: #cfe4f6; --paper: #ffffff; --paper-2: #e4f0fb; --ink: #0d1117; --ink-2: #24303d;
-    --muted: #51637a; --line: rgba(13,17,23,.18);
-    --accent: #0d1117; --on-accent: #ffffff; --accent-ink: #0d1117; --accent-soft: rgba(13,17,23,.09);
-    --accent2: #1b6fa5; --on-accent2: #ffffff; --accent2-ink: #14567f; --accent2-soft: rgba(27,111,165,.14);
-    --btn-secondary-bg: #1b6fa5; --btn-secondary-fg: #ffffff; --btn-secondary-border: #1b6fa5;
-    --gold: #2f5e7d; --gold-soft: rgba(125,163,195,.28);
-    --ok: var(--accent2-ink); --ok-soft: var(--accent2-soft); --on-ok: var(--on-accent2);
-    --bad: #b91c1c; --bad-soft: rgba(185,28,28,.12);
-    --glow1: rgba(185,216,239,.55); --glow2: rgba(125,163,195,.35);
-    --shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 10px 24px -18px rgba(13,17,23,.35);
-  }
-  /* Re: Tired. — 아이보리 · 블루그레이 */
-  :root[data-theme="theme-retired"] {
-    --bg: #f8f7f4; --paper: #ffffff; --paper-2: #ece7dc; --ink: #2b2723; --ink-2: #4f4a44;
-    --muted: #6b645b; --line: rgba(43,39,35,.15);
-    --accent: #64748b; --on-accent: #ffffff; --accent-ink: #475569; --accent-soft: rgba(100,116,139,.13);
-    --accent2: #2b2723; --on-accent2: #f8f7f4; --accent2-ink: #2b2723; --accent2-soft: rgba(43,39,35,.08);
-    --btn-secondary-bg: #2b2723; --btn-secondary-fg: #f8f7f4; --btn-secondary-border: #2b2723;
-    --gold: #56637a; --gold-soft: rgba(132,146,168,.20);
-    --ok: var(--accent2-ink); --ok-soft: var(--accent2-soft); --on-ok: var(--on-accent2);
-    --bad: #b91c1c; --bad-soft: rgba(185,28,28,.10);
-    --glow1: rgba(132,146,168,.18); --glow2: rgba(229,224,214,.55);
-    --shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 24px -18px rgba(43,39,35,.30);
-  }
-  /* Do Not Go Gentle Into That Good Night — 미드나잇 차콜 · 더스티 로즈 */
-  :root[data-theme="theme-dngg"] {
-    --bg: #121419; --paper: #1e2026; --paper-2: #272a31; --ink: #f3ede8; --ink-2: #d5cbc4;
-    --muted: #a39187; --line: rgba(243,237,232,.16);
-    --accent: #dbc3bf; --on-accent: #1a1418; --accent-ink: #dbc3bf; --accent-soft: rgba(219,195,191,.16);
-    --accent2: #a39187; --on-accent2: #121014; --accent2-ink: #c8b3ab; --accent2-soft: rgba(163,145,135,.22);
-    --btn-secondary-bg: #a39187; --btn-secondary-fg: #121014; --btn-secondary-border: #a39187;
-    --gold: #b8ac9b; --gold-soft: rgba(154,143,128,.18);
-    --ok: var(--accent2-ink); --ok-soft: var(--accent2-soft); --on-ok: var(--on-accent2);
-    --bad: #f0a6a0; --bad-soft: rgba(240,166,160,.15);
-    --glow1: rgba(219,195,191,.12); --glow2: rgba(111,106,99,.18);
-    --shadow: 0 10px 26px -20px rgba(0,0,0,.95);
-  }
-
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
-  body {
-    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    line-height: 1.5;
-    background-image:
-      radial-gradient(circle at 18% -10%, var(--glow1), transparent 45%),
-      radial-gradient(circle at 90% 4%, var(--glow2), transparent 40%);
-    background-attachment: fixed;
-  }
-  button { font-family: inherit; }
-
-  .wrap {
-    max-width: 560px; margin: 0 auto;
-    padding: calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
-  }
-
-  /* ---------- header ---------- */
-  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .disc {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: repeating-radial-gradient(circle at center, var(--ink) 0 2px, var(--paper-2) 2px 4px);
-    border: 1px solid var(--line); position: relative; flex-shrink: 0;
-  }
-  .disc::after {
-    content: ""; position: absolute; inset: 15px; border-radius: 50%;
-    background: var(--accent);
-  }
-  .tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: .16em; color: var(--accent-ink); }
-  h1 { font-family: 'Do Hyeon', sans-serif; font-weight: 400; font-size: 25px; margin: 1px 0 0; letter-spacing: -.01em; line-height: 1.15; }
-  .hdr-right { display: flex; align-items: center; gap: 6px; }
-  .pill {
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
-    padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line);
-    background: var(--paper); color: var(--ink-2); white-space: nowrap;
-  }
-  .icon-btn {
-    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
-    background: var(--paper); color: var(--ink); font-size: 15px; cursor: pointer;
-  }
-
-  /* ---------- home ---------- */
-  .hero {
-    background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
-    padding: 18px; box-shadow: var(--shadow); margin-bottom: 12px;
-    position: relative; overflow: hidden;
-  }
-  .hero::after {
-    content: "JUSTHIS"; position: absolute; right: -6px; bottom: -18px;
-    font-family: 'Do Hyeon', sans-serif; font-size: 72px; color: var(--ink); opacity: .055; letter-spacing: -.03em;
-  }
-  .hero-top { display: flex; align-items: center; gap: 14px; }
-  .ring { width: 78px; height: 78px; flex-shrink: 0; position: relative; }
-  .ring svg { transform: rotate(-90deg); }
-  .ring-num {
-    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700;
-  }
-  .ring-num small { font-size: 9px; color: var(--muted); font-weight: 500; }
-  .hero-copy h2 { font-family: 'Do Hyeon', sans-serif; font-size: 19px; margin: 0 0 3px; font-weight: 400; }
-  .hero-copy p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
-  .hero-stats { display: flex; gap: 16px; margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
-  .hs { display: flex; flex-direction: column; }
-  .hs b { font-family: 'JetBrains Mono', monospace; font-size: 15px; }
-  .hs span { font-size: 10.5px; color: var(--muted); letter-spacing: .04em; }
-
-  .sec-label {
-    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
-    letter-spacing: .14em; color: var(--muted); margin: 16px 0 8px;
-  }
-  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .mode-card {
-    text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 15px;
-    padding: 12px 13px; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; gap: 3px;
-    box-shadow: var(--shadow);
-  }
-  .mode-card .em { font-size: 18px; line-height: 1; }
-  .mode-card b { font-size: 14px; font-weight: 700; }
-  .mode-card small { font-size: 11px; color: var(--muted); }
-  .mode-card.active { border-color: var(--accent-ink); background: var(--accent-soft); }
-  .mode-card.wide { grid-column: span 2; flex-direction: row; align-items: center; gap: 10px; }
-
-  .diff-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .diff-btn {
-    padding: 9px 4px 8px; border-radius: 12px; border: 1px solid var(--line);
-    background: var(--paper); color: var(--ink-2); font-size: 12.5px; font-weight: 700;
-    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px;
-  }
-  .diff-btn small { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; color: var(--muted); }
-  .diff-btn[data-diff="all"].active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .diff-btn[data-diff="all"].active small { color: var(--bg); opacity: .7; }
-  .diff-btn[data-diff="easy"].active { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
-  .diff-btn[data-diff="easy"].active small { color: var(--ok); }
-  .diff-btn[data-diff="normal"].active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
-  .diff-btn[data-diff="normal"].active small { color: var(--gold); }
-  .diff-btn[data-diff="hard"].active { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
-  .diff-btn[data-diff="hard"].active small { color: var(--bad); }
-
-  .len-row { display: flex; gap: 8px; }
-  .len-btn {
-    flex: 1; padding: 10px 0; border-radius: 12px; border: 1px solid var(--line);
-    background: var(--paper); color: var(--ink-2); font-size: 13px; font-weight: 700; cursor: pointer;
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .len-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-
-  .start-btn {
-    width: 100%; margin-top: 14px; padding: 15px; border: none; border-radius: 14px;
-    background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 800; cursor: pointer;
-    letter-spacing: .01em;
-  }
-  .start-btn:active { transform: translateY(1px); }
-
-  /* ---------- play ---------- */
-  .hud { display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-2); margin-bottom: 7px; }
-  .hud .streak { color: var(--accent-ink); font-weight: 700; }
-  .bar { height: 5px; background: var(--paper-2); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
-  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
-
-  .card {
-    background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
-    padding: 18px 17px; box-shadow: var(--shadow); position: relative;
-  }
-  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-  .badge {
-    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: .04em;
-    padding: 3px 7px; border-radius: 5px; background: var(--paper-2); color: var(--ink-2);
-  }
-  .badge.type { background: var(--accent-soft); color: var(--accent-ink); }
-  .badge.d-easy { background: var(--ok-soft); color: var(--ok); }
-  .badge.d-normal { background: var(--gold-soft); color: var(--gold); }
-  .badge.d-hard { background: var(--bad-soft); color: var(--bad); }
-  .badge.d-all { background: var(--paper-2); color: var(--ink-2); }
-  .lyric {
-    font-size: 19px; font-weight: 600; line-height: 1.62; white-space: pre-line; margin: 2px 0 0;
-    word-break: keep-all;
-  }
-  .lyric.big { font-size: 21px; }
-  .lyric .blank {
-    display: inline-block; min-width: 74px; padding: 0 6px; margin: 0 2px;
-    border-bottom: 2px solid var(--accent); color: var(--accent-ink); font-weight: 800; text-align: center;
-  }
-  .lyric .fixword {
-    color: var(--bad); font-weight: 800;
-    border-bottom: 2px dashed var(--bad); padding: 0 2px;
-  }
-  .next-hint {
-    display: inline-block; margin-top: 6px; color: var(--accent-ink);
-    font-family: 'JetBrains Mono', monospace; font-weight: 800; letter-spacing: 2px;
-    font-size: 16px; line-height: 1.5; word-break: break-word;
-  }
-  .next-cnt {
-    font-family: inherit; font-size: 12px; font-weight: 700; color: var(--muted);
-    letter-spacing: 0; margin-left: 4px; vertical-align: middle;
-  }
-  .prompt-line { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
-  .prompt-line.lead-prompt { font-size: 18px; font-weight: 700; color: var(--ink); margin-top: 0; line-height: 1.45; word-break: keep-all; }
-  .ctx-hint {
-    display: block; margin-top: 10px; padding-left: 10px; border-left: 2px solid var(--line);
-    font-size: 13.5px; font-weight: 500; color: var(--muted); line-height: 1.6; white-space: pre-line;
-  }
-  .ctx-hint b { font-weight: 700; color: var(--ink-2); }
-  .quote-mark { font-family: 'Do Hyeon', sans-serif; font-size: 30px; color: var(--accent-ink); line-height: .6; display: block; }
-
-  /* choices */
-  .opts { display: grid; gap: 8px; margin-top: 16px; }
-  .opt {
-    display: flex; align-items: center; gap: 10px; text-align: left;
-    background: var(--paper); border: 1px solid var(--line); border-radius: 13px;
-    padding: 13px 13px; color: var(--ink); font-size: 15px; font-weight: 600; cursor: pointer;
-  }
-  .opt .n { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
-  .opt.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
-  .opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
-  .opt:disabled { cursor: default; }
-
-  .ox-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-  .ox-btn {
-    padding: 22px 0; border-radius: 16px; border: 1px solid var(--line); background: var(--paper);
-    font-family: 'Do Hyeon', sans-serif; font-size: 34px; color: var(--ink); cursor: pointer;
-  }
-  .ox-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
-  .ox-btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
-
-  .input {
-    width: 100%; margin-top: 16px; padding: 14px; border-radius: 13px; border: 1.5px solid var(--line);
-    background: var(--paper); color: var(--ink); font-size: 16px; font-weight: 600; outline: none;
-  }
-  .input:focus { border-color: var(--accent-ink); }
-  .input.correct { border-color: var(--ok); background: var(--ok-soft); }
-  .input.wrong { border-color: var(--bad); background: var(--bad-soft); }
-  .hint { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
-
-  .chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
-  .chip {
-    padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper);
-    font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer;
-  }
-  .chip.used { opacity: .28; }
-  .build {
-    min-height: 52px; margin-top: 14px; padding: 10px; border-radius: 12px; border: 1px dashed var(--line);
-    background: var(--paper-2); display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-  }
-  .build .tok {
-    padding: 6px 9px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; font-size: 13.5px; font-weight: 600;
-  }
-  .build .ph { font-size: 12.5px; color: var(--muted); }
-  .build.correct { border-color: var(--ok); background: var(--ok-soft); }
-  .build.wrong { border-color: var(--bad); background: var(--bad-soft); }
-
-  .order-list { display: grid; gap: 7px; margin-top: 14px; }
-  .order-item {
-    text-align: left; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--line);
-    background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; gap: 9px;
-  }
-  .order-item .num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
-  .seq { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
-  .seq .item { padding: 10px 12px; border-radius: 10px; background: var(--paper-2); font-size: 13.5px; }
-
-  .actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
-  .btn-primary {
-    padding: 14px; border: none; border-radius: 13px; background: var(--accent); color: var(--on-accent);
-    font-size: 15px; font-weight: 800; cursor: pointer;
-  }
-  .btn-primary:disabled { opacity: .45; }
-  .btn-ghost {
-    padding: 14px 16px; border-radius: 13px; border: 1px solid var(--line); background: var(--paper-2);
-    color: var(--ink-2); font-size: 13.5px; font-weight: 700; cursor: pointer;
-  }
-
-  .fb { display: none; margin-top: 14px; border-radius: 14px; padding: 14px; background: var(--paper-2); border: 1px solid var(--line); }
-  .fb.open { display: block; }
-  .fb h3 { margin: 0 0 4px; font-size: 15px; }
-  .fb .answer { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
-  .fb .note { font-size: 12.5px; color: var(--ink-2); margin: 0; }
-  .fb .meta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); margin-top: 8px; }
-  .fb .next { width: 100%; margin-top: 12px; }
-
-  /* ---------- result ---------- */
-  .result { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px 18px; text-align: center; box-shadow: var(--shadow); }
-  .rank { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--accent-ink); }
-  .big-score { font-family: 'Do Hyeon', sans-serif; font-size: 52px; margin: 4px 0 2px; line-height: 1; }
-  .result p { color: var(--ink-2); font-size: 13.5px; }
-  .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
-  .rg { background: var(--paper-2); border-radius: 12px; padding: 10px 6px; }
-  .rg b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 16px; }
-  .rg span { font-size: 10px; color: var(--muted); }
-  .wrong-list { text-align: left; margin-top: 14px; }
-  .wrong-list h4 { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .1em; color: var(--muted); margin: 0 0 8px; }
-  .wl { font-size: 12.5px; color: var(--ink-2); padding: 8px 10px; border-left: 2px solid var(--bad); background: var(--bad-soft); border-radius: 6px; margin-bottom: 6px; }
-  .wl b { color: var(--ink); }
-
-  /* ---------- sheet ---------- */
-  .sheet-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,.42); opacity: 0; pointer-events: none;
-    transition: opacity .2s ease; z-index: 40;
-  }
-  .sheet-bg.open { opacity: 1; pointer-events: auto; }
-  .sheet {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 41;
-    background: var(--bg); border-radius: 22px 22px 0 0; border-top: 1px solid var(--line);
-    max-height: 78vh; overflow-y: auto; transform: translateY(102%); transition: transform .24s ease;
-    padding: 8px 16px calc(24px + env(safe-area-inset-bottom));
-  }
-  .sheet.open { transform: translateY(0); }
-  .sheet-handle { width: 42px; height: 4px; border-radius: 99px; background: var(--line); margin: 6px auto 12px; }
-  .sheet h3 { font-family: 'Do Hyeon', sans-serif; font-weight: 400; font-size: 19px; margin: 0 0 10px; }
-  .type-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 11px 2px; border-bottom: 1px solid var(--line); cursor: pointer;
-  }
-  .type-row:last-child { border-bottom: none; }
-  .type-row .tl { font-size: 14px; font-weight: 700; }
-  .type-row .ts { font-size: 11px; color: var(--muted); }
-  .type-row .cnt { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-2); }
-  .type-row .cnt b { color: var(--accent-ink); }
-  .type-row.off { opacity: .42; cursor: default; }
-  .type-row.off .cnt b { color: var(--muted); }
-  .start-btn:disabled { opacity: .45; }
-  .hint.warn { color: var(--bad); font-weight: 700; }
-
-  /* ---------- wide ---------- */
-  @media (min-width: 800px) {
-    .wrap { max-width: 980px; padding-left: 24px; padding-right: 24px; }
-    #view-home { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: start; }
-    #view-home .col-left, #view-home .col-right { min-width: 0; }
-    .mode-grid { grid-template-columns: 1fr 1fr; }
-    .sheet { left: 50%; transform: translate(-50%, 102%); width: 520px; border-radius: 22px 22px 0 0; }
-    .sheet.open { transform: translate(-50%, 0); }
-    #view-play { max-width: 640px; margin: 0 auto; }
-  }
-  /* ---------- 오답노트 ---------- */
-  .nb-card {
-    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
-    background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
-    padding: 14px 16px; margin-top: 12px; box-shadow: var(--shadow); cursor: pointer; color: var(--ink);
-  }
-  .nb-card .em { font-size: 22px; line-height: 1; }
-  .nb-card b { display: block; font-size: 15px; }
-  .nb-card small { color: var(--muted); font-size: 12px; }
-  .nb-card .arrow { margin-left: auto; color: var(--muted); font-weight: 700; }
-  .nb-card[disabled] { opacity: .5; cursor: default; }
-  .nb-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
-  .nb-title { font-family: 'Gaegu', 'Pretendard', sans-serif; font-size: 24px; margin: 2px 0 0; letter-spacing: -.01em; }
-  .nb-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
-  .nb-actions .btn-primary { flex: 1 1 160px; }
-  .nb-sheet {
-    background: repeating-linear-gradient(var(--paper) 0 26px, var(--line) 26px 27px);
-    border: 1px solid var(--line); border-radius: 14px;
-    padding: 4px 14px 4px 24px; position: relative; box-shadow: var(--shadow);
-  }
-  .nb-sheet::before { content: ''; position: absolute; left: 13px; top: 0; bottom: 0; width: 1px; background: var(--accent-soft); }
-  .nb-item { padding: 12px 0; border-bottom: 1px dashed var(--line); }
-  .nb-item:last-child { border-bottom: 0; }
-  .nb-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .nb-head .ty { font-size: 11px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
-  .nb-head .sg { font-size: 11.5px; color: var(--muted); }
-  .nb-q { font-weight: 700; font-size: 14.5px; margin: 6px 0 8px; line-height: 1.5; }
-  .nb-q .blank { color: var(--accent-ink); }
-  .nb-row { font-size: 13px; color: var(--ink-2); display: flex; gap: 8px; margin-top: 3px; }
-  .nb-row .k { color: var(--muted); flex-shrink: 0; min-width: 46px; }
-  .nb-row.bad b { color: var(--bad); }
-  .nb-row.ok b { color: var(--ok); }
-  .nb-note { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
-  .nb-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
-  .nb-foot .meta { font-size: 11.5px; color: var(--muted); }
-  .nb-del { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px;
-    font-size: 11.5px; padding: 4px 10px; cursor: pointer; }
-  .nb-del:active { background: var(--paper-2); }
-  .nb-empty { text-align: center; color: var(--muted); padding: 30px 10px; font-size: 13.5px; line-height: 1.6; }
-  .fb .nb-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--ok);
-    background: var(--ok-soft); border-radius: 999px; padding: 2px 9px; margin-left: 6px; vertical-align: middle; }
-  .hidden { display: none !important; }
-
-  /* ---------- 수록곡 / 건의 / 결과 쇼케이스 ---------- */
-  .mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-  .mini-card {
-    display: flex; align-items: center; gap: 9px; text-align: left; width: 100%;
-    background: var(--paper); border: 1px solid var(--line); border-radius: 15px;
-    padding: 12px 13px; color: var(--ink); cursor: pointer; box-shadow: var(--shadow);
-  }
-  .mini-card .em { font-size: 19px; line-height: 1; }
-  .mini-card b { display: block; font-size: 13.5px; }
-  .mini-card small { display: block; font-size: 10.5px; color: var(--muted); }
-
-  .sub-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-  .sub-title { font-family: 'Do Hyeon', sans-serif; font-size: 24px; margin: 2px 0 0; font-weight: 400; }
-  .field {
-    width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid var(--line);
-    background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; outline: none; font-family: inherit;
-  }
-  .field:focus { border-color: var(--accent-ink); }
-  textarea.field { min-height: 92px; resize: vertical; font-weight: 500; line-height: 1.5; }
-  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 6px; }
-  .seg button {
-    padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper);
-    color: var(--ink-2); font-size: 12px; font-weight: 700; cursor: pointer;
-  }
-  .seg button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-
-  .song-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; }
-  .song-row {
-    display: flex; align-items: center; gap: 10px; background: var(--paper);
-    border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px;
-    min-width: 0; max-width: 100%; box-sizing: border-box;
-  }
-  .song-row .art {
-    width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-    background: var(--paper-2); font-size: 15px;
-  }
-  /* 앨범별 정렬: 공식 트랙 번호 */
-  .song-row .art.num {
-    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
-    color: var(--ink-2); letter-spacing: -.02em; background: var(--bg); border: 1px solid var(--line);
-  }
-  .song-row .info { min-width: 0; flex: 1; }
-  .song-row .t { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .song-row .a { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .song-row .cs { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
-  .chip-cnt {
-    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700;
-    padding: 3px 5px; border-radius: 5px; background: var(--paper-2); color: var(--ink-2);
-  }
-  .chip-cnt.e { background: var(--ok-soft); color: var(--ok); }
-  .chip-cnt.n { background: var(--gold-soft); color: var(--gold); }
-  .chip-cnt.h { background: var(--bad-soft); color: var(--bad); }
-  .song-row .go {
-    border: 1px solid var(--line); background: var(--paper-2); color: var(--accent-ink);
-    font-size: 11px; font-weight: 800; border-radius: 999px; padding: 5px 9px; cursor: pointer; flex-shrink: 0;
-  }
-  .song-row .alb {
-    font-size: 10.5px; color: var(--muted); margin-top: 2px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .song-row .alb b { font-weight: 700; color: var(--ink-2); }
-
-  /* 정렬 전환 (수록곡 목록) */
-  .sort-bar { display: flex; align-items: center; gap: 7px; margin: 4px 0 2px; min-width: 0; }
-  .sort-bar .lbl {
-    font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700;
-    letter-spacing: .14em; color: var(--muted); flex-shrink: 0;
-  }
-  .sort-bar .sv { display: flex; gap: 5px; flex-wrap: wrap; min-width: 0; }
-  .sort-chip {
-    display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
-    padding: 5px 9px; border-radius: 8px; border: 1px dashed var(--line); background: transparent;
-    color: var(--muted); font-size: 11.5px; font-weight: 700; font-family: inherit; cursor: pointer;
-  }
-  .sort-chip.on {
-    border-style: solid; border-color: var(--accent-ink); background: var(--accent-soft); color: var(--accent-ink);
-  }
-
-  /* 앨범별 정렬 — 앨범 헤더 */
-  .alb-head {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px;
-    min-width: 0; max-width: 100%; box-sizing: border-box;
-    margin: 15px 0 1px; padding: 0 3px 6px; border-bottom: 1.5px solid var(--line);
-  }
-  .alb-head:first-child { margin-top: 2px; }
-  .alb-head .disc { font-size: 12px; flex-shrink: 0; line-height: 1; }
-  .alb-head .nm {
-    font-family: 'Do Hyeon', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.2;
-    min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
-  }
-  .alb-head .own {
-    font-size: 9px; font-weight: 800; letter-spacing: .02em; padding: 2px 5px; border-radius: 4px;
-    background: var(--accent-soft); color: var(--accent-ink); flex-shrink: 0;
-  }
-  .alb-head .mt {
-    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; color: var(--muted);
-    white-space: nowrap; flex-shrink: 0;
-  }
-  .alb-head.solo { margin-top: 10px; padding-bottom: 4px; border-bottom-style: dotted; border-bottom-width: 1px; }
-  .alb-head.solo .nm { font-family: inherit; font-size: 12px; font-weight: 800; color: var(--ink-2); }
-  .alb-head.solo .disc { font-size: 10.5px; }
-
-  .sug-form { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 13px; box-shadow: var(--shadow); }
-  .sug-form label { display: block; font-size: 11px; font-weight: 800; color: var(--muted); margin: 9px 0 5px; letter-spacing: .02em; }
-  .sug-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 11px; }
-  .sug-actions button, .sug-actions a {
-    flex: 1 1 130px; text-align: center; padding: 11px 10px; border-radius: 11px; font-size: 12.5px; font-weight: 800;
-    border: 1px solid var(--line); background: var(--paper-2); color: var(--ink-2); cursor: pointer; text-decoration: none;
-  }
-  .sug-actions .primary { background: var(--accent); border-color: var(--accent-ink); color: var(--on-accent); }
-  .sug-actions .prompt-link { background: var(--accent-soft); border-color: var(--accent-ink); color: var(--accent-ink); }
-  .sug-item { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; margin-top: 9px; }
-  .sug-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .sug-kind { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); }
-  .sug-kind.add { background: var(--ok-soft); color: var(--ok); }
-  .sug-kind.etc { background: var(--paper-2); color: var(--ink-2); }
-  .sug-t { font-size: 14px; font-weight: 800; margin: 6px 0 2px; word-break: keep-all; }
-  .sug-b { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
-  .sug-m { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-top: 6px; }
-  .sug-ctx { display: inline-block; font-size: 10.5px; color: var(--accent-ink); background: var(--accent-soft); border-radius: 6px; padding: 2px 6px; margin-top: 6px; }
-  .sug-foot { display: flex; align-items: center; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
-  .like-btn {
-    border: 1px solid var(--line); background: var(--paper-2); border-radius: 999px; padding: 5px 10px;
-    font-size: 11.5px; font-weight: 800; color: var(--ink-2); cursor: pointer;
-  }
-  .like-btn.on { background: var(--accent-soft); border-color: var(--accent-ink); color: var(--accent-ink); }
-  .sug-copy-item { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 5px 10px; font-size: 11px; color: var(--muted); cursor: pointer; }
-  .cmt { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 7px; }
-  .cmt-row { font-size: 12px; color: var(--ink-2); margin-top: 3px; word-break: break-word; }
-  .cmt-row b { color: var(--ink); font-weight: 800; }
-  .cmt-add { display: flex; gap: 6px; margin-top: 7px; }
-  .cmt-add input { flex: 1; min-width: 0; padding: 8px 10px; font-size: 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
-  .cmt-add button { padding: 8px 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--ink); color: var(--bg); font-size: 11.5px; font-weight: 800; cursor: pointer; }
-  .ext-box { background: var(--paper); border: 1px dashed var(--line); border-radius: 14px; padding: 12px; margin-top: 12px; }
-  .ext-box h4 { margin: 0 0 4px; font-size: 13px; }
-  .ext-box p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
-  .ext-row { display: flex; gap: 6px; margin-top: 8px; }
-  .ext-row input { flex: 1; min-width: 0; }
-  .ext-row button { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper-2); font-size: 12px; font-weight: 800; cursor: pointer; color: var(--ink-2); }
-
-  /* 결과 티어 쇼케이스 */
-  .tier-card {
-    position: relative; overflow: hidden; border-radius: 22px; padding: 22px 18px 18px; text-align: center;
-    color: #fff; border: 1px solid rgba(255,255,255,.16);
-    box-shadow: 0 18px 40px -24px rgba(0,0,0,.7);
-  }
-  .tier-card::before {
-    content: ''; position: absolute; inset: -40% -20% auto -20%; height: 180px;
-    background: radial-gradient(circle at 50% 0%, rgba(255,255,255,.35), transparent 65%); pointer-events: none;
-  }
-  .tier-bronze { background: linear-gradient(160deg,#6B4423,#2B1A0E 70%); }
-  .tier-silver { background: linear-gradient(160deg,#8E9AA6,#2B3138 70%); }
-  .tier-gold { background: linear-gradient(160deg,#B8860B,#3B2A06 70%); }
-  .tier-platinum { background: linear-gradient(160deg,#2C7A7B,#0B2B2C 70%); }
-  .tier-diamond { background: linear-gradient(160deg,#2563EB,#0B1B45 70%); }
-  .tier-master { background: linear-gradient(160deg,#7C3AED,#1B0B33 70%); }
-  .tier-challenger { background: linear-gradient(160deg,#DC2626,#3B0A0A 70%); }
-  .tier-emb { font-size: 46px; line-height: 1; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
-  .tier-name { font-family: 'Do Hyeon', sans-serif; font-size: 27px; margin: 8px 0 2px; letter-spacing: .01em; }
-  .tier-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; opacity: .82; }
-  .tier-cmt { font-size: 12.5px; line-height: 1.55; margin: 10px auto 0; max-width: 320px; opacity: .92; }
-  .tier-score { font-family: 'Do Hyeon', sans-serif; font-size: 54px; line-height: 1; margin: 12px 0 0; }
-  .tier-score small { font-family: 'JetBrains Mono', monospace; font-size: 12px; opacity: .75; margin-left: 4px; }
-  .new-best {
-    display: none; position: absolute; top: 14px; right: 14px; font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; font-weight: 800; letter-spacing: .1em; padding: 5px 9px; border-radius: 999px;
-    background: #FACC15; color: #3B2A06; transform: rotate(3deg);
-  }
-  .new-best.on { display: inline-block; animation: pop .5s ease; }
-  @keyframes pop { 0% { transform: scale(.6) rotate(3deg); opacity: 0; } 100% { transform: scale(1) rotate(3deg); opacity: 1; } }
-  .sum-chips { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
-  .sum-chip { background: rgba(255,255,255,.14); border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; }
-  .grid-preview { font-size: 16px; letter-spacing: 2px; line-height: 1.7; margin: 12px auto 0; max-width: 320px; word-break: break-all; }
-  .share-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
-  .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-  .confetti i {
-    position: absolute; top: -12px; width: 7px; height: 12px; border-radius: 2px; opacity: .9;
-    animation: fall 1.6s linear forwards;
-  }
-  @keyframes fall { to { transform: translateY(320px) rotate(420deg); opacity: 0; } }
-  .copy-sheet {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; display: none;
-    background: var(--paper); border-top: 1px solid var(--line); border-radius: 18px 18px 0 0;
-    padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); box-shadow: 0 -14px 30px -20px rgba(0,0,0,.6);
-  }
-  .copy-sheet.open { display: block; }
-  .copy-sheet h4 { margin: 0 0 6px; font-size: 14px; }
-  .copy-sheet p { margin: 0 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
-  .copy-sheet textarea {
-    width: 100%; min-height: 132px; resize: vertical; padding: 11px; border-radius: 11px;
-    border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 13px;
-    line-height: 1.55; user-select: text; -webkit-user-select: text; font-family: 'Pretendard Variable', Pretendard, sans-serif;
-  }
-  .copy-sheet .row { display: flex; gap: 8px; margin-top: 8px; }
-  .copy-sheet .row button {
-    flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--paper-2); color: var(--ink-2); font-size: 12.5px; font-weight: 800; cursor: pointer;
-  }
-  .toast {
-    position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
-    background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 800; padding: 11px 16px;
-    border-radius: 999px; opacity: 0; pointer-events: none; transition: all .22s ease; z-index: 60;
-  }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
-  @media (prefers-reduced-motion: reduce) {
-    .confetti i { animation: none; display: none; }
-    .new-best.on { animation: none; }
-  }
-
-  /* ---------- 2026-12-13 · compact home / beginner / sections / syllable hint ---------- */
-  #view-home { display: block; }
-  .home-top {
-    display: flex; align-items: center; gap: 13px; padding: 14px 15px; position: relative; overflow: hidden;
-    background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
-  }
-  .home-top::after {
-    content: "JUSTHIS"; position: absolute; right: -4px; bottom: -17px; pointer-events: none;
-    font-family: 'Do Hyeon', sans-serif; font-size: 58px; color: var(--ink); opacity: .05; letter-spacing: -.03em;
-  }
-  .home-top .ring { width: 58px; height: 58px; }
-  .home-top .ring svg { width: 58px; height: 58px; }
-  .home-top .ring-num { font-size: 13px; }
-  .home-top .ring-num small { font-size: 8.5px; }
-  .ht-sum { flex: 1; min-width: 0; }
-  .ht-sum h2 { font-family: 'Do Hyeon', sans-serif; font-size: 17px; margin: 0 0 2px; font-weight: 400; }
-  .ht-sum p { margin: 0; font-size: 12px; color: var(--ink-2); line-height: 1.4; word-break: keep-all; }
-  .ht-chips { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; margin-top: 6px; font-size: 10px; color: var(--muted); letter-spacing: .02em; }
-  .ht-chips b { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink); margin-right: 1px; }
-
-  .start-card {
-    margin-top: 10px; padding: 13px; background: var(--paper); border: 1px solid var(--line);
-    border-radius: 18px; box-shadow: var(--shadow);
-  }
-  .sc-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--line); }
-  .start-card .start-btn { margin: 0; padding: 15px 8px; border-radius: 13px; font-size: 15px; }
-  .beg-btn {
-    padding: 15px 6px; border-radius: 13px; border: 1.5px solid var(--btn-secondary-border);
-    background: var(--btn-secondary-bg); color: var(--btn-secondary-fg);
-    font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
-  }
-  .beg-btn:active { transform: translateY(1px); }
-  .beg-btn.on { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .sc-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; min-width: 0; }
-  .sc-lbl {
-    flex-shrink: 0; width: 31px; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 700;
-    letter-spacing: .1em; color: var(--muted);
-  }
-  .sc-row .diff-row { flex: 1; display: flex; gap: 5px; min-width: 0; }
-  .sc-row .diff-btn {
-    flex: 1; min-width: 0; flex-direction: row; justify-content: center; gap: 4px;
-    padding: 6px 2px; border-radius: 9px; font-size: 11px;
-  }
-  .sc-row .diff-btn small { font-size: 8.5px; }
-  .sc-row .len-row { flex: 1; display: flex; gap: 5px; }
-  .sc-row .len-btn { padding: 6px 0; border-radius: 9px; font-size: 11px; }
-  .sc-row .mode-grid { flex: 1; display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
-  .sc-row .mode-card {
-    flex-direction: row; align-items: center; gap: 4px; padding: 6px 9px; border-radius: 9px;
-    box-shadow: none; border-style: dashed; background: transparent; color: var(--ink-2);
-  }
-  .sc-row .mode-card .em { font-size: 12px; }
-  .sc-row .mode-card b { font-size: 11px; font-weight: 700; }
-  .sc-row .mode-card small { display: none; }
-  .sc-row .mode-card.active { background: var(--accent-soft); border-style: solid; border-color: var(--accent-ink); color: var(--accent-ink); }
-  .start-card #pool-info { margin: 9px 0 0; font-size: 11.5px; }
-
-  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-  .menu-btn {
-    display: flex; align-items: center; gap: 8px; min-width: 0; text-align: left; color: var(--ink);
-    background: var(--paper); border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px;
-    box-shadow: var(--shadow); cursor: pointer;
-  }
-  .menu-btn .em { font-size: 16px; line-height: 1; flex-shrink: 0; }
-  .menu-btn .mtx { min-width: 0; overflow: hidden; }
-  .menu-btn b { display: block; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .menu-btn small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; color: var(--muted); }
-  .menu-btn[disabled] { opacity: .5; cursor: default; }
-
-  /* 초보자 힌트 */
-  #hint-btn.hidden, .hint-box.hidden { display: none; }
-  #play-actions { display: flex; gap: 8px; margin-top: 12px; }
-  #play-actions .btn-ghost { flex: 1; min-width: 0; padding: 13px 8px; font-size: 12.5px; white-space: nowrap; }
-  #play-actions #hint-btn { flex: 1.5; }
-  .hint-box {
-    margin-top: 10px; padding: 9px 11px; border-radius: 11px; background: var(--gold-soft);
-    color: var(--ink-2); font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: keep-all;
-  }
-  .hint-box b { color: var(--gold); }
-  .opt.hint-out, .ox-btn.hint-out { opacity: .32; text-decoration: line-through; }
-
-  /* 빈칸 힌트 — 음절마다 끊어서 */
-  .next-hint { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 7px 0; margin-top: 10px; }
-  .hint-word { display: inline-flex; align-items: flex-end; gap: 3px; margin-right: 14px; }
-  .syl { display: inline-block; width: 13px; height: 16px; border-bottom: 2px solid var(--accent); border-radius: 2px; }
-  .syl.filled {
-    width: auto; min-width: 13px; padding: 0 2px; display: inline-flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 800; color: var(--accent-ink); border-bottom-color: var(--accent-ink);
-  }
-  .next-cnt { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--muted); align-self: center; }
-
-  /* 수록곡 — 본인 발매 / 피처링 구분 */
-  .own-sec {
-    display: flex; align-items: center; gap: 6px; min-width: 0; margin: 16px 0 2px; padding: 7px 10px;
-    border-radius: 10px; background: var(--paper-2);
-  }
-  .own-sec:first-child { margin-top: 2px; }
-  .own-sec .em { font-size: 13px; flex-shrink: 0; }
-  .own-sec .t { font-size: 12px; font-weight: 800; color: var(--ink-2); }
-  .own-sec .ct { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; color: var(--muted); }
-  .own-sec.feat { background: transparent; border: 1px dashed var(--line); }
-  .song-row .alb.feat { color: var(--muted); }
-
-  /* 테마 선택 (모달 팔로퍼) */
-  .theme-pop {
-    position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-start; justify-content: center;
-    padding: calc(64px + env(safe-area-inset-top)) 16px 20px; background: rgba(0,0,0,.5);
-  }
-  .theme-pop.hidden { display: none; }
-  .tp-card {
-    width: 100%; max-width: 360px; background: var(--paper); border: 1px solid var(--line);
-    border-radius: 18px; padding: 12px; box-shadow: 0 24px 60px -24px rgba(0,0,0,.9);
-  }
-  .tp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 8px; }
-  .tp-head b { font-family: 'Do Hyeon', sans-serif; font-size: 15px; font-weight: 400; }
-  .th-row {
-    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; cursor: pointer;
-    background: transparent; border: 1px solid transparent; border-radius: 12px; padding: 9px 10px; color: var(--ink);
-  }
-  .th-row + .th-row { margin-top: 2px; }
-  .th-row.on { border-color: var(--accent-ink); background: var(--accent-soft); }
-  .th-sw { display: flex; gap: 3px; flex-shrink: 0; }
-  .th-sw i { width: 15px; height: 15px; border-radius: 4px; border: 1px solid var(--line); display: block; }
-  .th-tx { min-width: 0; flex: 1; }
-  .th-tx b { display: block; font-size: 12.5px; font-weight: 800; }
-  .th-tx small { display: block; font-size: 10px; color: var(--muted); }
-  .th-ck { color: var(--accent-ink); font-weight: 900; font-size: 12px; opacity: 0; flex-shrink: 0; }
-  .th-row.on .th-ck { opacity: 1; }
-
-  /* 티어 · 기록 */
-  .rec-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px;
-    padding: 9px 11px; background: var(--paper); border: 1px solid var(--line); border-radius: 11px; font-size: 12.5px;
-  }
-  .rec-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
-  .rec-row b { font-family: 'JetBrains Mono', monospace; color: var(--accent-ink); flex-shrink: 0; }
-  .tier-ladder { display: grid; gap: 5px; margin-top: 8px; }
-  .tier-ladder .tr {
-    display: flex; align-items: center; gap: 7px; padding: 7px 10px; font-size: 12px; color: var(--ink-2);
-    background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
-  }
-  .tier-ladder .tr.now { border-color: var(--accent-ink); background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; }
-  .tier-ladder .tr .p { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--muted); }
-  @media (min-width: 800px) {
-    #view-home { display: block; max-width: 640px; margin: 0 auto; }
-  }
-
-  /* ---------- 2026-12-13 · 익명 게시판 / 실시간 랭킹 / 크레딧 ---------- */
-  .menu-btn.wide { grid-column: 1 / -1; }
-  /* 2026-12-14 · 라방·인터뷰 아카이브 상호 링크 */
-  .archive-cta {
-    display: flex; align-items: center; gap: 9px; margin-top: 8px; padding: 12px 13px;
-    border: 1px solid var(--accent-ink); border-radius: 13px; background: var(--accent-soft); color: var(--ink);
-    text-decoration: none;
-  }
-  .archive-cta:hover { text-decoration: none; filter: brightness(.985); }
-  .archive-cta .em { font-size: 17px; line-height: 1; }
-  .archive-cta .mtx { min-width: 0; }
-  .archive-cta b { display: block; font-size: 12.5px; font-weight: 800; color: var(--accent-ink); }
-  .archive-cta small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; color: var(--muted); }
-  .archive-cta .arrow { margin-left: auto; color: var(--accent-ink); font-weight: 700; }
-  .sub-tools { display: flex; gap: 6px; flex-shrink: 0; }
-  .home-credit {
-    text-align: center; margin: 16px 0 2px; color: var(--muted); opacity: .8;
-    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
-    letter-spacing: .06em;
-  }
-  .sug-row2 { display: flex; gap: 8px; }
-  .sug-row2 .field { flex: 1; min-width: 0; }
-  .cat-row { display: flex; gap: 5px; flex-wrap: wrap; margin: 9px 0; }
-  .cat-chip {
-    padding: 6px 11px; border-radius: 999px; border: 1px dashed var(--line); background: transparent;
-    color: var(--ink-2); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
-  }
-  .cat-chip.on { border-style: solid; border-color: var(--accent-ink); background: var(--accent-soft); color: var(--accent-ink); }
-  .sug-form textarea.field { min-height: 84px; }
-  .sug-send-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
-  .sug-count { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); font-weight: 700; }
-  .rs-btn {
-    margin-left: auto; padding: 10px 16px; border-radius: 11px; border: 1px solid var(--accent-ink);
-    background: var(--accent); color: var(--on-accent); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
-  }
-  .rs-btn:disabled { opacity: .5; cursor: default; }
-  .rs-note { margin: 7px 0 0; font-size: 11px; color: var(--muted); line-height: 1.45; }
-  .rs-note.bad { color: var(--bad); font-weight: 700; }
-  .mini-refresh {
-    margin-left: auto; border: 1px solid var(--line); background: var(--paper); color: var(--muted);
-    border-radius: 8px; width: 26px; height: 26px; line-height: 1; font-size: 13px; cursor: pointer; flex-shrink: 0;
-  }
-  .sug-nick { font-size: 12px; font-weight: 800; color: var(--ink); }
-  .sug-head .sug-m { margin: 0 0 0 auto; white-space: nowrap; flex-shrink: 0; }
-  .sug-kind.err { background: var(--bad-soft); color: var(--bad); }
-  .sug-kind.fix { background: var(--gold-soft); color: var(--gold); }
-  .cmt-toggle {
-    border: 1px solid var(--line); background: var(--paper-2); border-radius: 999px; padding: 5px 10px;
-    font-size: 11.5px; font-weight: 800; color: var(--ink-2); cursor: pointer;
-  }
-  .cmt-toggle.on { border-color: var(--accent-ink); color: var(--accent-ink); }
-  .cmt-empty { font-size: 11.5px; color: var(--muted); padding: 3px 0; }
-  .cmt-add input.n { flex: 0 0 70px; }
-  .sug-empty { text-align: center; color: var(--muted); font-size: 13px; line-height: 1.6; padding: 26px 8px; }
-  .sug-empty small { font-size: 11px; }
-  .retry-btn {
-    margin-top: 8px; padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line);
-    background: var(--paper-2); color: var(--ink-2); font-size: 12px; font-weight: 800; cursor: pointer;
-  }
-  .sug-form-link {
-    display: block; text-align: center; margin: 16px auto 0; font-size: 11px; color: var(--muted);
-    text-decoration: none; border-bottom: 1px dashed var(--line); width: fit-content; padding-bottom: 2px;
-  }
-  .rank-list { display: grid; gap: 6px; margin-top: 4px; }
-  .lb-row {
-    display: flex; align-items: center; gap: 10px; padding: 9px 11px; background: var(--paper);
-    border: 1px solid var(--line); border-radius: 12px; min-width: 0;
-  }
-  .lb-row.mine { border-color: var(--accent-ink); background: var(--accent-soft); }
-  .lb-rank {
-    width: 26px; height: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-    border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
-    color: var(--muted); background: var(--paper-2);
-  }
-  .lb-rank.r1 { background: linear-gradient(160deg,#FACC15,#B45309); color: #2B1A06; font-size: 14px; }
-  .lb-rank.r2 { background: linear-gradient(160deg,#E5E7EB,#6B7280); color: #1F2937; font-size: 14px; }
-  .lb-rank.r3 { background: linear-gradient(160deg,#D97706,#7C2D12); color: #FFF7ED; font-size: 14px; }
-  .lb-mid { min-width: 0; flex: 1; }
-  .lb-mid b { display: block; font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lb-mid small { display: block; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lb-me {
-    display: inline-block; white-space: nowrap;
-    font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 1px 5px;
-    border-radius: 999px; background: var(--accent); color: var(--on-accent); vertical-align: 1px;
-  }
-  .lb-score { text-align: right; flex-shrink: 0; }
-  .lb-score b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: var(--accent-ink); }
-  .lb-score b small { font-size: 9.5px; color: var(--muted); font-weight: 700; }
-  .lb-score > small { font-size: 10px; color: var(--muted); font-weight: 700; }
-  .rs-box {
-    margin-top: 14px; padding: 13px; background: var(--paper); border: 1px solid var(--line);
-    border-radius: 16px; box-shadow: var(--shadow);
-  }
-  .rs-box.done { border-color: var(--accent-ink); background: var(--accent-soft); }
-  .rs-box > b { display: block; font-size: 14px; }
-  .rs-box > p { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
-  .rs-row { display: flex; gap: 7px; margin-top: 10px; }
-  .rs-row .field { flex: 1; min-width: 0; padding: 10px 11px; font-size: 13px; }
-  .rs-row .rs-btn { margin-left: 0; flex-shrink: 0; padding: 10px 14px; }
-  .rs-box .btn-ghost { margin-top: 10px; width: 100%; padding: 11px; font-size: 12.5px; }
-</style>
 </head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <div class="disc" aria-hidden="true"></div>
-      <div>
-        <span class="tag">JUSTHIS LYRIC DECK</span>
-        <h1>저스디스 가사 퀴즈</h1>
-      </div>
-    </div>
-    <div class="hdr-right">
-      <div class="pill" id="mastered-pill">0/0</div>
-      <button class="icon-btn" id="theme-btn" type="button" aria-label="테마 바꾸기">🎨</button>
-    </div>
-  </header>
+<body data-view="pc" data-theme="dark" data-pack="lit">
+<script>
+/* 첫 페인트 전에 화면 모드와 테마를 정한다 — 저장된 선택이 있으면 그것, 없으면 접속 기기 폭/밝기 */
+(function () {
+  var v = 'pc';
+  try {
+    var s = localStorage.getItem('ja2_view');
+    if (s === 'mobile' || s === 'pc') { v = s; }
+    else {
+      var small = (window.innerWidth || 1200) <= 820 ||
+        /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+      v = small ? 'mobile' : 'pc';
+    }
+  } catch (e) {}
+  document.body.setAttribute('data-view', v);
+  try {
+    var t = localStorage.getItem('ja2_theme');
+    if (t !== 'light' && t !== 'dark') { t = 'dark'; }
+    document.body.setAttribute('data-theme', t);
+  } catch (e) {}
+  try {
+    var p = localStorage.getItem('theme_pack');
+    if (p) document.body.setAttribute('data-pack', p);
+  } catch (e) {}
+  var isPhone = (window.screen && window.screen.width <= 820) ||
+    /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+  var vp = document.getElementById('viewport-meta');
+  if (vp && isPhone && v === 'pc') vp.setAttribute('content', 'width=1140, user-scalable=yes');
+})();
+</script>
 
-  <!-- THEME PICKER -->
-  <div class="theme-pop hidden" id="theme-pop">
-    <div class="tp-card">
-      <div class="tp-head">
-        <b>🎨 앨범 테마</b>
-        <button class="icon-btn" id="theme-close" type="button" aria-label="닫기">✕</button>
-      </div>
-      <div id="theme-list"></div>
-    </div>
+<!-- ══ 맨 위 인덱스 줄 ══ -->
+<div class="lead">
+  <div class="lead-in">
+    <p class="kicker">
+      <span class="k-duo" aria-hidden="true"><i></i><i></i></span>저스디스 가사 퀴즈
+      <span class="k-sep">/</span>JUSTHIS VERSE ONLY
+      <span class="k-sep">/</span>1,569 QUESTIONS<span class="k-sep">·</span>228 SONGS
+    </p>
+    <p class="lead-stat">MASTERED <b id="mastered-pill">0 / 1,569</b><span class="lb">FAN QUIZ</span></p>
   </div>
+</div>
 
-  <!-- HOME -->
-  <section id="view-home">
-    <div class="home-top">
-      <div class="ring">
-        <svg viewBox="0 0 78 78">
-          <circle cx="39" cy="39" r="33" fill="none" stroke="var(--paper-2)" stroke-width="7"/>
-          <circle id="ring-fill" cx="39" cy="39" r="33" fill="none" stroke="var(--accent)" stroke-width="7"
-                  stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3"/>
-        </svg>
-        <div class="ring-num"><span id="ring-pct">0%</span><small>정복</small></div>
-      </div>
-      <div class="ht-sum">
-        <h2>오늘의 벌스</h2>
-        <p id="hero-sub">저스디스 벌스 가사로 빈칸·다음 줄·곡을 맞혀 보세요.</p>
-        <div class="ht-chips">
-          <span><b id="st-total">0</b>문제</span>
-          <span><b id="st-songs">0</b>곡</span>
-          <span><b id="st-types">0</b>유형</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="start-card">
-      <div class="sc-row">
-        <span class="sc-lbl">난이도</span>
-        <div class="diff-row" id="diff-row">
-          <button class="diff-btn active" data-diff="all" type="button">전체<small id="d-all">0</small></button>
-          <button class="diff-btn" data-diff="easy" type="button">쉬움<small id="d-easy">0</small></button>
-          <button class="diff-btn" data-diff="normal" type="button">보통<small id="d-normal">0</small></button>
-          <button class="diff-btn" data-diff="hard" type="button">어려움<small id="d-hard">0</small></button>
-        </div>
-      </div>
-      <div class="sc-row">
-        <span class="sc-lbl">문항</span>
-        <div class="len-row" id="len-row">
-          <button class="len-btn" data-len="10" type="button">10</button>
-          <button class="len-btn active" data-len="20" type="button">20</button>
-          <button class="len-btn" data-len="50" type="button">50</button>
-        </div>
-      </div>
-      <div class="sc-row">
-        <span class="sc-lbl">모드</span>
-        <div class="mode-grid" id="mode-grid">
-          <button class="mode-card active" data-mode="mixed" type="button"><span class="em">🔥</span><b>전체 믹스</b></button>
-          <button class="mode-card" data-mode="subj" type="button"><span class="em">✍️</span><b>주관식</b></button>
-          <button class="mode-card" data-mode="inter" type="button"><span class="em">🧩</span><b>인터랙티브</b></button>
-          <button class="mode-card" data-mode="mc" type="button"><span class="em">🎵</span><b>객관식</b></button>
-          <button class="mode-card" data-mode="type" type="button"><span class="em">📚</span><b>유형 <span id="type-hint">선택</span></b></button>
-        </div>
-      </div>
-      <p class="hint" id="pool-info"></p>
-      <p class="hint" id="diff-note" style="display:none"></p>
-      <div class="sc-grid" id="start-row">
-        <button class="start-btn" id="start-btn" type="button">🎯 퀴즈 시작</button>
-        <button class="beg-btn" id="beg-open" type="button">🌱 초보자 연습</button>
-      </div>
-    </div>
-
-    <div class="menu-grid">
-      <button class="menu-btn" id="songs-open" type="button">
-        <span class="em">🎵</span>
-        <span class="mtx"><b>수록곡 목록</b><small id="songs-mini">0곡</small></span>
-      </button>
-      <button class="menu-btn" id="nb-open" type="button">
-        <span class="em">📝</span>
-        <span class="mtx"><b>오답노트</b><small><span id="nb-count">0</span>문제</small></span>
-      </button>
-      <button class="menu-btn" id="stats-open" type="button">
-        <span class="em">🏆</span>
-        <span class="mtx"><b>티어·기록</b><small>최고 점수</small></span>
-      </button>
-      <button class="menu-btn" id="sug-open" type="button">
-        <span class="em">💬</span>
-        <span class="mtx"><b>건의·제보</b><small id="sug-mini">익명 게시판</small></span>
-      </button>
-      <button class="menu-btn wide" id="rank-open" type="button">
-        <span class="em">🥇</span>
-        <span class="mtx"><b>실시간 랭킹</b><small id="rank-mini">명예의 전당 · 1~20위</small></span>
-        <span style="margin-left:auto;color:var(--muted);font-weight:700">→</span>
-      </button>
-    </div>
-
-    <a class="archive-cta" href="https://osw-quiz.github.io/justhis-archive/" target="_blank" rel="noopener">
-      <span class="em">📚</span>
-      <span class="mtx"><b>저스디스 라방·인터뷰 아카이브</b><small>발언 94건 · 원문 타임스탬프</small></span>
-      <span class="arrow">↗</span>
+<!-- ══ 헤더 바 ══ -->
+<header class="bar">
+  <div class="bar-in">
+    <a class="bar-brand" href="#top" aria-label="THISISJUSTHIS — 맨 위로">
+      <img class="brand-logo" src="assets/thisisjusthis-logo.png" alt="THISISJUSTHIS" width="800" height="147">
+      <span class="brand-sp">1991—2026</span>
     </a>
+    <nav class="bar-nav" aria-label="바로가기">
+      <button class="bar-link" type="button" data-go="home">퀴즈 설정</button>
+      <button class="bar-link" type="button" data-go="songs">수록곡</button>
+      <button class="bar-link" type="button" data-go="notebook">오답노트</button>
+      <button class="bar-link" type="button" data-go="stats">내 기록</button>
+      <button class="bar-link" type="button" data-go="rank">랭킹</button>
+      <button class="bar-link" type="button" data-go="board">건의</button>
+      <a class="bar-quiz" href="https://osw-quiz.github.io/welcometomyhomepage/" target="_blank" rel="noopener noreferrer">아카이브 <span aria-hidden="true">↗</span></a>
+      <div class="viewsw" role="group" aria-label="화면 모드">
+        <button class="viewsw-btn" type="button" data-set-view="mobile" aria-pressed="false">MOBILE</button>
+        <button class="viewsw-btn" type="button" data-set-view="pc" aria-pressed="true">PC</button>
+      </div>
+      <button class="theme-btn" id="mode-btn" type="button" aria-label="라이트·다크 전환"><span class="th-tx">DARK</span><span class="th-glyph" aria-hidden="true">◐</span></button>
+    </nav>
+  </div>
+</header>
 
-    <p class="home-credit">made by osw</p>
-  </section>
+<main id="top">
+  <div class="wrap">
+
+    <!-- ══ HOME ══ -->
+    <section id="view-home">
+      <div class="hero">
+        <div class="mast">
+          <p class="m-kick"><span class="m-tx">Welcome to My</span><span class="m-no">QUIZ No. 002</span></p>
+          <div class="mast-grid">
+            <div class="mast-lead">
+              <h1 class="m-core"><span class="m-word">QUIZ</span><span class="m-tag">.page</span></h1>
+              <p class="hero-sub" id="hero-sub">피처링이든 본인 곡이든, 저스디스가 뱉은 벌스만 골라 냅니다.</p>
+            </div>
+            <div class="lead-spec">
+              <ul class="spec" aria-label="퀴즈 개요">
+                <li><span>QUESTIONS</span><b id="st-total">0</b></li>
+                <li><span>SONGS</span><b id="st-songs">0</b></li>
+                <li><span>TYPES</span><b id="st-types">0</b></li>
+              </ul>
+              <div class="dial" aria-label="정복률">
+                <svg viewBox="0 0 78 78" aria-hidden="true">
+                  <circle cx="39" cy="39" r="33" fill="none" stroke="var(--hair-2)" stroke-width="1.5"/>
+                  <circle id="ring-fill" cx="39" cy="39" r="33" fill="none" stroke="var(--accent)" stroke-width="3"
+                          stroke-dasharray="207.3" stroke-dashoffset="207.3"/>
+                </svg>
+                <div class="ring-num"><span id="ring-pct">0%</span><small>MASTERED</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-body">
+          <div class="setup">
+            <p class="col-hd"><span class="no">01</span><span class="sep">/</span><span class="cap">SETUP</span><b>오늘의 세팅</b></p>
+            <div class="set-row">
+              <span class="set-lbl">TRACK 01<b>난이도</b></span>
+              <div class="diff-row" id="diff-row">
+                <button class="diff-btn active" data-diff="all" type="button"><b>전체</b><small id="d-all">0</small></button>
+                <button class="diff-btn" data-diff="easy" type="button"><b>쉬움</b><small id="d-easy">0</small></button>
+                <button class="diff-btn" data-diff="normal" type="button"><b>보통</b><small id="d-normal">0</small></button>
+                <button class="diff-btn" data-diff="hard" type="button"><b>어려움</b><small id="d-hard">0</small></button>
+              </div>
+            </div>
+            <div class="set-row">
+              <span class="set-lbl">TRACK 02<b>문항 수</b></span>
+              <div class="len-row" id="len-row">
+                <button class="len-btn" data-len="10" type="button">10</button>
+                <button class="len-btn active" data-len="20" type="button">20</button>
+                <button class="len-btn" data-len="50" type="button">50</button>
+              </div>
+            </div>
+            <div class="set-row">
+              <span class="set-lbl">TRACK 03<b>모드</b></span>
+              <div class="mode-grid" id="mode-grid">
+                <button class="mode-card active" data-mode="mixed" type="button"><b>전체 믹스</b></button>
+                <button class="mode-card" data-mode="subj" type="button"><b>주관식</b></button>
+                <button class="mode-card" data-mode="inter" type="button"><b>인터랙티브</b></button>
+                <button class="mode-card" data-mode="mc" type="button"><b>객관식</b></button>
+                <button class="mode-card" data-mode="type" type="button"><b>유형</b><i class="th" id="type-hint">선택</i></button>
+              </div>
+            </div>
+            <p class="hint" id="pool-info"></p>
+            <p class="hint" id="diff-note" style="display:none"></p>
+            <div class="sc-grid" id="start-row">
+              <button class="start-btn" id="start-btn" type="button">퀴즈 시작 <span>PLAY →</span></button>
+              <button class="beg-btn" id="beg-open" type="button">초보자 연습</button>
+            </div>
+            <div class="packs">
+              <span>COLORWAY</span>
+              <button class="pack-btn" id="pack-btn" type="button">
+                <span class="sw" aria-hidden="true"><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i></span>
+                <span id="pack-name">LIT</span> <span aria-hidden="true">▾</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="idx">
+            <p class="col-hd"><span class="no">02</span><span class="sep">/</span><span class="cap">INDEX</span><b class="mono">01 — 05</b></p>
+            <button class="idx-row" id="songs-open" type="button">
+              <span class="n">01</span><span><b>수록곡</b><small>곡별로 골라 풀기</small></span>
+              <span class="cnt" id="songs-mini">0곡</span><span class="arr">→</span>
+            </button>
+            <button class="idx-row" id="nb-open" type="button">
+              <span class="n">02</span><span><b>오답노트</b><small>틀린 문제만 다시</small></span>
+              <span class="cnt" id="nb-count">0</span><span class="arr">→</span>
+            </button>
+            <button class="idx-row" id="stats-open" type="button">
+              <span class="n">03</span><span><b>내 기록</b><small>티어 · 최고 점수</small></span>
+              <span class="cnt mono">RECORD</span><span class="arr">→</span>
+            </button>
+            <button class="idx-row" id="rank-open" type="button">
+              <span class="n">04</span><span><b>랭킹</b><small>실시간 명예의 전당</small></span>
+              <span class="cnt mono">LIVE</span><span class="arr">→</span>
+            </button>
+            <button class="idx-row" id="sug-open" type="button">
+              <span class="n">05</span><span><b>건의 게시판</b><small>오류 제보 · 곡 추가 요청</small></span>
+              <span class="cnt mono">OPEN</span><span class="arr">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <a class="archive-banner" href="https://osw-quiz.github.io/welcometomyhomepage/" target="_blank" rel="noopener noreferrer">
+        <span class="duo" aria-hidden="true"><i></i><i></i></span>
+        <span><b>Welcome to My HOME.page</b><small>발언 · 인터뷰 · 디스코그래피 아카이브 ↗</small></span>
+        <span class="arr">↗</span>
+      </a>
+      <p class="home-credit">THISISJUSTHIS — Fan-made · Not affiliated · made by osw</p>
+    </section>
 
   <!-- PLAY -->
   <section id="view-play" class="hidden">
     <div class="hud">
-      <span id="hud-q">Q 1/20</span>
+      <span class="hud-no" id="hud-q">Q 1/20</span>
       <span class="streak" id="hud-streak">STREAK 0</span>
-      <span id="hud-score">0점</span>
+      <span class="hud-sc" id="hud-score">0점</span>
     </div>
-    <div class="bar"><i id="bar-fill"></i></div>
+    <div class="prog"><i id="bar-fill"></i></div>
 
     <div class="card">
       <div class="badges">
@@ -1111,12 +234,12 @@
       </div>
     </div>
     <div class="actions" id="play-actions">
-      <button class="btn-ghost hidden" id="hint-btn" type="button">💡 힌트</button>
+      <button class="btn-ghost hidden" id="hint-btn" type="button">힌트</button>
       <button class="btn-ghost" id="quit-btn" type="button">그만두기</button>
       <button class="btn-ghost" id="skip-btn" type="button">정답 보기</button>
     </div>
     <div style="text-align:center;margin-top:10px">
-      <button class="nb-del" id="play-sug" type="button">✍️ 이 문제 건의하기</button>
+      <button class="nb-del" id="play-sug" type="button">이 문제 오류 제보 →</button>
     </div>
   </section>
 
@@ -1125,14 +248,14 @@
     <div class="nb-top">
       <div>
         <span class="tag">WRONG ANSWER NOTE</span>
-        <h2 class="nb-title">📕 오답노트</h2>
+        <h2 class="nb-title">오답노트</h2>
       </div>
       <button class="icon-btn" id="nb-close" type="button" aria-label="홈으로">✕</button>
     </div>
     <p class="hint" id="nb-sub"></p>
     <div class="nb-actions">
       <button class="btn-primary" id="nb-retry" type="button">오답만 다시 풀기</button>
-      <button class="btn-ghost" id="nb-sug" type="button">✍️ 건의 · 제보</button>
+      <button class="btn-ghost" id="nb-sug" type="button">건의 · 제보</button>
     </div>
     <div class="nb-sheet" id="nb-list"></div>
   </section>
@@ -1142,7 +265,7 @@
     <div class="sub-top">
       <div>
         <span class="tag">TIERS &amp; RECORDS</span>
-        <h2 class="sub-title">🏆 티어 · 기록</h2>
+        <h2 class="sub-title">티어 · 기록</h2>
       </div>
       <button class="icon-btn" id="stats-close" type="button" aria-label="홈으로">✕</button>
     </div>
@@ -1159,7 +282,7 @@
     <div class="sub-top">
       <div>
         <span class="tag">TRACK LIST</span>
-        <h2 class="sub-title">🎼 수록곡 목록</h2>
+        <h2 class="sub-title">수록곡 목록</h2>
       </div>
       <button class="icon-btn" id="songs-close" type="button" aria-label="홈으로">✕</button>
     </div>
@@ -1167,8 +290,8 @@
     <input class="field" id="song-q" type="text" placeholder="곡명 · 아티스트 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div class="seg" id="song-kind">
       <button class="sk-btn on" data-k="all" type="button">전체</button>
-      <button class="sk-btn" data-k="own" type="button">💿 본인 발매</button>
-      <button class="sk-btn" data-k="feat" type="button">🎤 피처링·참여</button>
+      <button class="sk-btn" data-k="own" type="button">본인 발매</button>
+      <button class="sk-btn" data-k="feat" type="button">피처링·참여</button>
     </div>
     <div class="seg" id="song-filter">
       <button class="sf-btn on" data-f="all" type="button">전체</button>
@@ -1180,7 +303,7 @@
       <span class="lbl">SORT</span>
       <div class="sv" id="song-sort-list">
         <button class="sort-chip on" data-s="q" type="button">문제 많은 순</button>
-        <button class="sort-chip" data-s="album" type="button">💿 앨범별</button>
+        <button class="sort-chip" data-s="album" type="button">앨범별</button>
         <button class="sort-chip" data-s="name" type="button">가나다순</button>
       </div>
     </div>
@@ -1192,7 +315,7 @@
     <div class="sub-top">
       <div>
         <span class="tag">ANONYMOUS BOARD</span>
-        <h2 class="sub-title">💬 건의 · 제보</h2>
+        <h2 class="sub-title">건의 · 제보</h2>
       </div>
       <button class="icon-btn" id="sug-close" type="button" aria-label="홈으로">✕</button>
     </div>
@@ -1234,7 +357,7 @@
     <div class="sub-top">
       <div>
         <span class="tag">LIVE LEADERBOARD</span>
-        <h2 class="sub-title">🏆 실시간 랭킹</h2>
+        <h2 class="sub-title">실시간 랭킹</h2>
       </div>
       <div class="sub-tools">
         <button class="icon-btn" id="rank-refresh" type="button" aria-label="새로고침">↻</button>
@@ -1273,7 +396,7 @@
         <div class="rg"><b id="r-streak">0</b><span>최대 연속</span></div>
         <div class="rg"><b id="r-new">0</b><span>새로 정복</span></div>
       </div>
-      <button class="btn-primary" id="share-btn" type="button" style="width:100%;margin-top:14px">점수 자랑 복사 📋</button>
+      <button class="btn-primary" id="share-btn" type="button" style="width:100%;margin-top:14px">점수 자랑 복사</button>
       <div class="wrong-list" id="wrong-list"></div>
       <div id="result-extra"></div>
       <div id="rank-submit"></div>
@@ -1283,6 +406,36 @@
       </div>
     </div>
   </section>
+
+
+<!-- ══ 모바일 하단 탭바 ══ -->
+<nav class="mbar" aria-label="빠른 이동">
+  <button class="mbar-btn is-on" type="button" data-go="home"><span class="mb-t">퀴즈</span><span class="mb-s">PLAY</span></button>
+  <button class="mbar-btn" type="button" data-go="songs"><span class="mb-t">수록곡</span><span class="mb-s">SONGS</span></button>
+  <button class="mbar-btn" type="button" data-go="notebook"><span class="mb-t">오답</span><span class="mb-s">REVIEW</span></button>
+  <button class="mbar-btn" type="button" data-go="stats"><span class="mb-t">기록</span><span class="mb-s">RECORD</span></button>
+  <button class="mbar-btn" type="button" data-go="rank"><span class="mb-t">랭킹</span><span class="mb-s">RANK</span></button>
+</nav>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p class="foot-note">JUSTHIS LYRICS QUIZ — 1,569 QUESTIONS · 228 SONGS · 20 TYPES</p>
+      <nav class="foot-links" aria-label="바깥 링크">
+        <button type="button" data-go="board">건의 게시판</button>
+        <a href="https://osw-quiz.github.io/welcometomyhomepage/" target="_blank" rel="noopener noreferrer">아카이브 ↗</a>
+        <a href="https://osw-quiz.github.io/justhis-lyrics-quiz/">LIVE ↗</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ COLORWAY 팝오버 ══ -->
+<div class="theme-pop hidden" id="theme-pop">
+  <div class="tp-card">
+    <div class="tp-head"><b>COLORWAY · 앨범 색조합</b><button class="icon-btn" id="theme-close" type="button" aria-label="닫기">✕</button></div>
+    <div id="theme-list"></div>
+  </div>
 </div>
 
 <div class="copy-sheet" id="copy-sheet">
@@ -1370,11 +523,16 @@
 
   /* ---------------- theme (앨범 색조합 5종) ---------------- */
   const THEMES = [
-    { key: 'lit', attr: 'theme-lit', name: 'LIT', desc: '하양 · 검정 · 주황 (기본)', sw: ['#ffffff', '#111111', '#f97316'] },
-    { key: '2mh41k', attr: 'theme-2mh41k', name: '2MH41K', desc: '검정 · 레드 · 그린', sw: ['#090906', '#8b1a1a', '#439f36'] },
-    { key: '4ty', attr: 'theme-4ty', name: '4 the Youth', desc: '스카이블루 · 블랙', sw: ['#b9d8ef', '#7da3c3', '#0d1117'] },
-    { key: 'retired', attr: 'theme-retired', name: 'Re: Tired.', desc: '아이보리 · 블루그레이', sw: ['#f8f7f4', '#8492a8', '#2b2723'] },
-    { key: 'dngg', attr: 'theme-dngg', name: '두낫고 젠틀', desc: '미드나잇 차콜 · 더스티 로즈', sw: ['#121419', '#dbc3bf', '#a39187'] }
+    { key: 'lit', name: 'LIT', desc: '하양 · 검정 · 주황 (기본)',
+      sw: { dark: ['#FF6B13', '#EDE9DF', '#050505'], light: ['#F2620F', '#141414', '#FFFFFF'] } },
+    { key: '2mh41k', name: '2MH41K', desc: '검정 · 레드 · 그린',
+      sw: { dark: ['#CE2222', '#2FA24A', '#050505'], light: ['#A81616', '#1F6B33', '#FFFFFF'] } },
+    { key: '4ty', name: '4 the Youth', desc: '스카이블루 · 블랙',
+      sw: { dark: ['#A9CFEC', '#2273A5', '#050505'], light: ['#2E6E96', '#0D1117', '#FFFFFF'] } },
+    { key: 'retired', name: 'Re: Tired.', desc: '아이보리 · 모래 · 블루그레이',
+      sw: { dark: ['#D3BE9E', '#9FB4C7', '#050505'], light: ['#7A6242', '#3C5C7C', '#FFFFFF'] } },
+    { key: 'dngg', name: '두낫고 젠틀', desc: '미드나잇 차콜 · 더스티 로즈',
+      sw: { dark: ['#D5B3A9', '#C6C2B8', '#050505'], light: ['#9C5A50', '#2B2723', '#FFFFFF'] } }
   ];
   const THEME_KEYS = THEMES.map(t => t.key);
   function themeOf(k) {
@@ -1383,27 +541,29 @@
   let curTheme = themeOf(ls.get('theme_pack', THEME_KEYS[0]));
   function applyTheme(k) {
     curTheme = themeOf(k);
-    document.documentElement.setAttribute('data-theme', curTheme.attr);
+    document.body.setAttribute('data-pack', curTheme.key);
     ls.set('theme_pack', curTheme.key);
     renderThemeList();
-    showToast('🎨 ' + curTheme.name + ' 테마');
+    showToast('COLORWAY — ' + curTheme.name);
   }
   function renderThemeList() {
     const box = $('theme-list');
     if (!box) return;
+    /* 견본은 지금 화면(다크/라이트)에 실제로 쓰이는 색으로 보여 준다 */
+    const mode = (document.body.getAttribute('data-theme') === 'light') ? 'light' : 'dark';
     box.innerHTML = THEMES.map(t =>
       '<button class="th-row' + (t.key === curTheme.key ? ' on' : '') + '" data-th="' + t.key + '" type="button">' +
-        '<span class="th-sw">' + t.sw.map(c => '<i style="background:' + c + '"></i>').join('') + '</span>' +
+        '<span class="th-sw">' + (t.sw[mode] || t.sw.dark).map(c => '<i style="background:' + c + '"></i>').join('') + '</span>' +
         '<span class="th-tx"><b>' + esc(t.name) + '</b><small>' + esc(t.desc) + '</small></span>' +
         '<span class="th-ck">✓</span>' +
       '</button>').join('');
   }
   function openTheme() { renderThemeList(); $('theme-pop').classList.remove('hidden'); }
   function closeTheme() { $('theme-pop').classList.add('hidden'); }
-  document.documentElement.setAttribute('data-theme', curTheme.attr);
+  document.body.setAttribute('data-pack', curTheme.key);
   ls.set('theme_pack', curTheme.key);
   renderThemeList();
-  $('theme-btn').onclick = openTheme;
+  $('pack-btn').onclick = openTheme;
   $('theme-close').onclick = closeTheme;
   $('theme-pop').addEventListener('click', e => {
     if (e.target === $('theme-pop')) { closeTheme(); return; }
@@ -1567,8 +727,8 @@
     const pct = Math.round((m / TOTAL) * 100);
     $('ring-pct').textContent = pct + '%';
     $('ring-fill').setAttribute('stroke-dashoffset', String(207.3 * (1 - m / TOTAL)));
-    $('mastered-pill').textContent = m + '/' + TOTAL;
-    $('st-total').textContent = TOTAL;
+    $('mastered-pill').textContent = m.toLocaleString() + ' / ' + TOTAL.toLocaleString();
+    $('st-total').textContent = TOTAL.toLocaleString();
     $('st-songs').textContent = new Set(QS.map(q => q.song)).size;
     $('st-types').textContent = Object.keys(TYPES).length;
 
@@ -1582,13 +742,13 @@
     if (state.mode === 'type' && !state.type) {
       info.textContent = '유형을 먼저 골라 주세요.';
     } else if (state.mode === 'beginner') {
-      info.textContent = '🌱 초보자 연습 · 쉬운 ' + pool.length + '문제 · 힌트와 해설 포함';
+      info.textContent = '초보자 연습 · 쉬운 ' + pool.length + '문제 · 힌트와 해설 포함';
     } else if (!pool.length) {
       const dl = state.diff === 'all' ? '' : DIFF_LABEL[state.diff] + ' 난이도에는 ';
       info.textContent = dl + '이 모드 문제가 없어요. 난이도나 모드를 바꿔 주세요.';
       info.classList.add('warn');
     } else {
-      info.textContent = '이 모드 ' + pool.length + '문제 · 정복 ' + m + '문제';
+      info.textContent = '이 모드 ' + pool.length.toLocaleString() + '문제 · 정복 ' + m + '문제';
     }
     $('start-btn').disabled = pool.length === 0;
     const note = state.mode === 'beginner' ? '쉬움 고정 · 단독곡 위주 · 객관식 + 힌트'
@@ -1600,7 +760,7 @@
     const best = ls.get('best_' + state.mode + (state.diff === 'all' ? '' : '_' + state.diff), '0');
     const dname = state.mode === 'beginner' ? '초보자 연습 · '
       : state.diff === 'all' ? '' : DIFF_LABEL[state.diff] + ' · ';
-    $('hero-sub').textContent = '최고 ' + best + '점 · ' + dname + pool.length + '문제 풀 수 있어요.';
+    $('hero-sub').textContent = '최고 ' + best + '점 · ' + dname + pool.length.toLocaleString() + '문제 풀 수 있어요.';
     const nb = notebookCount();
     $('nb-count').textContent = nb;
     if ($('nb-open')) $('nb-open').disabled = false;
@@ -1789,7 +949,7 @@
       : '아직 틀린 문제가 없어요. 틀리거나 \u201c정답 보기\u201d를 누르면 이 노트에 쌓입니다.';
     $('nb-retry').disabled = n === 0;
     if (!n) {
-      $('nb-list').innerHTML = '<div class="nb-empty">📕<br>노트가 비어 있어요.<br>틀린 문제가 여기에 한 줄씩 쌓입니다.</div>';
+      $('nb-list').innerHTML = '<div class="nb-empty"><br>노트가 비어 있어요.<br>틀린 문제가 여기에 한 줄씩 쌓입니다.</div>';
       return;
     }
     $('nb-list').innerHTML = recs.map(function (item) {
@@ -1884,7 +1044,7 @@
       const showHint = state.mode === 'beginner';
       hintBtn.classList.toggle('hidden', !showHint);
       hintBtn.disabled = false;
-      hintBtn.textContent = showHint ? '💡 힌트 · +' + beginnerPts() + '점' : '💡 힌트';    }
+      hintBtn.textContent = showHint ? '힌트 · +' + beginnerPts() + '점' : '힌트';    }
     const area = $('answer-area');
     area.innerHTML = '';
     const c = catOf(q);
@@ -1904,21 +1064,23 @@
       const chips = shuffle(q.chips || []);
       area.innerHTML = '<div class="build" id="build"><span class="ph">단어를 순서대로 눌러 보세요</span></div>' +
         '<div class="chips-wrap" id="chips">' + chips.map((w, i) =>
-          '<button class="chip" data-i="' + i + '" type="button">' + esc(w) + '</button>').join('') + '</div>' +
+          '<button class="chip" data-i="' + i + '" type="button" aria-pressed="false">' + esc(w) + '</button>').join('') + '</div>' +
         '<div class="actions"><button class="btn-primary" id="chip-submit" type="button">정답 확인</button>' +
         '<button class="btn-ghost" id="chip-clear" type="button">지우기</button></div>';
       setupChips(area, q, chips);
     } else if (q.type === 'order') {
       const items = q.items || [];
       const order = shuffle(items.map((t, i) => i));
-      area.innerHTML = '<div class="seq" id="seq"><span class="ph" style="font-size:12.5px;color:var(--muted)">아래 줄을 순서대로 탭하세요</span></div>' +
-        '<div class="order-list" id="order-list">' + order.map(i =>
-          '<button class="order-item" data-i="' + i + '" type="button">' + esc(items[i]) + '</button>').join('') + '</div>' +
-        '<div class="actions"><button class="btn-primary" id="order-submit" type="button">정답 확인</button>' +
+      area.innerHTML = '<div class="seq" id="seq"><span class="ph">아래 줄을 순서대로 탭하세요</span></div>' +
+        '<div class="order-list" id="order-list">' + order.map((i, pos) =>
+          '<button class="order-item" data-i="' + i + '" data-pos="' + pos + '" type="button" aria-pressed="false">' +
+            '<span class="num" aria-hidden="true">' + String(pos + 1).padStart(2, '0') + '</span>' +
+            '<span class="tx">' + esc(items[i]) + '</span></button>').join('') + '</div>' +
+        '<div class="actions"><button class="btn-primary" id="order-submit" type="button" disabled>정답 확인</button>' +
         '<button class="btn-ghost" id="order-clear" type="button">지우기</button></div>';
       setupOrder(area, q);
     } else {
-      area.innerHTML = '<input class="input" id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="정답 입력">' +
+      area.innerHTML = '<input class="input" id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="정답 입력">' +
         '<div class="actions"><button class="btn-primary" id="sub-submit" type="button">정답 확인</button></div>' +
         '<p class="hint">띄어쓰기·대소문자·철자가 조금 달라도 뉘앙스가 맞으면 정답이에요.</p>';
       const input = $('ans');
@@ -1938,9 +1100,15 @@
         build.innerHTML = '<span class="ph">단어를 순서대로 눌러 보세요</span>';
       } else {
         build.innerHTML = chosen.map((i, k) =>
-          '<span class="tok" data-k="' + k + '">' + esc(wordsList[i]) + '</span>').join('');
+          '<span class="tok" data-k="' + k + '" role="button" tabindex="0" aria-label="' + esc(wordsList[i]) + ' 빼기">' + esc(wordsList[i]) + '</span>').join('');
       }
-      chips.forEach(c => c.classList.toggle('used', chosen.includes(Number(c.dataset.i))));
+      chips.forEach(c => {
+        const used = chosen.includes(Number(c.dataset.i));
+        c.classList.toggle('used', used);
+        c.setAttribute('aria-pressed', used ? 'true' : 'false');
+      });
+      const sub = $('chip-submit');
+      if (sub) sub.disabled = state.locked || !chosen.length;
     }
     chips.forEach(c => c.onclick = () => {
       if (state.locked) return;
@@ -1966,6 +1134,13 @@
       if (!t || state.locked) return;
       chosen.splice(Number(t.dataset.k), 1); draw();
     };
+    build.onkeydown = e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const t = e.target.closest('.tok');
+      if (!t || state.locked) return;
+      e.preventDefault();
+      chosen.splice(Number(t.dataset.k), 1); draw();
+    };
     $('chip-clear').onclick = () => { chosen.length = 0; draw(); };
     $('chip-submit').onclick = () => {
       if (state.locked) return;
@@ -1983,19 +1158,28 @@
     const items = q.items;
     let chosen = [];
     const seq = $('seq');
+    const submit = $('order-submit');
     function draw() {
       seq.innerHTML = chosen.length
-        ? chosen.map((i, k) => '<div class="item" data-k="' + k + '">' + (k + 1) + '. ' + esc(items[i]) + '</div>').join('')
-        : '<span class="ph" style="font-size:12.5px;color:var(--muted)">아래 줄을 순서대로 탭하세요</span>';
+        ? chosen.map((i, k) => '<div class="item" data-k="' + k + '" role="button" tabindex="0" aria-label="' + (k + 1) + '번째 줄 빼기">' +
+            '<span class="sn">' + (k + 1) + '</span><span class="st">' + esc(items[i]) + '</span>' +
+            '<span class="sx" aria-hidden="true">취소</span></div>').join('')
+        : '<span class="ph">아래 줄을 순서대로 탭하세요</span>';
       area.querySelectorAll('.order-item').forEach(b => {
-        b.style.opacity = chosen.includes(Number(b.dataset.i)) ? '.35' : '1';
+        const at = chosen.indexOf(Number(b.dataset.i));
+        b.classList.toggle('picked', at >= 0);
+        b.setAttribute('aria-pressed', at >= 0 ? 'true' : 'false');
+        const n = b.querySelector('.num');
+        if (n) n.textContent = String((at >= 0 ? at : Number(b.dataset.pos)) + 1).padStart(2, '0');
       });
+      if (submit) submit.disabled = state.locked || chosen.length < items.length;
     }
     area.querySelectorAll('.order-item').forEach(b => b.onclick = () => {
       if (state.locked) return;
       const i = Number(b.dataset.i);
-      if (chosen.includes(i)) return;
-      chosen.push(i); draw();
+      const at = chosen.indexOf(i);
+      if (at >= 0) chosen.splice(at, 1); else chosen.push(i);   /* 고른 줄을 다시 탭하면 바로 빼진다 */
+      draw();
     });
     /* 초보자 힌트: 정답 순서대로 앞줄부터 고정 */
     orderHintHook = function (step) {
@@ -2014,13 +1198,21 @@
       if (!t || state.locked) return;
       chosen.splice(Number(t.dataset.k), 1); draw();
     };
+    seq.onkeydown = e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const t = e.target.closest('.item');
+      if (!t || state.locked) return;
+      e.preventDefault();
+      chosen.splice(Number(t.dataset.k), 1); draw();
+    };
     $('order-clear').onclick = () => { chosen = []; draw(); };
     $('order-submit').onclick = () => {
       if (state.locked || chosen.length < items.length) return;
       const made = chosen.map(i => items[i]);
       const ok = made.join('|') === q.answer;
       state.locked = true;
-      seq.classList.add(ok ? 'correct' : 'wrong');
+      seq.classList.add(ok ? 'correct' : 'wrong', 'locked');
+      area.querySelectorAll('.order-item').forEach(b => { b.disabled = true; });
       showFeedback(ok, false, q, made.join(' → '));
     };
     draw();
@@ -2088,6 +1280,7 @@
     }
     $('fb-note').textContent = q.note || '';
     $('fb-meta').textContent = [DIFF_LABEL[q.difficulty], q.song, q.artist].filter(Boolean).join(' · ') + '  |  ' + typeLabel(q.type);
+    $('fb').dataset.state = ok ? 'ok' : 'bad';
     $('fb').classList.add('open');
     $('play-actions').classList.add('hidden');
     $('next-btn').textContent = state.idx + 1 >= state.deck.length ? '결과 보기' : '다음 문제 →';
@@ -2170,12 +1363,12 @@
     state.hints++;
     const msg = (catOf(q) === 'mc' && q.type !== 'ox') ? eliminateOneWrong(q) : hintStepFor(q, state.qHints);
     state.qHintMsgs.push(msg);
-    box.innerHTML = '<b>💡 힌트 ' + state.qHints + '/3</b> · 이 문제 +' + beginnerPts() + '점' +
+    box.innerHTML = '<b>힌트 ' + state.qHints + '/3</b> · 이 문제 +' + beginnerPts() + '점' +
       state.qHintMsgs.map(m => '<br>· ' + esc(m)).join('');
     box.classList.remove('hidden');
     if (btn) {
       btn.disabled = state.qHints >= 3;
-      btn.textContent = state.qHints >= 3 ? '💡 힌트 3/3' : '💡 힌트 · +' + beginnerPts() + '점';
+      btn.textContent = state.qHints >= 3 ? '힌트 3/3' : '힌트 · +' + beginnerPts() + '점';
     }
   }
   $('hint-btn').onclick = showBeginnerHint;
@@ -2226,7 +1419,7 @@
     }
     const nbNow = notebookCount();
     $('result-extra').innerHTML = nbNow
-      ? '<div class="nb-card" id="res-nb" type="button"><span class="em">📕</span>' +
+      ? '<div class="nb-card" id="res-nb" type="button"><span class="em"></span>' +
         '<span><b>오답노트 (' + nbNow + '문제)</b><small>이번에 틀린 문제도 여기 모였어요</small></span>' +
         '<span class="arrow">→</span></div>'
       : (state.graduated
@@ -2272,7 +1465,7 @@
 
   /* ---------------- tiers ---------------- */
   const TIERS = [
-    { min: 100, key: 'challenger', emoji: '🔥', name: '챌린저', tag: 'THISISJUSTHIS', cmt: '완벽 그 자체. 이쯤 되면 본인이 허승.' },
+    { min: 100, key: 'challenger', emoji: '', name: '챌린저', tag: 'THISISJUSTHIS', cmt: '완벽 그 자체. 이쯤 되면 본인이 허승.' },
     { min: 90, key: 'master', emoji: '🔮', name: '마스터', tag: 'ALL CAPS', cmt: 'ALL CAPS. 이 정도면 저스디스 덕후 인증.' },
     { min: 75, key: 'diamond', emoji: '💎', name: '다이아', tag: '도플갱어', cmt: '도플갱어급 기억력! 웬만한 벌스는 다 꿰뚫었네요.' },
     { min: 60, key: 'platinum', emoji: '🩵', name: '플래티넘', tag: 'LIT 독파', cmt: 'LIT을 독파하는 중. 벌스가 귀에 붙었네요.' },
@@ -2300,7 +1493,7 @@
     const m = masteredCount(), pct = Math.round((m / TOTAL) * 100);
     const topPct = bestPctAny();
     const t = tierOf(topPct);
-    $('stats-sub').textContent = '전체 ' + TOTAL + '문제 중 ' + m + '문제 정복 (' + pct + '%) · 오답노트 ' + notebookCount() + '문제';
+    $('stats-sub').textContent = '전체 ' + TOTAL.toLocaleString() + '문제 중 ' + m + '문제 정복 (' + pct + '%) · 오답노트 ' + notebookCount() + '문제';
     $('stats-today').innerHTML =
       '<div class="tier-card tier-' + t.key + '">' +
         '<div class="tier-emb">' + t.emoji + '</div>' +
@@ -2315,7 +1508,7 @@
     }));
     $('stats-records').innerHTML = rows.length ? rows.join('') : '<p class="hint">아직 점수 기록이 없어요.</p>';
     $('stats-ladder').innerHTML = TIERS.map(x =>
-      '<div class="tr' + (x.key === t.key && topPct > 0 ? ' now' : '') + '"><span>' + x.emoji + '</span><span>' + x.name + '</span>' +
+      '<div class="tr' + (x.key === t.key && topPct > 0 ? ' now' : '') + '"><span>' + x.name + '</span>' +
       '<span class="p">' + (x.min ? x.min + '%+' : '0%') + '</span></div>'
     ).join('');
   }
@@ -2466,10 +1659,10 @@
     const counts = (f === 'all' ? ['easy', 'normal', 'hard'] : [f]).map(d =>
       '<span class="chip-cnt ' + d.charAt(0) + '">' + DIFF_LABEL[d].charAt(0) + ' ' + r.n[d] + '</span>').join('');
     const own = albumOwn(r.album);
-    const albumLine = grouped ? '' : '<div class="alb' + (own ? '' : ' feat') + '">' + (own ? '💿 ' : '🎤 ') + esc(r.album) + (r.track ? ' · ' + r.track + '번 트랙' : '') + '</div>';
+    const albumLine = grouped ? '' : '<div class="alb' + (own ? '' : ' feat') + '">' + (own ? '' : '') + esc(r.album) + (r.track ? ' · ' + r.track + '번 트랙' : '') + '</div>';
     const art = grouped && r.track
       ? '<div class="art num" aria-label="' + r.track + '번 트랙">' + String(r.track).padStart(2, '0') + '</div>'
-      : '<div class="art">🎵</div>';
+      : '<div class="art">·</div>';
     return '<div class="song-row" data-album="' + esc(r.album) + '"' + (r.track ? ' data-track="' + r.track + '"' : '') + '>' +
       art +
       '<div class="info"><div class="t">' + esc(r.song) + '</div><div class="a">' + esc(r.artist || 'JUSTHIS') + ' · ' + r.total + '문제</div>' + albumLine + '<div class="cs">' + counts + '</div></div>' +
@@ -2478,7 +1671,7 @@
   }
   function albHeadHTML(g) {
     return '<div class="alb-head' + (g.rows.length === 1 ? ' solo' : '') + '" data-album="' + esc(g.album) + '">' +
-      '<span class="disc">💿</span>' +
+      '<span class="disc"></span>' +
       '<span class="nm">' + esc(g.album) + '</span>' +
       (g.own ? '<span class="own">본인</span>' : '') +
       '<span class="mt">' + (g.year ? g.year + ' · ' : '') + g.rows.length + '곡</span>' +
@@ -2488,7 +1681,7 @@
   function songSectionHead(kind, rows) {
     const qn = rows.reduce((n, r) => n + r.total, 0);
     return '<div class="own-sec' + (kind === 'feat' ? ' feat' : '') + '" data-sec="' + kind + '">' +
-      '<span class="em">' + (kind === 'own' ? '💿' : '🎤') + '</span>' +
+      '<span class="em">' + (kind === 'own' ? '' : '') + '</span>' +
       '<span class="t">' + (kind === 'own' ? '저스디스 본인 발매' : '피처링 · 참여곡') + '</span>' +
       '<span class="ct">' + rows.length + '곡 · ' + qn + '문제</span></div>';
   }
@@ -2520,7 +1713,7 @@
     $('songs-mini').textContent = SONG_KEYS.length + '곡';
     syncSortChips();
     if (!shown.length) {
-      $('song-list').innerHTML = '<div class="nb-empty">🎼<br>해당하는 곡이 없어요.<br>검색어나 난이도를 바꿔 보세요.</div>';
+      $('song-list').innerHTML = '<div class="nb-empty"><br>해당하는 곡이 없어요.<br>검색어나 난이도를 바꿔 보세요.</div>';
       return;
     }
     let html = '';
@@ -2613,7 +1806,7 @@
       grid = rows.join('\n');
     }
     return [
-      '🎤 저스디스 가사 퀴즈',
+      '저스디스 가사 퀴즈',
       t.emoji + ' ' + t.name + ' · ' + t.tag,
       dl + ' · ' + modeName() + ' · ' + answered + '문제',
       '정답 ' + state.correct + '/' + answered + ' (' + pct + '%) · ' + state.score + '점 · 최대 연속 ' + state.bestStreak,
@@ -2804,8 +1997,8 @@
       '</div>' +
       '<p class="sug-b">' + esc(s.content) + '</p>' +
       '<div class="sug-foot">' +
-        '<button class="like-btn' + (liked ? ' on' : '') + '" data-act="like" type="button">👍 추천 <b>' + (s.likes || 0) + '</b></button>' +
-        '<button class="cmt-toggle" data-act="cmt" type="button">💬 댓글 <b>' + cmts.length + '</b></button>' +
+        '<button class="like-btn' + (liked ? ' on' : '') + '" data-act="like" type="button">추천 <b>' + (s.likes || 0) + '</b></button>' +
+        '<button class="cmt-toggle" data-act="cmt" type="button">댓글 <b>' + cmts.length + '</b></button>' +
       '</div>' +
       '<div class="cmt hidden" data-cmt>' +
         '<div data-cmt-rows>' + cmtListHtml(s.id) + '</div>' +
@@ -2904,7 +2097,7 @@
         const b = btn.querySelector('b');
         if (b) b.textContent = String(typeof n === 'number' ? n : 0);
         board.items.forEach(function (x) { if (x.id === id) x.likes = (typeof n === 'number' ? n : x.likes + 1); });
-        showToast('추천했어요 👍');
+        showToast('추천했어요 ');
       })
       .catch(function () { showToast('추천하지 못했어요. 잠시 후 다시.'); })
       .then(function () { btn.disabled = false; });
@@ -2961,7 +2154,7 @@
   }
   function lbRowHtml(r, i) {
     const mine = ls.get('my_lb_id', '') === r.id;
-    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1);
+    const medal = String(i + 1);
     const dl = DIFF_LABEL[r.difficulty] || '전체';
     const modeTxt = r.mode === 'beginner' ? '초보자' : r.mode === 'song' ? '곡별' : '믹스';
     const tierTxt = r.tier || tierOf(r.pct).name;
@@ -3034,7 +2227,7 @@
     const total = (state.deck || []).length;
     if (total && answered < total) {
       box.innerHTML = '<p class="rs-note" style="text-align:center;padding:10px;background:var(--paper);border:1px dashed var(--line);border-radius:12px">' +
-        '🏆 랭킹 등록은 문제를 끝까지 풀면 열려요 · ' + answered + ' / ' + total + '</p>';
+        '랭킹 등록은 문제를 끝까지 풀면 열려요 · ' + answered + ' / ' + total + '</p>';
       return;
     }
     const pct = Math.round((state.correct / answered) * 100);
@@ -3042,17 +2235,17 @@
     const max = maxScoreFor(state.mode, (state.deck || []).length);
     const dl = DIFF_LABEL[state.diff] || '전체';
     if (state.rankDone) {
-      box.innerHTML = '<div class="rs-box done"><b>🏆 랭킹에 등록했어요</b>' +
-        '<p>' + esc(state.rankNick || '익명') + ' · ' + state.score + ' / ' + max + '점 · ' + pct + '% · ' + esc(t.emoji + ' ' + t.name) + '</p>' +
+      box.innerHTML = '<div class="rs-box done"><b>랭킹에 등록했어요</b>' +
+        '<p>' + esc(state.rankNick || '익명') + ' · ' + state.score + ' / ' + max + '점 · ' + pct + '% · ' + esc(t.name) + '</p>' +
         '<button class="btn-ghost" type="button" data-rs="view">실시간 랭킹에서 내 기록 보기 →</button></div>';
     } else {
-      box.innerHTML = '<div class="rs-box"><b>🏆 랭킹에 점수 등록</b>' +
+      box.innerHTML = '<div class="rs-box"><b>랭킹에 점수 등록</b>' +
         '<p>익명으로 명예의 전당에 남겨 보세요. 로그인 없이 한 번에 등록돼요.</p>' +
         '<div class="rs-row">' +
           '<input class="field" id="rs-nick" type="text" maxlength="20" placeholder="닉네임 (기본 익명)" value="' + esc(ls.get('lb_nick', '')) + '" autocomplete="off" autocapitalize="off" spellcheck="false">' +
           '<button class="rs-btn" id="rs-send" type="button">등록하기</button>' +
         '</div>' +
-        '<p class="rs-note" id="rs-msg">' + esc(dl) + ' 난이도 · ' + state.score + '점 / 만점 ' + max + '점 · ' + pct + '% · ' + esc(t.emoji + ' ' + t.name) + '</p></div>';
+        '<p class="rs-note" id="rs-msg">' + esc(dl) + ' 난이도 · ' + state.score + '점 / 만점 ' + max + '점 · ' + pct + '% · ' + esc(t.name) + '</p></div>';
     }
     const send = $('rs-send');
     if (send) send.onclick = submitScore;
@@ -3086,7 +2279,7 @@
       ls.set('lb_nick', nickname);
       if (row.id) ls.set('my_lb_id', row.id);
       renderRankSubmit();
-      showToast('랭킹에 등록했어요 🏆');
+      showToast('랭킹에 등록했어요');
     }).catch(function (e) {
       if (send) send.disabled = false;
       if (msg) { msg.className = 'rs-note bad'; msg.textContent = '등록하지 못했어요 · ' + String(e.message || e); }
@@ -3147,8 +2340,151 @@
     themes: THEMES, applyTheme: applyTheme, theme: () => curTheme.key
   };
 
+  /* 화면 이동 훅 — 헤더 바·모바일 탭바가 같은 화면 전환을 쓴다.
+     어느 화면에서든 먼저 모든 뷰를 닫아 두 개가 겹쳐 보이는 일이 없게 한다. */
+  function hideAllViews() {
+    ['home', 'play', 'result', 'songs', 'notebook', 'stats', 'rank', 'sug'].forEach(function (v) {
+      var el = $('view-' + v); if (el) el.classList.add('hidden');
+    });
+  }
+  window.JQ_NAV = {
+    home: function () {
+      if (typeof closeTheme === 'function') closeTheme();
+      if (typeof closeSheet === 'function') closeSheet();
+      hideAllViews();
+      $('view-home').classList.remove('hidden');
+      renderHome();
+    },
+    songs: function () { hideAllViews(); openSongs(); },
+    notebook: function () { hideAllViews(); openNotebook(); },
+    stats: function () { hideAllViews(); openStats(); },
+    rank: function () { hideAllViews(); openRank('all', 'home'); },
+    board: function () { hideAllViews(); openSug(null, 'home'); }
+  };
+
+  /* ---------------- PC 키보드 편의 — 1~9번 보기 선택, Enter로 다음 문제 ---------------- */
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (document.querySelector('.sheet.open') || document.querySelector('.theme-pop:not(.hidden)')) return;
+    if ($('view-play').classList.contains('hidden')) return;
+    if (e.key === 'Enter') {
+      const next = $('next-btn');
+      if ($('fb').classList.contains('open') && next) { e.preventDefault(); next.click(); }
+      return;
+    }
+    if (/^[1-9]$/.test(e.key) && !state.locked) {
+      const n = Number(e.key);
+      const area = $('answer-area');
+      const opts = area.querySelectorAll('.opt');
+      if (opts.length && n <= opts.length) { e.preventDefault(); opts[n - 1].click(); return; }
+      const ox = area.querySelectorAll('.ox-btn');
+      if (ox.length && n <= 2) { e.preventDefault(); ox[n - 1].click(); }
+    }
+  });
+
   /* ---------------- boot ---------------- */
   renderHome();
+})();
+</script>
+
+<script>
+/* ── 화면 모드(MOBILE·PC) · 라이트/다크 · 헤더·탭바 이동 ─────────────
+   아카이브(welcometomyhomepage v233)와 같은 규칙·같은 저장 키를 쓴다.
+   ja2_view / ja2_theme — 두 사이트가 같은 오리진이라 선택이 그대로 이어진다. */
+(function () {
+  'use strict';
+  var body = document.body;
+  var VIEW_KEY = 'ja2_view';
+  var THEME_KEY = 'ja2_theme';
+  var $ = function (id) { return document.getElementById(id); };
+  var isPhone = function () {
+    return (window.screen && window.screen.width <= 820) ||
+      /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+  };
+
+  function applyView(v) {
+    if (v !== 'mobile' && v !== 'pc') return;
+    body.setAttribute('data-view', v);
+    document.querySelectorAll('[data-set-view]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.setView === v ? 'true' : 'false');
+    });
+    var vp = $('viewport-meta');
+    if (vp) vp.setAttribute('content', (isPhone() && v === 'pc')
+      ? 'width=1140, user-scalable=yes'
+      : 'width=device-width, initial-scale=1.0, viewport-fit=cover');
+  }
+
+  function applyTheme(t) {
+    if (t !== 'light' && t !== 'dark') return;
+    body.setAttribute('data-theme', t);
+    var tx = document.querySelector('#mode-btn .th-tx');
+    if (tx) tx.textContent = (t === 'dark') ? 'DARK' : 'LIGHT';
+  }
+
+  /* 저장값이 없을 때의 첫 적용은 저장하지 않는다 — 사용자가 누른 선택만 남긴다 */
+  applyView(body.getAttribute('data-view') || 'pc');
+  applyTheme(body.getAttribute('data-theme') || 'dark');
+
+  document.querySelectorAll('[data-set-view]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyView(b.dataset.setView);
+      try { localStorage.setItem(VIEW_KEY, b.dataset.setView); } catch (e) {}
+    });
+  });
+  var mb = $('mode-btn');
+  if (mb) mb.addEventListener('click', function () {
+    var next = (body.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  /* COLORWAY 이름 표기 */
+  var PACK_NAMES = { lit: 'LIT', '2mh41k': '2MH41K', '4ty': '4 THE YOUTH', retired: 'RE: TIRED.', dngg: 'DO NOT GO GENTLE' };
+  function syncPack() {
+    var p = body.getAttribute('data-pack') || 'lit';
+    var n = $('pack-name');
+    if (n) n.textContent = PACK_NAMES[p] || String(p).toUpperCase();
+  }
+  syncPack();
+  new MutationObserver(syncPack).observe(body, { attributes: true, attributeFilter: ['data-pack'] });
+
+  /* 이동 — 본문의 기존 버튼·함수를 그대로 호출한다 */
+  function go(dest) {
+    var NAV = window.JQ_NAV || {};
+    var fn = NAV[dest];
+    if (typeof fn === 'function') fn();
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-go]');
+    if (!t) return;
+    e.preventDefault();
+    go(t.dataset.go);
+  });
+
+  /* 지금 화면(data-screen) — 모바일 플레이 집중 모드와 탭바 표시가 이 값을 따른다 */
+  function syncScreen() {
+    var active = 'home';
+    ['play', 'result', 'songs', 'notebook', 'stats', 'rank', 'sug'].forEach(function (id) {
+      var el = $('view-' + id);
+      if (el && !el.classList.contains('hidden')) active = id;
+    });
+    body.setAttribute('data-screen', active);
+    var nav = (active === 'sug') ? 'board' : active;
+    document.querySelectorAll('.mbar-btn').forEach(function (b) {
+      b.classList.toggle('is-on', b.dataset.go === nav);
+    });
+    document.querySelectorAll('.bar-link').forEach(function (b) {
+      b.classList.toggle('is-on', b.dataset.go === nav);
+    });
+  }
+  var wrap = document.querySelector('main .wrap');
+  if (wrap && window.MutationObserver) {
+    new MutationObserver(syncScreen).observe(wrap, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
+  syncScreen();
 })();
 </script>
 </body>
