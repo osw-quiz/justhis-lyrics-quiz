@@ -11,7 +11,7 @@
 <link rel="icon" href="../og-image.png">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/quiz.css?v=20261217a">
+<link rel="stylesheet" href="assets/quiz.css?v=20261217b">
 </head>
 <body data-view="pc" data-theme="dark" data-pack="lit">
 <script>
@@ -91,10 +91,7 @@
           <div class="mast-grid">
             <div class="mast-lead">
               <h1 class="m-core"><span class="m-word">QUIZ</span><span class="m-tag">.page</span></h1>
-              <div class="lead-quote">
-                <p class="lede">“<b>니가 처음 저스디스를 듣는 사람이라면.</b>”<span class="lede-song">— Motherfucker —</span></p>
-                <p class="hero-sub" id="hero-sub">피처링이든 본인 곡이든, 저스디스가 뱉은 벌스만 골라 냅니다.</p>
-              </div>
+              <p class="hero-sub" id="hero-sub">피처링이든 본인 곡이든, 저스디스가 뱉은 벌스만 골라 냅니다.</p>
             </div>
             <div class="lead-spec">
               <ul class="spec" aria-label="퀴즈 개요">
@@ -511,11 +508,16 @@
 
   /* ---------------- theme (앨범 색조합 5종) ---------------- */
   const THEMES = [
-    { key: 'lit', attr: 'theme-lit', name: 'LIT', desc: '하양 · 검정 · 주황 (기본)', sw: ['#ffffff', '#111111', '#f97316'] },
-    { key: '2mh41k', attr: 'theme-2mh41k', name: '2MH41K', desc: '검정 · 레드 · 그린', sw: ['#090906', '#8b1a1a', '#439f36'] },
-    { key: '4ty', attr: 'theme-4ty', name: '4 the Youth', desc: '스카이블루 · 블랙', sw: ['#b9d8ef', '#7da3c3', '#0d1117'] },
-    { key: 'retired', attr: 'theme-retired', name: 'Re: Tired.', desc: '아이보리 · 블루그레이', sw: ['#f8f7f4', '#8492a8', '#2b2723'] },
-    { key: 'dngg', attr: 'theme-dngg', name: '두낫고 젠틀', desc: '미드나잇 차콜 · 더스티 로즈', sw: ['#121419', '#dbc3bf', '#a39187'] }
+    { key: 'lit', name: 'LIT', desc: '하양 · 검정 · 주황 (기본)',
+      sw: { dark: ['#FF6B13', '#EDE9DF', '#050505'], light: ['#F2620F', '#141414', '#FFFFFF'] } },
+    { key: '2mh41k', name: '2MH41K', desc: '검정 · 레드 · 그린',
+      sw: { dark: ['#CE2222', '#2FA24A', '#050505'], light: ['#A81616', '#1F6B33', '#FFFFFF'] } },
+    { key: '4ty', name: '4 the Youth', desc: '스카이블루 · 블랙',
+      sw: { dark: ['#A9CFEC', '#2273A5', '#050505'], light: ['#2E6E96', '#0D1117', '#FFFFFF'] } },
+    { key: 'retired', name: 'Re: Tired.', desc: '아이보리 · 모래 · 블루그레이',
+      sw: { dark: ['#D3BE9E', '#9FB4C7', '#050505'], light: ['#7A6242', '#3C5C7C', '#FFFFFF'] } },
+    { key: 'dngg', name: '두낫고 젠틀', desc: '미드나잇 차콜 · 더스티 로즈',
+      sw: { dark: ['#D5B3A9', '#C6C2B8', '#050505'], light: ['#9C5A50', '#2B2723', '#FFFFFF'] } }
   ];
   const THEME_KEYS = THEMES.map(t => t.key);
   function themeOf(k) {
@@ -532,9 +534,11 @@
   function renderThemeList() {
     const box = $('theme-list');
     if (!box) return;
+    /* 견본은 지금 화면(다크/라이트)에 실제로 쓰이는 색으로 보여 준다 */
+    const mode = (document.body.getAttribute('data-theme') === 'light') ? 'light' : 'dark';
     box.innerHTML = THEMES.map(t =>
       '<button class="th-row' + (t.key === curTheme.key ? ' on' : '') + '" data-th="' + t.key + '" type="button">' +
-        '<span class="th-sw">' + t.sw.map(c => '<i style="background:' + c + '"></i>').join('') + '</span>' +
+        '<span class="th-sw">' + (t.sw[mode] || t.sw.dark).map(c => '<i style="background:' + c + '"></i>').join('') + '</span>' +
         '<span class="th-tx"><b>' + esc(t.name) + '</b><small>' + esc(t.desc) + '</small></span>' +
         '<span class="th-ck">✓</span>' +
       '</button>').join('');
@@ -1229,6 +1233,7 @@
     }
     $('fb-note').textContent = q.note || '';
     $('fb-meta').textContent = [DIFF_LABEL[q.difficulty], q.song, q.artist].filter(Boolean).join(' · ') + '  |  ' + typeLabel(q.type);
+    $('fb').dataset.state = ok ? 'ok' : 'bad';
     $('fb').classList.add('open');
     $('play-actions').classList.add('hidden');
     $('next-btn').textContent = state.idx + 1 >= state.deck.length ? '결과 보기' : '다음 문제 →';
