@@ -490,6 +490,25 @@ main { display: block; }
 .diff-btn.active small { color: var(--accent-ink); opacity: 1; }
 .mode-card.active .th { color: var(--ink); opacity: .6; }
 
+/* TRACK 04 — 앨범 고르기. 다른 트랙과 같은 높이의 한 줄 컨트롤 */
+.alb-sel {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; text-align: left;
+  padding: 11px 11px 10px; border: 1px solid var(--hair-2); color: var(--ink-2);
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.alb-sel .al-nm {
+  min-width: 0; font-size: 12.5px; font-weight: 700; letter-spacing: -.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.alb-sel .al-mt {
+  margin-left: auto; font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em;
+  color: var(--dim); white-space: nowrap;
+}
+.alb-sel .al-ar { font-family: var(--mono); font-size: 10px; color: var(--hair-2); }
+.alb-sel:hover { background: var(--hover); color: var(--ink); }
+.alb-sel.on { background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
+.alb-sel.on .al-mt { color: var(--accent-ink); }
+
 .hint { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--dim); margin-top: 12px; line-height: 1.6; }
 .hint.warn { color: var(--bad-ink); }
 .sc-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-top: 18px; }
@@ -938,6 +957,38 @@ body[data-theme="light"] .opt:hover:not(:disabled) { background: var(--panel); }
 .own-sec .t { font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: -.02em; }
 .own-sec .ct { margin-left: auto; font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; color: var(--dim); }
 
+/* ══ 앨범별 목록 — 수록곡 · 앨범별 탭. 카드 전체가 '이 앨범으로 풀기' ══ */
+.album-card {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: start; gap: 14px;
+  width: 100%; text-align: left; color: var(--ink); padding: 15px 2px;
+  border-bottom: 1px solid var(--hair);
+  transition: background .16s ease, padding .16s ease;
+}
+.album-card:hover { background: var(--hover); padding-left: 8px; }
+.album-card .ac-n { font-family: var(--mono); font-size: 10.5px; color: var(--dim); padding-top: 3px; }
+.album-card .ac-b { min-width: 0; display: block; }
+.album-card .ac-nm {
+  display: block; font-size: 16px; font-weight: 700; letter-spacing: -.025em;
+  line-height: 1.3; overflow-wrap: anywhere;
+}
+.album-card .ac-mt {
+  display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .07em;
+  color: var(--dim); margin-top: 4px;
+}
+.album-card .ac-cs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.album-card .ac-pg { display: flex; align-items: center; gap: 9px; margin-top: 9px; }
+.album-card .ac-pg .tk { position: relative; flex: 0 1 220px; height: 2px; background: var(--hair-2); }
+.album-card .ac-pg .tk i { position: absolute; left: 0; top: 0; bottom: 0; display: block; background: var(--accent); }
+.album-card .ac-pg em { font-family: var(--mono); font-style: normal; font-size: 9px; letter-spacing: .1em; color: var(--dim); }
+.album-card .ac-go {
+  align-self: center; white-space: nowrap; color: var(--ink-2);
+  font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
+  border: 1px solid var(--hair-2); padding: 7px 10px 6px;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.album-card .ac-go em { font-style: normal; }
+.album-card:hover .ac-go { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
 /* ══ 오답노트 ══════════════════════════════════════════════ */
 .nb-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
 .nb-top .no { font-family: var(--mono); font-size: 9.5px; letter-spacing: .3em; color: var(--accent-ink); }
@@ -1105,6 +1156,10 @@ body[data-theme="light"] .opt:hover:not(:disabled) { background: var(--panel); }
 .type-row .cnt b { color: var(--accent-ink); }
 .type-row.off { opacity: .4; cursor: default; }
 .type-row.off .cnt b { color: var(--dim); }
+.type-row.on { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); padding-left: 8px; }
+.type-row.on .tl { color: var(--accent-ink); }
+.type-row.on .cnt b { color: var(--accent-ink); }
+.sheet-note { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .08em; color: var(--dim); }
 .copy-sheet {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 75; display: none;
   background: var(--bg); border-top: 1px solid var(--hair-2);
@@ -1167,6 +1222,72 @@ body[data-view="pc"] #view-play { max-width: 780px; margin-left: auto; margin-ri
 body[data-view="pc"] #view-result { max-width: 760px; margin-left: auto; margin-right: auto; }
 body[data-view="pc"] .sheet { left: 50%; right: auto; width: 600px; transform: translate(-50%, 102%); }
 body[data-view="pc"] .sheet.open { transform: translate(-50%, 0); }
+
+/* ──────────────────────────────────────────────────────────────
+   Windows 전용 가독성 보정 — welcometomyhomepage v238 의 [data-os="win"]
+   규칙을 이 사이트 팔레트·클래스에 맞춰 옮긴 것.
+   ClearType 로 얇게 죽는 보조 텍스트·작은 모노 라벨을 한 단계 두껍고 또렷하게:
+   기본 굵기 500, --ink-2/--dim 명도·대비 상향, 헤어라인 한 톤 밝게,
+   9~10.5px 모노 라벨은 크기 + 자간을 조금 키워 자간이 풀리지 않게 한다.
+   ────────────────────────────────────────────────────────────── */
+body[data-os="win"] {
+  --ink-2: #F2F2F2;
+  --dim: #D4D4D4;
+  --hair: #2B2B2B;
+  --hair-2: #575757;
+  font-weight: 500;
+}
+body[data-os="win"][data-theme="light"] {
+  --ink-2: #101010;
+  --dim: #333333;
+  --hair: #D8D8D8;
+  --hair-2: #ADADAD;
+}
+body[data-os="win"] .m-tx { font-weight: 500; font-size: 10px; letter-spacing: .18em; }
+body[data-os="win"] .m-no { font-weight: 500; font-size: 9.5px; letter-spacing: .14em; }
+body[data-os="win"] .m-tag { font-weight: 500; }
+body[data-os="win"] .hero-sub { font-weight: 500; }
+body[data-os="win"] .spec span { font-size: 10.5px; letter-spacing: .18em; font-weight: 500; }
+body[data-os="win"] .dial .ring-num small { font-size: 8px; letter-spacing: .1em; }
+body[data-os="win"] .col-hd .no,
+body[data-os="win"] .col-hd .sep { font-size: 11px; }
+body[data-os="win"] .col-hd b.mono { font-size: 11px; letter-spacing: .14em; }
+body[data-os="win"] .set-lbl { font-size: 10.5px; letter-spacing: .16em; }
+body[data-os="win"] .diff-btn small { font-size: 9.5px; letter-spacing: .04em; }
+body[data-os="win"] .alb-sel .al-mt { font-size: 10.5px; }
+body[data-os="win"] .hint { font-size: 11.5px; letter-spacing: .02em; }
+body[data-os="win"] .packs > span { font-size: 10.5px; letter-spacing: .2em; }
+body[data-os="win"] .pack-btn { font-size: 11.5px; letter-spacing: .1em; }
+body[data-os="win"] .idx-row .n { font-size: 11.5px; }
+body[data-os="win"] .idx-row small { font-size: 12px; }
+body[data-os="win"] .idx-row .cnt.mono { font-size: 10.5px; letter-spacing: .14em; }
+body[data-os="win"] .sub-top .no,
+body[data-os="win"] .sec-label { font-size: 10.5px; letter-spacing: .22em; }
+body[data-os="win"] .songs-sub,
+body[data-os="win"] #songs-sub { font-size: 11.5px; }
+body[data-os="win"] .seg button,
+body[data-os="win"] .cat-chip,
+body[data-os="win"] .sort-chip { font-size: 11.5px; letter-spacing: .06em; font-weight: 500; }
+body[data-os="win"] .sort-bar .lbl { font-size: 10px; letter-spacing: .12em; }
+body[data-os="win"] .hud { font-size: 12px; letter-spacing: .12em; }
+body[data-os="win"] .badge { font-size: 10.5px; letter-spacing: .12em; font-weight: 500; }
+body[data-os="win"] .prompt-line { font-size: 13.5px; }
+body[data-os="win"] .ctx-hint { font-size: 14px; }
+body[data-os="win"] .next-cnt { font-size: 11px; }
+body[data-os="win"] .song-row .a,
+body[data-os="win"] .song-row .alb { font-size: 11px; letter-spacing: .02em; }
+body[data-os="win"] .alb-head .mt,
+body[data-os="win"] .own-sec .ct { font-size: 10.5px; letter-spacing: .08em; }
+body[data-os="win"] .album-card .ac-mt { font-size: 10.5px; letter-spacing: .04em; }
+body[data-os="win"] .album-card .ac-pg em { font-size: 10px; }
+body[data-os="win"] .album-card .ac-go { font-size: 11px; letter-spacing: .08em; }
+body[data-os="win"] .type-row .ts,
+body[data-os="win"] .type-row .cnt { font-size: 10.5px; letter-spacing: .06em; }
+body[data-os="win"] .sheet-note { font-size: 11.5px; }
+body[data-os="win"] .foot-note,
+body[data-os="win"] .foot-links a { font-size: 10.5px; letter-spacing: .14em; }
+body[data-os="win"] .mb-s { font-size: 7.5px; letter-spacing: .12em; }
+body[data-os="win"] .th-tx small { font-size: 10px; }
 
 /* ══ 모바일 뷰 — data-view="mobile" ════════════════════════ */
 body[data-view="mobile"] { --gut: 20px; --bar: 48px; }
@@ -1240,6 +1361,10 @@ body[data-view="mobile"] .start-btn { padding: 16px 16px; font-size: 15px; min-h
 body[data-view="mobile"] .start-btn span { font-size: 9.5px; }
 body[data-view="mobile"] .beg-btn { padding: 16px 8px; font-size: 12px; min-height: 52px; }
 body[data-view="mobile"] .packs { margin-top: 12px; padding-top: 11px; }
+body[data-view="mobile"] .alb-sel { padding: 10px 10px 9px; }
+body[data-view="mobile"] .alb-sel .al-nm { font-size: 12px; }
+body[data-view="mobile"] .alb-sel .al-mt { font-size: 9px; }
+body[data-view="mobile"] .song-tab { margin: 10px 0 4px; }
 
 body[data-view="mobile"] .idx-row { padding: 13px 2px; grid-template-columns: 24px minmax(0,1fr) auto 14px; gap: 10px; }
 body[data-view="mobile"] .idx-row b { font-size: 15px; }
@@ -1281,6 +1406,15 @@ body[data-view="mobile"] .tier-score { font-size: 52px; }
 body[data-view="mobile"] .tier-card { padding: 22px 18px 18px; }
 body[data-view="mobile"] .song-row { grid-template-columns: 34px minmax(0,1fr) auto; gap: 10px; padding: 12px 2px; }
 body[data-view="mobile"] .song-row .t { font-size: 14px; }
+body[data-view="mobile"] .album-card { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; padding: 12px 2px; }
+body[data-view="mobile"] .album-card .ac-n { font-size: 9.5px; padding-top: 2px; }
+body[data-view="mobile"] .album-card .ac-nm { font-size: 14.5px; }
+body[data-view="mobile"] .album-card .ac-mt { font-size: 8.5px; letter-spacing: .03em; }
+body[data-view="mobile"] .album-card .ac-cs { margin-top: 6px; }
+body[data-view="mobile"] .album-card .ac-pg { margin-top: 7px; gap: 7px; }
+body[data-view="mobile"] .album-card .ac-pg .tk { flex: 1 1 auto; }
+body[data-view="mobile"] .album-card .ac-pg em { font-size: 8.5px; letter-spacing: .04em; }
+body[data-view="mobile"] .album-card .ac-go { padding: 6px 8px 5px; font-size: 9.5px; letter-spacing: .06em; }
 body[data-view="mobile"] .lb-row { grid-template-columns: 34px minmax(0,1fr) auto; gap: 10px; padding: 12px 2px; }
 body[data-view="mobile"] .lb-rank { font-size: 15px; }
 body[data-view="mobile"] .lb-score b { font-size: 17px; }
