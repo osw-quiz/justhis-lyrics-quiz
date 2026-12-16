@@ -11,7 +11,7 @@
 <link rel="icon" href="../og-image.png">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/quiz.css?v=20261217c">
+<link rel="stylesheet" href="assets/quiz.css?v=20261217d">
 </head>
 <body data-view="pc" data-theme="dark" data-pack="lit">
 <script>
@@ -993,7 +993,7 @@
     promptEl.classList.remove('lead-prompt');
     $('q-quote').style.display = (hasLyric && q.type !== 'chips' && q.type !== 'order') ? '' : 'none';
     if (q.type === 'chips' || q.type === 'order') {
-      let h = '<span style="font-size:14px;color:var(--muted);font-weight:600">' + esc(q.prompt) + '</span>';
+      let h = '<span class="ask">' + esc(q.prompt) + '</span>';
       if (q.type === 'chips') {
         const ctx = (q.lyric || '').trim() ? q.lyric : ((q.hint && q.hint.length) ? q.hint.join('\n') : '');
         if (ctx) h += '<span class="ctx-hint"><b>앞 줄</b>\n' + esc(ctx) + '</span>';
