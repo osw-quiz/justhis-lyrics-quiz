@@ -28,7 +28,7 @@ body{margin:0;font-family:var(--sans);background:var(--black);color:var(--ink);
 button{font-family:inherit;cursor:pointer}
 ::selection{background:var(--orange);color:#140800}
 .hidden{display:none!important}
-.stage{display:grid;grid-template-columns:minmax(0,1fr);min-height:100dvh}
+.stage{display:block;min-height:100dvh}
 
 /* ── 슬리브(무대) ── */
 .sleeve{position:relative;background:var(--black);color:#fff;overflow:clip;
@@ -361,17 +361,41 @@ button{font-family:inherit;cursor:pointer}
 
 /* ── PC: 슬리브 고정 + 덱 스크롤 ── */
 @media (min-width:900px){
-  .stage{grid-template-columns:minmax(420px,44%) minmax(0,56%)}
-  .sleeve{position:sticky;top:0;height:100dvh;padding:34px 44px 38px}
-  .kicker{margin-top:64px}
-  .mast .row1,.mast .row2 .q{font-size:clamp(92px,8.2vw,132px)}
-  .disc{width:168px;height:168px}
-  .disc::after{inset:56px}
-  .deck-in{padding:44px 48px 70px;max-width:820px}
+  .sleeve{padding:30px 48px 40px}
+  .sleeve>*{max-width:1180px;margin-left:auto;margin-right:auto;width:100%}
+  .kicker{margin-top:52px}
+  .mast{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap}
+  .mast .row1,.mast .row2 .q{font-size:clamp(96px,10vw,150px)}
+  .sl-sub{max-width:46em}
+  .disc-wrap{margin-top:30px}
+  .disc{width:120px;height:120px}
+  .disc::after{inset:40px}
+  .deck-in{padding:48px 48px 80px;max-width:920px}
   .tabbar{display:none}
   .lyric{font-size:34px}
   .sec-head h2{font-size:38px}
   .toast{bottom:36px}
+}
+@media (max-width:899px){
+  .sleeve{padding:18px 20px 24px}
+  .kicker{margin-top:30px;font-size:9.5px}
+  .mast .row1,.mast .row2 .q{font-size:clamp(56px,16vw,84px)}
+  .sl-sub{font-size:13.5px;margin-top:16px}
+  .sl-stats{margin-top:20px}
+  .sl-stats b{font-size:24px}
+  .disc-wrap{padding-top:22px}
+  .disc{width:84px;height:84px}
+  .disc::after{inset:28px}
+  .mastered b{font-size:20px}
+  .deck-in{padding:24px 18px 104px}
+  .set-row{grid-template-columns:1fr;gap:10px;padding:18px 0}
+  .set-row .lab{padding-top:0}
+  .set-row .lab b{display:inline;margin-left:8px}
+  .seg button b{font-size:14.5px}
+  .mode b{font-size:17px}
+  .lyric{font-size:22px;padding-left:14px}
+  .opt .v{font-size:16px}
+  .ox button{font-size:52px;padding:30px 0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
