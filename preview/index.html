@@ -11,7 +11,7 @@
 <link rel="icon" href="../og-image.png">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/quiz.css?v=1">
+<link rel="stylesheet" href="assets/quiz.css?v=20261216b">
 </head>
 <body data-view="pc" data-theme="dark" data-pack="lit">
 <script>
@@ -2327,10 +2327,9 @@
       /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
   };
 
-  function setView(v) {
+  function applyView(v) {
     if (v !== 'mobile' && v !== 'pc') return;
     body.setAttribute('data-view', v);
-    try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
     document.querySelectorAll('[data-set-view]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.setView === v ? 'true' : 'false');
     });
@@ -2340,23 +2339,28 @@
       : 'width=device-width, initial-scale=1.0, viewport-fit=cover');
   }
 
-  function setTheme(t) {
+  function applyTheme(t) {
     if (t !== 'light' && t !== 'dark') return;
     body.setAttribute('data-theme', t);
-    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
     var tx = document.querySelector('#mode-btn .th-tx');
     if (tx) tx.textContent = (t === 'dark') ? 'DARK' : 'LIGHT';
   }
 
-  setView(body.getAttribute('data-view') || 'pc');
-  setTheme(body.getAttribute('data-theme') || 'dark');
+  /* 저장값이 없을 때의 첫 적용은 저장하지 않는다 — 사용자가 누른 선택만 남긴다 */
+  applyView(body.getAttribute('data-view') || 'pc');
+  applyTheme(body.getAttribute('data-theme') || 'dark');
 
   document.querySelectorAll('[data-set-view]').forEach(function (b) {
-    b.addEventListener('click', function () { setView(b.dataset.setView); });
+    b.addEventListener('click', function () {
+      applyView(b.dataset.setView);
+      try { localStorage.setItem(VIEW_KEY, b.dataset.setView); } catch (e) {}
+    });
   });
   var mb = $('mode-btn');
   if (mb) mb.addEventListener('click', function () {
-    setTheme(body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    var next = (body.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
   });
 
   /* COLORWAY 이름 표기 */
