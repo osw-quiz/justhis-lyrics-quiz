@@ -11,7 +11,7 @@
 <link rel="icon" href="../og-image.png">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/quiz.css?v=20261216f">
+<link rel="stylesheet" href="assets/quiz.css?v=20261216g">
 </head>
 <body data-view="pc" data-theme="dark" data-pack="lit">
 <script>
@@ -232,7 +232,7 @@
     <div class="nb-top">
       <div>
         <span class="tag">WRONG ANSWER NOTE</span>
-        <h2 class="nb-title">📕 오답노트</h2>
+        <h2 class="nb-title">오답노트</h2>
       </div>
       <button class="icon-btn" id="nb-close" type="button" aria-label="홈으로">✕</button>
     </div>
@@ -926,7 +926,7 @@
       : '아직 틀린 문제가 없어요. 틀리거나 \u201c정답 보기\u201d를 누르면 이 노트에 쌓입니다.';
     $('nb-retry').disabled = n === 0;
     if (!n) {
-      $('nb-list').innerHTML = '<div class="nb-empty">📕<br>노트가 비어 있어요.<br>틀린 문제가 여기에 한 줄씩 쌓입니다.</div>';
+      $('nb-list').innerHTML = '<div class="nb-empty"><br>노트가 비어 있어요.<br>틀린 문제가 여기에 한 줄씩 쌓입니다.</div>';
       return;
     }
     $('nb-list').innerHTML = recs.map(function (item) {
@@ -1363,7 +1363,7 @@
     }
     const nbNow = notebookCount();
     $('result-extra').innerHTML = nbNow
-      ? '<div class="nb-card" id="res-nb" type="button"><span class="em">📕</span>' +
+      ? '<div class="nb-card" id="res-nb" type="button"><span class="em"></span>' +
         '<span><b>오답노트 (' + nbNow + '문제)</b><small>이번에 틀린 문제도 여기 모였어요</small></span>' +
         '<span class="arrow">→</span></div>'
       : (state.graduated
@@ -2284,22 +2284,26 @@
     themes: THEMES, applyTheme: applyTheme, theme: () => curTheme.key
   };
 
-  /* 화면 이동 훅 — 새 헤더 바·모바일 탭바가 같은 화면 전환을 쓰도록 노출한다 */
+  /* 화면 이동 훅 — 헤더 바·모바일 탭바가 같은 화면 전환을 쓴다.
+     어느 화면에서든 먼저 모든 뷰를 닫아 두 개가 겹쳐 보이는 일이 없게 한다. */
+  function hideAllViews() {
+    ['home', 'play', 'result', 'songs', 'notebook', 'stats', 'rank', 'sug'].forEach(function (v) {
+      var el = $('view-' + v); if (el) el.classList.add('hidden');
+    });
+  }
   window.JQ_NAV = {
     home: function () {
-      ['play', 'result', 'songs', 'notebook', 'stats', 'rank', 'sug'].forEach(function (v) {
-        var el = $('view-' + v); if (el) el.classList.add('hidden');
-      });
-      var home = $('view-home'); if (home) home.classList.remove('hidden');
       if (typeof closeTheme === 'function') closeTheme();
       if (typeof closeSheet === 'function') closeSheet();
+      hideAllViews();
+      $('view-home').classList.remove('hidden');
       renderHome();
     },
-    songs: function () { openSongs(); },
-    notebook: function () { openNotebook(); },
-    stats: function () { openStats(); },
-    rank: function () { openRank('all', 'home'); },
-    board: function () { openSug(null, 'home'); }
+    songs: function () { hideAllViews(); openSongs(); },
+    notebook: function () { hideAllViews(); openNotebook(); },
+    stats: function () { hideAllViews(); openStats(); },
+    rank: function () { hideAllViews(); openRank('all', 'home'); },
+    board: function () { hideAllViews(); openSug(null, 'home'); }
   };
 
   /* ---------------- boot ---------------- */
