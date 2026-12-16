@@ -363,20 +363,24 @@ button{font-family:inherit;cursor:pointer}
 @media (min-width:900px){
   .sleeve{padding:30px 48px 40px}
   .sleeve>*{max-width:1180px;margin-left:auto;margin-right:auto;width:100%}
-  .kicker{margin-top:52px}
+  .kicker{margin-top:34px}
   .mast{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap}
-  .mast .row1,.mast .row2 .q{font-size:clamp(96px,10vw,150px)}
+  .mast .row1,.mast .row2 .q{font-size:clamp(88px,9vw,132px)}
   .sl-sub{max-width:46em}
   .disc-wrap{margin-top:30px}
   .disc{width:120px;height:120px}
   .disc::after{inset:40px}
-  .deck-in{padding:48px 48px 80px;max-width:920px}
+  .deck-in{padding:48px 48px 80px;max-width:1020px}
   .tabbar{display:none}
   .lyric{font-size:34px}
   .sec-head h2{font-size:38px}
   .toast{bottom:36px}
 }
 @media (max-width:899px){
+  body.locked{overflow:hidden;height:100dvh}
+  body.locked .sleeve,body.locked .tabbar{display:none}
+  body.locked .deck{height:100dvh;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  body.locked .deck-in{padding-bottom:40px}
   .sleeve{padding:18px 20px 24px}
   .kicker{margin-top:30px;font-size:9.5px}
   .mast .row1,.mast .row2 .q{font-size:clamp(56px,16vw,84px)}
@@ -662,6 +666,7 @@ function renderHome(){
 let current='home';
 function go(view){
   current=view;
+  document.body.classList.toggle('locked',view==='play'&&window.innerWidth<900);
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!=='view-'+view));
   const el=$('view-'+view);
   el.classList.remove('view'); void el.offsetWidth; el.classList.add('view');
