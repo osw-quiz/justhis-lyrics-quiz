@@ -11,7 +11,7 @@
 <link rel="icon" href="og-image.png">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/quiz.css?v=20261217m">
+<link rel="stylesheet" href="assets/quiz.css?v=20261217n">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="저스디스 가사 퀴즈">
 <meta property="og:locale" content="ko_KR">
@@ -1366,7 +1366,7 @@
     } else {
       state.streak = 0;
       recordWrong(q, skipped ? '정답 보기 (포기)' : userAnswer);
-      $('fb-head').innerHTML = '오답<span class="nb-tag" style="color:var(--accent-ink);background:var(--accent-soft)">오답노트에 저장</span>';
+      $('fb-head').innerHTML = '오답<span class="nb-tag" style="color:var(--accent-ink)">오답노트에 저장</span>';
       $('fb-head').style.color = 'var(--bad)';
       state.wrong.push({ id: q.id, song: q.song, answer: q.answer, type: q.type });
     }
@@ -2430,7 +2430,7 @@
     if (!answered) { box.innerHTML = ''; return; }
     const total = (state.deck || []).length;
     if (total && answered < total) {
-      box.innerHTML = '<p class="rs-note" style="text-align:center;padding:10px;background:var(--paper);border:1px dashed var(--line);border-radius:12px">' +
+      box.innerHTML = '<p class="rs-note" style="text-align:center;padding:10px 0">' +
         '랭킹 등록은 문제를 끝까지 풀면 열려요 · ' + answered + ' / ' + total + '</p>';
       return;
     }
