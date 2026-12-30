@@ -10,4 +10,7 @@
 | `QuizDisplay.woff2` | Be Vietnam Pro Black(900)에서 Q·U·I·Z·. 5자 서브셋 (2.8KB) | 마스트헤드 `QUIZ` — Q 꼬리가 바닥선에서 끝나 아래로 내려오지 않는 서체 | SIL Open Font License 1.1 — © The Be Vietnam Pro Project Authors (전문: `OFL-BeVietnamPro.txt`) |
 | `FallbackSymbols.woff2` | Noto Sans KR에서 뽑은 기호 75자 서브셋 | 위 글꼴에 없는 기호 전용 `WTHP Symbols` | SIL Open Font License 1.1 — © Google·Adobe (Noto) |
 
+
+`WantedSans-core.woff2` / `WantedSans-rest.woff2`: 위 Wanted Sans 원본을 자주 쓰는 글자와 나머지로 나눈 파일(모양 그대로). 미리보기의 구역 제목·가사에 씁니다.
+
 모두 OFL 1.1이라 웹에 임베드해 쓰는 것은 자유이며, 재판매하거나 유료로 파는 것만 금지됩니다.
