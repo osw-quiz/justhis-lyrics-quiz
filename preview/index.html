@@ -12,7 +12,6 @@
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/quiz.css?v=20261217o">
 <link rel="stylesheet" href="assets/hand.css?v=20261230a">
-<link rel="stylesheet" href="assets/sheet.css?v=20261230b">
 </head>
 <body data-view="pc" data-theme="dark" data-pack="lit">
 <script>
@@ -79,7 +78,7 @@
         <button class="viewsw-btn" type="button" data-set-view="mobile" aria-pressed="false">Mobile</button>
         <button class="viewsw-btn" type="button" data-set-view="pc" aria-pressed="true">PC</button>
       </div>
-      <button class="theme-btn" id="mode-btn" type="button" aria-label="라이트·다크 전환"><span class="th-tx">Light</span></button>
+      <button class="theme-btn" id="mode-btn" type="button" aria-label="라이트·다크 전환"><span class="th-tx">Light</span><span class="th-glyph" aria-hidden="true">◐</span></button>
     </nav>
   </div>
 </header>
@@ -89,107 +88,127 @@
 
     <!-- ══ HOME ══ -->
     <section id="view-home">
-      <header class="pg-head">
-        <h1 class="pg-title">QUIZ</h1>
-        <i class="pg-rule" aria-hidden="true"></i>
-        <p class="pg-sub" id="hero-sub">피처링이든 본인 곡이든, 저스디스가 뱉은 벌스만 골라 냅니다.</p>
-      </header>
+      <div class="hero">
+        <div class="mast">
+          <p class="m-kick"><span class="m-tx">Welcome to My</span></p>
+          <div class="mast-grid">
+            <div class="mast-lead">
+              <h1 class="m-core"><span class="m-word">QUIZ</span><span class="m-tag">.page</span></h1>
+              <p class="hero-sub" id="hero-sub">피처링이든 본인 곡이든, 저스디스가 뱉은 벌스만 골라 냅니다.</p>
+            </div>
+            <div class="lead-spec">
+              <ul class="spec" aria-label="퀴즈 개요">
+                <li><span>Questions</span><b id="st-total">0</b></li>
+                <li><span>Songs</span><b id="st-songs">0</b></li>
+                <li><span>Types</span><b id="st-types">0</b></li>
+                <li><span>Mastered</span><b id="ring-pct">0%</b></li>
+              </ul>
+              <svg class="ring-keep" aria-hidden="true" width="0" height="0"><circle id="ring-fill" r="0"/></svg>
+            </div>
+          </div>
+        </div>
 
-      <div class="console" id="setup">
-        <div class="cs-group cs-diff">
-          <span class="cs-lbl">난이도</span>
-          <div class="diff-row" id="diff-row">
-            <button class="diff-btn active" data-diff="all" type="button"><b>전체</b><small id="d-all">0</small></button>
-            <button class="diff-btn" data-diff="easy" type="button"><b>쉬움</b><small id="d-easy">0</small></button>
-            <button class="diff-btn" data-diff="normal" type="button"><b>보통</b><small id="d-normal">0</small></button>
-            <button class="diff-btn" data-diff="hard" type="button"><b>어려움</b><small id="d-hard">0</small></button>
-          </div>
-        </div>
-        <div class="cs-group cs-len">
-          <span class="cs-lbl">문항 수</span>
-          <div class="len-row" id="len-row">
-            <button class="len-btn" data-len="10" type="button">10</button>
-            <button class="len-btn active" data-len="20" type="button">20</button>
-            <button class="len-btn" data-len="50" type="button">50</button>
-          </div>
-        </div>
-        <div class="cs-group cs-mode">
-          <span class="cs-lbl">모드</span>
-          <div class="mode-grid" id="mode-grid">
-            <button class="mode-card active" data-mode="mixed" type="button"><b>전체 믹스</b></button>
-            <button class="mode-card" data-mode="subj" type="button"><b>주관식</b></button>
-            <button class="mode-card" data-mode="inter" type="button"><b>인터랙티브</b></button>
-            <button class="mode-card" data-mode="mc" type="button"><b>객관식</b></button>
-            <button class="mode-card" data-mode="type" type="button"><b>유형</b><i class="th" id="type-hint">선택</i></button>
-          </div>
-        </div>
-        <div class="cs-group cs-alb">
-          <span class="cs-lbl">앨범</span>
-          <button class="alb-sel" id="alb-btn" type="button" aria-haspopup="dialog" aria-controls="alb-sheet">
-            <span class="al-nm" id="alb-name">전체 앨범</span>
-            <span class="al-mt" id="alb-cnt">0문제</span>
-            <span class="al-ar" aria-hidden="true"></span>
-          </button>
-        </div>
-        <div class="cs-go">
-          <div class="cs-info">
+        <div class="home-body">
+          <div class="setup">
+            <h2 class="col-hd"><span class="cap">SETUP</span><i class="rule" aria-hidden="true"></i></h2>
+            <div class="set-row">
+              <span class="set-lbl"><b>난이도</b></span>
+              <div class="diff-row" id="diff-row">
+                <button class="diff-btn active" data-diff="all" type="button"><b>전체</b><small id="d-all">0</small></button>
+                <button class="diff-btn" data-diff="easy" type="button"><b>쉬움</b><small id="d-easy">0</small></button>
+                <button class="diff-btn" data-diff="normal" type="button"><b>보통</b><small id="d-normal">0</small></button>
+                <button class="diff-btn" data-diff="hard" type="button"><b>어려움</b><small id="d-hard">0</small></button>
+              </div>
+            </div>
+            <div class="set-row">
+              <span class="set-lbl"><b>문항 수</b></span>
+              <div class="len-row" id="len-row">
+                <button class="len-btn" data-len="10" type="button">10</button>
+                <button class="len-btn active" data-len="20" type="button">20</button>
+                <button class="len-btn" data-len="50" type="button">50</button>
+              </div>
+            </div>
+            <div class="set-row">
+              <span class="set-lbl"><b>모드</b></span>
+              <div class="mode-grid" id="mode-grid">
+                <button class="mode-card active" data-mode="mixed" type="button"><b>전체 믹스</b></button>
+                <button class="mode-card" data-mode="subj" type="button"><b>주관식</b></button>
+                <button class="mode-card" data-mode="inter" type="button"><b>인터랙티브</b></button>
+                <button class="mode-card" data-mode="mc" type="button"><b>객관식</b></button>
+                <button class="mode-card" data-mode="type" type="button"><b>유형</b><i class="th" id="type-hint">선택</i></button>
+              </div>
+            </div>
+            <div class="set-row set-row-alb">
+              <span class="set-lbl"><b>앨범</b></span>
+              <button class="alb-sel" id="alb-btn" type="button" aria-haspopup="dialog" aria-controls="alb-sheet">
+                <span class="al-nm" id="alb-name">전체 앨범</span>
+                <span class="al-mt" id="alb-cnt">0문제</span>
+                <span class="al-ar" aria-hidden="true"></span>
+              </button>
+            </div>
             <p class="hint" id="pool-info"></p>
             <p class="hint" id="diff-note" style="display:none"></p>
+            <div class="sc-grid" id="start-row">
+              <button class="start-btn" id="start-btn" type="button">퀴즈 시작</button>
+              <button class="beg-btn" id="beg-open" type="button">초보자 연습</button>
+            </div>
+            <div class="packs">
+              <span>색 조합</span>
+              <button class="pack-btn" id="pack-btn" type="button">
+                <span class="sw" aria-hidden="true"><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i></span>
+                <span id="pack-name">LIT</span> <span aria-hidden="true">▾</span>
+              </button>
+            </div>
           </div>
-          <div class="sc-grid" id="start-row">
-            <button class="beg-btn" id="beg-open" type="button">초보자 연습</button>
-            <button class="start-btn" id="start-btn" type="button">퀴즈 시작</button>
+
+          <div class="idx">
+            <h2 class="col-hd"><span class="cap">INDEX</span><i class="rule" aria-hidden="true"></i></h2>
+            <button class="idx-row" id="songs-open" type="button">
+              <span><b>수록곡</b><small>한 곡만 골라 풀기</small></span>
+              <span class="cnt" id="songs-mini">0곡</span>
+            </button>
+            <button class="idx-row" id="nb-open" type="button">
+              <span><b>오답노트</b><small>틀린 문제만 다시</small></span>
+              <span class="cnt" id="nb-count">0</span>
+            </button>
+            <button class="idx-row" id="stats-open" type="button">
+              <span><b>내 기록</b><small>티어 · 최고 점수</small></span>
+              
+            </button>
+            <button class="idx-row" id="rank-open" type="button">
+              <span><b>랭킹</b><small>실시간 명예의 전당</small></span>
+              
+            </button>
+            <button class="idx-row" id="sug-open" type="button">
+              <span><b>건의 게시판</b><small>오류 제보 · 곡 추가 요청</small></span>
+              
+            </button>
           </div>
         </div>
       </div>
 
-      <ul class="spec" aria-label="퀴즈 개요">
-        <li><b id="st-total">0</b><span>문제</span></li>
-        <li><b id="st-songs">0</b><span>곡</span></li>
-        <li><b id="st-types">0</b><span>유형</span></li>
-        <li><b id="ring-pct">0%</b><span>정복</span></li>
-      </ul>
-      <svg class="ring-keep" aria-hidden="true" width="0" height="0"><circle id="ring-fill" r="0"/></svg>
-
-      <nav class="idx" aria-label="더 보기">
-        <button class="idx-row" id="songs-open" type="button"><b>수록곡</b><small>한 곡만 골라 풀기</small><span class="cnt" id="songs-mini">0곡</span></button>
-        <button class="idx-row" id="nb-open" type="button"><b>오답노트</b><small>틀린 문제만 다시</small><span class="cnt" id="nb-count">0</span></button>
-        <button class="idx-row" id="stats-open" type="button"><b>내 기록</b><small>티어와 최고 점수</small></button>
-        <button class="idx-row" id="rank-open" type="button"><b>랭킹</b><small>점수 등록한 사람들</small></button>
-        <button class="idx-row" id="sug-open" type="button"><b>건의 게시판</b><small>오류 제보, 곡 추가 요청</small></button>
-      </nav>
-
-      <div class="home-foot">
-        <a class="archive-banner" href="https://osw-quiz.github.io/welcometomyhomepage/" target="_blank" rel="noopener noreferrer">
-          <b>Welcome to My HOME.page</b><small>저스디스 발언·인터뷰·디스코그래피 아카이브</small>
-        </a>
-        <div class="packs">
-          <span>색 조합</span>
-          <button class="pack-btn" id="pack-btn" type="button">
-            <span class="sw" aria-hidden="true"><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i></span>
-            <span id="pack-name">LIT</span>
-          </button>
-        </div>
-        <p class="home-credit">팬이 만든 퀴즈예요. 저스디스, 소속사와는 관계없어요. made by osw</p>
-      </div>
+      <a class="archive-banner" href="https://osw-quiz.github.io/welcometomyhomepage/" target="_blank" rel="noopener noreferrer">
+                <span><b>Welcome to My HOME.page</b><small>저스디스 발언·인터뷰·디스코그래피 아카이브</small></span>
+      </a>
+      <p class="home-credit">팬이 만든 퀴즈예요. 저스디스, 소속사와는 관계없어요. made by osw</p>
     </section>
 
   <!-- PLAY -->
   <section id="view-play" class="hidden">
     <div class="hud">
       <span class="hud-no" id="hud-q">1 / 20</span>
-      <div class="prog" aria-hidden="true"><i id="bar-fill"></i></div>
       <span class="streak" id="hud-streak">연속 0</span>
       <span class="hud-sc" id="hud-score">0점</span>
     </div>
+    <div class="prog"><i id="bar-fill"></i></div>
 
-    <article class="card">
+    <div class="card">
       <div class="badges">
         <span class="badge diff d-all" id="b-diff">전체</span>
         <span class="badge type" id="b-type">유형</span>
         <span class="badge" id="b-cat">CAT</span>
       </div>
-      <span class="quote-mark" id="q-quote" aria-hidden="true"></span>
+      <span class="quote-mark" id="q-quote" aria-hidden="true">“</span>
       <p class="lyric" id="q-lyric"></p>
       <div class="prompt-line" id="q-prompt"></div>
       <div id="answer-area"></div>
@@ -201,13 +220,13 @@
         <div class="meta" id="fb-meta"></div>
         <button class="btn-primary next" id="next-btn" type="button">다음 문제</button>
       </div>
-    </article>
-    <div class="play-foot">
-      <div class="actions" id="play-actions">
-        <button class="btn-ghost hidden" id="hint-btn" type="button">힌트</button>
-        <button class="btn-ghost" id="skip-btn" type="button">정답 보기</button>
-        <button class="btn-ghost" id="quit-btn" type="button">그만두기</button>
-      </div>
+    </div>
+    <div class="actions" id="play-actions">
+      <button class="btn-ghost hidden" id="hint-btn" type="button">힌트</button>
+      <button class="btn-ghost" id="quit-btn" type="button">그만두기</button>
+      <button class="btn-ghost" id="skip-btn" type="button">정답 보기</button>
+    </div>
+    <div style="text-align:center;margin-top:10px">
       <button class="nb-del" id="play-sug" type="button">이 문제 제보하기</button>
     </div>
   </section>
@@ -215,12 +234,11 @@
   <!-- NOTEBOOK -->
   <section id="view-notebook" class="hidden">
     <div class="nb-top">
-      <h2 class="nb-title">REVIEW</h2>
-      <i class="pg-rule" aria-hidden="true"></i>
-      <span class="tag">오답노트</span>
-      <div class="sub-tools">
-        <button class="text-btn" id="nb-close" type="button">닫기</button>
+      <div>
+        <h2 class="nb-title">REVIEW</h2>
+        <span class="tag">오답노트</span>
       </div>
+      <button class="icon-btn" id="nb-close" type="button" aria-label="홈으로">✕</button>
     </div>
     <p class="hint" id="nb-sub"></p>
     <div class="nb-actions">
@@ -233,12 +251,11 @@
   <!-- TIERS & RECORDS -->
   <section id="view-stats" class="hidden">
     <div class="sub-top">
-      <h2 class="sub-title">RECORDS</h2>
-      <i class="pg-rule" aria-hidden="true"></i>
-      <span class="tag">티어 · 기록</span>
-      <div class="sub-tools">
-        <button class="text-btn" id="stats-close" type="button">닫기</button>
+      <div>
+        <h2 class="sub-title">RECORDS</h2>
+        <span class="tag">티어 · 기록</span>
       </div>
+      <button class="icon-btn" id="stats-close" type="button" aria-label="홈으로">✕</button>
     </div>
     <p class="hint" id="stats-sub"></p>
     <div id="stats-today"></div>
@@ -251,12 +268,11 @@
   <!-- TRACK LIST -->
   <section id="view-songs" class="hidden">
     <div class="sub-top">
-      <h2 class="sub-title">TRACKS</h2>
-      <i class="pg-rule" aria-hidden="true"></i>
-      <span class="tag">수록곡 목록</span>
-      <div class="sub-tools">
-        <button class="text-btn" id="songs-close" type="button">닫기</button>
+      <div>
+        <h2 class="sub-title">TRACKS</h2>
+        <span class="tag">수록곡 목록</span>
       </div>
+      <button class="icon-btn" id="songs-close" type="button" aria-label="홈으로">✕</button>
     </div>
     <p class="hint" id="songs-sub"></p>
     <div class="seg song-tab" id="song-tab">
@@ -289,12 +305,11 @@
   <!-- SUGGESTIONS (익명 게시판) -->
   <section id="view-sug" class="hidden">
     <div class="sub-top">
-      <h2 class="sub-title">BOARD</h2>
-      <i class="pg-rule" aria-hidden="true"></i>
-      <span class="tag">건의 · 제보</span>
-      <div class="sub-tools">
-        <button class="text-btn" id="sug-close" type="button">닫기</button>
+      <div>
+        <h2 class="sub-title">BOARD</h2>
+        <span class="tag">건의 · 제보</span>
       </div>
+      <button class="icon-btn" id="sug-close" type="button" aria-label="홈으로">✕</button>
     </div>
     <p class="hint" style="margin:0 0 10px">로그인 없이 익명으로 남겨 주세요. 오타·가사 수정, 곡 추가, 기능 건의 모두 환영해요.</p>
     <div id="sug-ctx" class="sug-ctx hidden" style="margin-bottom:10px"></div>
@@ -323,21 +338,22 @@
         <button class="sort-chip on" data-s="new" type="button">최신순</button>
         <button class="sort-chip" data-s="like" type="button">추천순</button>
       </div>
-      <button class="text-btn" id="sug-refresh" type="button">새로고침</button>
+      <button class="mini-refresh" id="sug-refresh" type="button" aria-label="새로고침">↻</button>
     </div>
     <div id="sug-list"></div>
-    <a class="sug-form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdlrYIV8zIm8p7kDawpvagwpu_I5l_M2VMYfe_AIk5y91dDwg/viewform" target="_blank" rel="noopener noreferrer">구글 폼으로도 제보할 수 있어요</a>
+    <a class="sug-form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdlrYIV8zIm8p7kDawpvagwpu_I5l_M2VMYfe_AIk5y91dDwg/viewform" target="_blank" rel="noopener noreferrer">구글 폼으로도 제보할 수 있어요 →</a>
   </section>
 
   <!-- LIVE LEADERBOARD (실시간 랭킹) -->
   <section id="view-rank" class="hidden">
     <div class="sub-top">
-      <h2 class="sub-title">RANKING</h2>
-      <i class="pg-rule" aria-hidden="true"></i>
-      <span class="tag">실시간 랭킹</span>
+      <div>
+        <h2 class="sub-title">RANKING</h2>
+        <span class="tag">실시간 랭킹</span>
+      </div>
       <div class="sub-tools">
-        <button class="text-btn" id="rank-refresh" type="button">새로고침</button>
-        <button class="text-btn" id="rank-close" type="button">닫기</button>
+        <button class="icon-btn" id="rank-refresh" type="button" aria-label="새로고침">↻</button>
+        <button class="icon-btn" id="rank-close" type="button" aria-label="닫기">✕</button>
       </div>
     </div>
     <p class="hint" id="rank-sub" style="margin:0 0 8px">로그인 없이 등록된 명예의 전당 · 정답률 순 1~20위</p>
@@ -357,7 +373,7 @@
       <div class="tier-card tier-bronze" id="tier-card">
         <span class="new-best" id="new-best">최고 기록</span>
         <div class="confetti" id="confetti"></div>
-        <div class="tier-emb" id="tier-emb"></div>
+        <div class="tier-emb" id="tier-emb">🟤</div>
         <div class="tier-name" id="tier-name">브론즈</div>
         <div class="tier-tag" id="tier-tag">VVS 찍먹</div>
         <div class="tier-score"><span id="score">0</span><small>점</small></div>
@@ -409,7 +425,7 @@
 <!-- ══ COLORWAY 팝오버 ══ -->
 <div class="theme-pop hidden" id="theme-pop">
   <div class="tp-card">
-    <div class="tp-head"><b>앨범 색 조합</b><button class="text-btn" id="theme-close" type="button">닫기</button></div>
+    <div class="tp-head"><b>앨범 색 조합</b><button class="icon-btn" id="theme-close" type="button" aria-label="닫기">✕</button></div>
     <div id="theme-list"></div>
   </div>
 </div>
@@ -537,7 +553,7 @@
       '<button class="th-row' + (t.key === curTheme.key ? ' on' : '') + '" data-th="' + t.key + '" type="button">' +
         '<span class="th-sw">' + (t.sw[mode] || t.sw.dark).map(c => '<i style="background:' + c + '"></i>').join('') + '</span>' +
         '<span class="th-tx"><b>' + esc(t.name) + '</b><small>' + esc(t.desc) + '</small></span>' +
-        '<span class="th-ck">사용 중</span>' +
+        '<span class="th-ck">✓</span>' +
       '</button>').join('');
   }
   function openTheme() { renderThemeList(); $('theme-pop').classList.remove('hidden'); }
@@ -645,7 +661,7 @@
   function lyricHtml(q, reveal) {
     let t = esc(q.lyric || '');
     t = t.replace(/\[\[([^\]]+)\]\]/g, '<span class="fixword">$1</span>');
-    t = t.replace('_____', '<span class="blank" aria-label="빈칸"></span>');
+    t = t.replace('_____', '<span class="blank">?</span>');
     t = t.replace(/\n/g, '<br>');
     if (q.type === 'subj_next' && q.answer) t += nextHintHtml(q.answer, reveal);
     return t;
@@ -1757,7 +1773,7 @@
     const albumLine = grouped ? '' : '<div class="alb' + (own ? '' : ' feat') + '">' + (own ? '' : '') + esc(r.album) + (r.track ? ' · ' + r.track + '번 트랙' : '') + '</div>';
     const art = grouped && r.track
       ? '<div class="art num" aria-label="' + r.track + '번 트랙">' + String(r.track).padStart(2, '0') + '</div>'
-      : '<div class="art" aria-hidden="true"></div>';
+      : '<div class="art">·</div>';
     return '<div class="song-row" data-album="' + esc(r.album) + '"' + (r.track ? ' data-track="' + r.track + '"' : '') + '>' +
       art +
       '<div class="info"><div class="t">' + esc(r.song) + '</div><div class="a">' + esc(r.artist || 'JUSTHIS') + ' · ' + r.total + '문제</div>' + albumLine + '<div class="cs">' + counts + '</div></div>' +
@@ -2021,8 +2037,7 @@
       '<span class="sum-chip">최대 연속 ' + state.bestStreak + '</span>' +
       '<span class="sum-chip">새로 정복 ' + state.newMastered + '</span>' +
       '<span class="sum-chip">' + answered + '문제</span>';
-    /* 화면에는 색 칸으로, 공유 문구에만 이모지를 쓴다 */
-    $('grid-preview').innerHTML = state.results.map(ok => '<i class="' + (ok ? 'g-ok' : 'g-bad') + '"></i>').join('');
+    $('grid-preview').textContent = emojiGrid();
     countUp($('score'), state.score);
     confetti(t.key);
   }
