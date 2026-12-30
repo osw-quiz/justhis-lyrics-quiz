@@ -630,7 +630,10 @@
   function judge(input, q) {
     const u = norm(input);
     if (!u) return { ok: false, fuzzy: false };
-    const cands = [q.answer].concat(q.accepted || []).map(norm).filter(Boolean);
+    /* 괄호 속 추임새·코러스((Whoa)·(Hip hop) 등)는 빼고 적어도 정답 */
+    const base = [q.answer].concat(q.accepted || []);
+    const cands = base.concat(base.map(x => String(x || '').replace(/\([^)]*\)/g, ' ')))
+      .map(norm).filter((c, i, arr) => c && arr.indexOf(c) === i);
     for (const c of cands) {
       if (u === c) return { ok: true, fuzzy: false };
     }
@@ -1153,7 +1156,7 @@
     area.innerHTML = '';
     const c = catOf(q);
 
-    if (q.type === 'ox') {
+    if (isOX(q)) {
       area.innerHTML = '<div class="ox-row">' +
         '<button class="ox-btn" data-v="O" type="button">O</button>' +
         '<button class="ox-btn" data-v="X" type="button">X</button></div>';
@@ -1189,7 +1192,11 @@
         '<p class="hint">띄어쓰기·대소문자·철자가 조금 달라도 뉘앙스가 맞으면 정답이에요.</p>';
       const input = $('ans');
       $('sub-submit').onclick = () => finishText(input.value, q);
-      input.addEventListener('keydown', e => { if (e.key === 'Enter') finishText(input.value, q); });
+      input.addEventListener('keydown', e => {
+        /* 한글 조합 중 Enter는 무시 — 마지막 글자가 덜 입력된 채 채점되던 문제 */
+        if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+        e.preventDefault(); finishText(input.value, q);
+      });
       setTimeout(() => { try { input.focus(); } catch (e) {} }, 60);
     }
   }
@@ -1373,7 +1380,7 @@
     $('hud-streak').textContent = 'STREAK ' + state.streak;
     $('hud-score').textContent = state.score + '점';
 
-    const isChoice = (q.type === 'ox') || catOf(q) === 'mc';
+    const isChoice = isOX(q) || catOf(q) === 'mc';
     if (q.type === 'order' && !ok) {
       const seqTxt = String(q.answer || '').split('|').map((t, i) => (i + 1) + ') ' + t).join('  ');
       $('fb-answer').textContent = '정답 순서 — ' + seqTxt;
@@ -1434,8 +1441,15 @@
     const left = opts.filter(b => !b.classList.contains('hint-out')).length;
     return '오답 보기 ‘' + pick.dataset.v + '’를 지웠어요 · 남은 보기 ' + left + '개';
   }
+  function isOX(q) { return q.type === 'ox' || q.type === 'ox_artist'; }
   function hintStepFor(q, step) {
     const ans = String(q.answer || '').trim();
+    if (q.type === 'ox_artist') {
+      const alb = albumOf(q.song), info = ALBUM_INFO[alb] || {};
+      if (step === 1) return '〈' + q.song + '〉의 원곡자를 먼저 떠올려 보세요.';
+      if (step === 2) return '수록: ' + (alb || '앨범 미상') + (info.year ? ' · ' + info.year + '년' : '');
+      return '정답은 ' + ans + '예요. 원곡자는 ' + (q.artist || '') + '. 이제 O / X 중에 골라요.';
+    }
     if (q.type === 'ox') {
       const alb = albumOf(q.song), info = ALBUM_INFO[alb] || {};
       if (step === 1) return '〈' + q.song + '〉' + (info.year ? ' · ' + info.year + '년' : '') + ' 곡이에요. 이 곡의 가사인지 떠올려 보세요.';
@@ -1465,7 +1479,7 @@
     if (state.qHints >= 3) { showToast('힌트는 문제마다 3번까지예요.'); return; }
     state.qHints++;
     state.hints++;
-    const msg = (catOf(q) === 'mc' && q.type !== 'ox') ? eliminateOneWrong(q) : hintStepFor(q, state.qHints);
+    const msg = (catOf(q) === 'mc' && !isOX(q)) ? eliminateOneWrong(q) : hintStepFor(q, state.qHints);
     state.qHintMsgs.push(msg);
     box.innerHTML = '<b>힌트 ' + state.qHints + '/3</b> · 이 문제 +' + beginnerPts() + '점' +
       state.qHintMsgs.map(m => '<br>· ' + esc(m)).join('');

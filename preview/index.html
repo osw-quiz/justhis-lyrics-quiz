@@ -601,7 +601,10 @@
   function judge(input, q) {
     const u = norm(input);
     if (!u) return { ok: false, fuzzy: false };
-    const cands = [q.answer].concat(q.accepted || []).map(norm).filter(Boolean);
+    /* 괄호 속 추임새·코러스((Whoa)·(Hip hop) 등)는 빼고 적어도 정답 */
+    const base = [q.answer].concat(q.accepted || []);
+    const cands = base.concat(base.map(x => String(x || '').replace(/\([^)]*\)/g, ' ')))
+      .map(norm).filter((c, i, arr) => c && arr.indexOf(c) === i);
     for (const c of cands) {
       if (u === c) return { ok: true, fuzzy: false };
     }
@@ -2243,10 +2246,15 @@
   }
   function sendSuggestion() {
     const nickEl = $('sug-nick'), bodyEl = $('sug-body'), msg = $('sug-msg'), send = $('sug-send');
-    const content = (bodyEl.value || '').trim();
+    const text = (bodyEl.value || '').trim();
     msg.className = 'rs-note';
-    if (!content) { msg.className = 'rs-note bad'; msg.textContent = '내용을 입력해 주세요.'; bodyEl.focus(); return; }
-    if (content.length > 500) { msg.className = 'rs-note bad'; msg.textContent = '500자까지 쓸 수 있어요.'; return; }
+    if (!text) { msg.className = 'rs-note bad'; msg.textContent = '내용을 입력해 주세요.'; bodyEl.focus(); return; }
+    /* 문제 화면에서 연 제보는 어느 문제인지 같이 남긴다 (예전엔 화면에만 보이고 저장되지 않았음) */
+    const tag = (sugCtx && sugCtx.id)
+      ? '[' + sugCtx.id + (sugCtx.song ? ' · ' + sugCtx.song : '') + (sugCtx.diff ? ' · ' + (DIFF_LABEL[sugCtx.diff] || '') : '') + '] '
+      : '';
+    const content = (tag + text).slice(0, 500);
+    if (text.length > 500 - tag.length) { msg.className = 'rs-note bad'; msg.textContent = (500 - tag.length) + '자까지 쓸 수 있어요.'; return; }
     const nickname = ((nickEl.value || '').trim().slice(0, 24)) || '익명';
     send.disabled = true;
     msg.textContent = '등록 중…';
