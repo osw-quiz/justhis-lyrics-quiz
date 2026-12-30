@@ -12,6 +12,7 @@
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/quiz.css?v=20261217o">
+<link rel="stylesheet" href="assets/deck.css?v=20261230a">
 </head>
 <body data-view="pc" data-theme="dark" data-pack="lit">
 <script>
@@ -92,110 +93,87 @@
 
     <!-- ══ HOME ══ -->
     <section id="view-home">
-      <div class="hero">
-        <div class="mast">
-          <p class="m-kick"><span class="m-tx">Welcome to My</span><span class="m-no">QUIZ No. 002</span></p>
-          <div class="mast-grid">
-            <div class="mast-lead">
-              <h1 class="m-core"><span class="m-word">QUIZ</span><span class="m-tag">.page</span></h1>
-              <p class="hero-sub" id="hero-sub">피처링이든 본인 곡이든, 저스디스가 뱉은 벌스만 골라 냅니다.</p>
+      <div class="deck" id="home-deck">
+        <header class="dk-mast">
+          <p class="dk-kick"><span>QUIZ No. 002</span><span>JUSTHIS VERSE ONLY</span></p>
+          <h1 class="dk-title"><span class="m-word">QUIZ</span><span class="m-tag">.page</span></h1>
+          <p class="dk-sum">
+            <span><b id="st-total">0</b>문제</span>
+            <span><b id="st-songs">0</b>곡</span>
+            <span><b id="st-types">0</b>유형</span>
+            <span class="dk-done">정복 <b id="ring-pct">0%</b></span>
+          </p>
+          <div class="dk-meter" aria-hidden="true"><i id="ring-fill"></i></div>
+        </header>
+
+        <div class="resume hidden" id="resume-bar" role="group" aria-label="이어서 풀기">
+          <div class="rs-tx"><b>풀던 퀴즈가 있어요</b><small id="resume-meta"></small></div>
+          <button class="rs-go" id="resume-go" type="button">이어서 풀기</button>
+          <button class="rs-drop" id="resume-drop" type="button" aria-label="풀던 퀴즈 버리기">버리기</button>
+        </div>
+
+        <div class="axis" id="axis" role="tablist" aria-label="어떻게 풀까">
+          <button class="axis-btn is-on" type="button" role="tab" aria-selected="true" data-axis="quick">바로 시작</button>
+          <button class="axis-btn" type="button" role="tab" aria-selected="false" data-axis="song">곡으로</button>
+          <button class="axis-btn" type="button" role="tab" aria-selected="false" data-axis="tpl">유형으로</button>
+        </div>
+
+        <div class="axis-panel hidden" data-panel="song">
+          <div class="set-row">
+            <span class="set-lbl">앨범</span>
+            <button class="alb-sel" id="alb-btn" type="button" aria-haspopup="dialog" aria-controls="alb-sheet">
+              <span class="al-nm" id="alb-name">전체 앨범</span>
+              <span class="al-mt" id="alb-cnt">0문제</span>
+              <span class="al-ar" aria-hidden="true"></span>
+            </button>
+          </div>
+          <button class="pick-song" id="songs-open-2" type="button">곡 하나만 골라 풀기 <span id="songs-mini-2">228곡</span><span class="arr" aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="axis-panel hidden" data-panel="tpl">
+          <div class="tpl-list" id="tpl-list"></div>
+          <button class="pick-song" id="type-open" type="button">세부 유형에서 고르기 <span id="type-hint">20가지</span><span class="arr" aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="dk-set">
+          <div class="set-row">
+            <span class="set-lbl">난이도</span>
+            <div class="diff-row" id="diff-row">
+              <button class="diff-btn active" data-diff="all" type="button"><b>전체</b><small id="d-all">0</small></button>
+              <button class="diff-btn" data-diff="easy" type="button"><b>쉬움</b><small id="d-easy">0</small></button>
+              <button class="diff-btn" data-diff="normal" type="button"><b>보통</b><small id="d-normal">0</small></button>
+              <button class="diff-btn" data-diff="hard" type="button"><b>어려움</b><small id="d-hard">0</small></button>
             </div>
-            <div class="lead-spec">
-              <div class="dial-col">
-                <div class="dial" aria-label="정복률">
-                  <svg viewBox="0 0 78 78" aria-hidden="true">
-                    <circle cx="39" cy="39" r="33" fill="none" stroke="var(--hair-2)" stroke-width="1.5"/>
-                    <circle id="ring-fill" cx="39" cy="39" r="33" fill="none" stroke="var(--accent)" stroke-width="3"
-                            stroke-dasharray="207.3" stroke-dashoffset="207.3"/>
-                  </svg>
-                  <div class="ring-num"><span id="ring-pct">0%</span><small>MASTERED</small></div>
-                </div>
-              </div>
-              <ul class="spec" aria-label="퀴즈 개요">
-                <li><span>QUESTIONS</span><b id="st-total">0</b></li>
-                <li><span>SONGS</span><b id="st-songs">0</b></li>
-                <li><span>TYPES</span><b id="st-types">0</b></li>
-              </ul>
+          </div>
+          <div class="set-row">
+            <span class="set-lbl">문항 수</span>
+            <div class="len-row" id="len-row">
+              <button class="len-btn" data-len="10" type="button">10</button>
+              <button class="len-btn active" data-len="20" type="button">20</button>
+              <button class="len-btn" data-len="50" type="button">50</button>
             </div>
           </div>
         </div>
 
-        <div class="home-body">
-          <div class="setup">
-            <p class="col-hd"><span class="no">01</span><span class="sep">/</span><span class="cap">SETUP</span><b>오늘의 세팅</b></p>
-            <div class="set-row">
-              <span class="set-lbl">TRACK 01<b>난이도</b></span>
-              <div class="diff-row" id="diff-row">
-                <button class="diff-btn active" data-diff="all" type="button"><b>전체</b><small id="d-all">0</small></button>
-                <button class="diff-btn" data-diff="easy" type="button"><b>쉬움</b><small id="d-easy">0</small></button>
-                <button class="diff-btn" data-diff="normal" type="button"><b>보통</b><small id="d-normal">0</small></button>
-                <button class="diff-btn" data-diff="hard" type="button"><b>어려움</b><small id="d-hard">0</small></button>
-              </div>
-            </div>
-            <div class="set-row">
-              <span class="set-lbl">TRACK 02<b>문항 수</b></span>
-              <div class="len-row" id="len-row">
-                <button class="len-btn" data-len="10" type="button">10</button>
-                <button class="len-btn active" data-len="20" type="button">20</button>
-                <button class="len-btn" data-len="50" type="button">50</button>
-              </div>
-            </div>
-            <div class="set-row">
-              <span class="set-lbl">TRACK 03<b>모드</b></span>
-              <div class="mode-grid" id="mode-grid">
-                <button class="mode-card active" data-mode="mixed" type="button"><b>전체 믹스</b></button>
-                <button class="mode-card" data-mode="subj" type="button"><b>주관식</b></button>
-                <button class="mode-card" data-mode="inter" type="button"><b>인터랙티브</b></button>
-                <button class="mode-card" data-mode="mc" type="button"><b>객관식</b></button>
-                <button class="mode-card" data-mode="type" type="button"><b>유형</b><i class="th" id="type-hint">선택</i></button>
-              </div>
-            </div>
-            <div class="set-row set-row-alb">
-              <span class="set-lbl">TRACK 04<b>앨범</b></span>
-              <button class="alb-sel" id="alb-btn" type="button" aria-haspopup="dialog" aria-controls="alb-sheet">
-                <span class="al-nm" id="alb-name">전체 앨범</span>
-                <span class="al-mt" id="alb-cnt">0문제</span>
-                <span class="al-ar" aria-hidden="true"></span>
-              </button>
-            </div>
-            <p class="hint" id="pool-info"></p>
-            <p class="hint" id="diff-note" style="display:none"></p>
-            <div class="sc-grid" id="start-row">
-              <button class="start-btn" id="start-btn" type="button">퀴즈 시작 <span>PLAY →</span></button>
-              <button class="beg-btn" id="beg-open" type="button">초보자 연습</button>
-            </div>
-            <div class="packs">
-              <span>COLORWAY</span>
-              <button class="pack-btn" id="pack-btn" type="button">
-                <span class="sw" aria-hidden="true"><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i></span>
-                <span id="pack-name">LIT</span> <span aria-hidden="true">▾</span>
-              </button>
-            </div>
-          </div>
+        <button class="start-btn" id="start-btn" type="button"><span class="sb-tx" id="start-tx">퀴즈 시작</span><span class="sb-meta" id="pool-info"></span></button>
+        <p class="hint" id="diff-note" style="display:none"></p>
+        <p class="hero-sub" id="hero-sub"></p>
+        <button class="beg-link" id="beg-open" type="button">처음이라면 <b>초보자 연습</b> · 쉬운 10문제, 힌트 포함</button>
 
-          <div class="idx">
-            <p class="col-hd"><span class="no">02</span><span class="sep">/</span><span class="cap">INDEX</span><b class="mono">01 — 05</b></p>
-            <button class="idx-row" id="songs-open" type="button">
-              <span class="n">01</span><span><b>수록곡</b><small>곡별로 골라 풀기</small></span>
-              <span class="cnt" id="songs-mini">0곡</span><span class="arr">→</span>
-            </button>
-            <button class="idx-row" id="nb-open" type="button">
-              <span class="n">02</span><span><b>오답노트</b><small>틀린 문제만 다시</small></span>
-              <span class="cnt" id="nb-count">0</span><span class="arr">→</span>
-            </button>
-            <button class="idx-row" id="stats-open" type="button">
-              <span class="n">03</span><span><b>내 기록</b><small>티어 · 최고 점수</small></span>
-              <span class="cnt mono">RECORD</span><span class="arr">→</span>
-            </button>
-            <button class="idx-row" id="rank-open" type="button">
-              <span class="n">04</span><span><b>랭킹</b><small>실시간 명예의 전당</small></span>
-              <span class="cnt mono">LIVE</span><span class="arr">→</span>
-            </button>
-            <button class="idx-row" id="sug-open" type="button">
-              <span class="n">05</span><span><b>건의 게시판</b><small>오류 제보 · 곡 추가 요청</small></span>
-              <span class="cnt mono">OPEN</span><span class="arr">→</span>
-            </button>
-          </div>
+        <nav class="dk-idx" aria-label="더 보기">
+          <button class="idx-row" id="songs-open" type="button"><span><b>수록곡</b><small>곡별 정복 현황</small></span><span class="cnt" id="songs-mini">0곡</span><span class="arr">→</span></button>
+          <button class="idx-row" id="nb-open" type="button"><span><b>오답노트</b><small>틀린 문제만 다시</small></span><span class="cnt" id="nb-count">0</span><span class="arr">→</span></button>
+          <button class="idx-row" id="stats-open" type="button"><span><b>내 기록</b><small>티어 · 최고 점수</small></span><span class="cnt mono">RECORD</span><span class="arr">→</span></button>
+          <button class="idx-row" id="rank-open" type="button"><span><b>랭킹</b><small>실시간 명예의 전당</small></span><span class="cnt mono">LIVE</span><span class="arr">→</span></button>
+          <button class="idx-row" id="sug-open" type="button"><span><b>건의 게시판</b><small>오류 제보 · 곡 추가 요청</small></span><span class="cnt mono">OPEN</span><span class="arr">→</span></button>
+        </nav>
+
+        <div class="packs">
+          <span>COLORWAY</span>
+          <button class="pack-btn" id="pack-btn" type="button">
+            <span class="sw" aria-hidden="true"><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i></span>
+            <span id="pack-name">LIT</span> <span aria-hidden="true">▾</span>
+          </button>
         </div>
       </div>
 
@@ -486,7 +464,8 @@
     deck: [], idx: 0, score: 0, streak: 0, bestStreak: 0,
     correct: 0, locked: false, wrong: [], results: [], song: '', album: '', newMastered: 0, graduated: 0, finished: false,
     hints: 0, prevDiff: 'all', prevLen: 20, qHints: 0, qHintMsgs: [],
-    rankDone: false, rankNick: ''
+    rankDone: false, rankNick: '',
+    axis: 'quick', tpl: 'pick', retry: false
   };
 
   /* ---------------- storage ---------------- */
@@ -717,9 +696,24 @@
     }
     return out;
   }
+  /* 조작 방식 3가지 — 20개 유형을 손이 하는 일로 묶는다 */
+  const TPL = {
+    pick: { label: '고르기', sub: '보기나 O/X 중에서 고르기' },
+    fill: { label: '채우기', sub: '빈칸·다음 줄·제목을 직접 쓰기' },
+    build: { label: '맞추기', sub: '단어 조립·줄 순서 맞추기' }
+  };
+  const TPL_KEYS = ['pick', 'fill', 'build'];
+  function tplOfType(t) {
+    if (t === 'order' || t === 'chips') return 'build';
+    if (String(t).indexOf('subj_') === 0) return 'fill';
+    return 'pick';
+  }
+  function tplOf(q) { return tplOfType(q.type); }
+  function isOX(q) { return q.type === 'ox' || q.type === 'ox_artist'; }
   function poolFor(mode, type) {
     if (mode === 'beginner') return beginnerPool();
     const base = diffPool();
+    if (mode === 'tpl') return base.filter(q => tplOf(q) === state.tpl);
     if (mode === 'subj') return base.filter(q => catOf(q) === 'subj');
     if (mode === 'inter') return base.filter(q => catOf(q) === 'inter');
     if (mode === 'mc') return base.filter(q => catOf(q) === 'mc');
@@ -740,7 +734,7 @@
     const m = masteredCount();
     const pct = Math.round((m / TOTAL) * 100);
     $('ring-pct').textContent = pct + '%';
-    $('ring-fill').setAttribute('stroke-dashoffset', String(207.3 * (1 - m / TOTAL)));
+    $('ring-fill').style.width = (m / TOTAL * 100).toFixed(2) + '%';
     $('mastered-pill').textContent = m.toLocaleString() + ' / ' + TOTAL.toLocaleString();
     $('st-total').textContent = TOTAL.toLocaleString();
     $('st-songs').textContent = new Set(QS.map(q => q.song)).size;
@@ -760,18 +754,21 @@
     const info = $('pool-info');
     const albTag = state.album ? '〈' + state.album + '〉 ' : '';
     info.classList.remove('warn');
+    const n = Math.min(state.len, pool.length);
+    const what = state.mode === 'tpl' ? TPL[state.tpl].label
+      : state.mode === 'type' && state.type ? typeLabel(state.type)
+      : state.album ? state.album : state.axis === 'song' ? '전체 앨범' : '전체 믹스';
     if (state.mode === 'type' && !state.type) {
-      info.textContent = albTag + '유형을 먼저 골라 주세요.';
-    } else if (state.mode === 'beginner') {
-      info.textContent = albTag + '초보자 연습 · 쉬운 ' + pool.length + '문제 · 힌트와 해설 포함';
+      info.textContent = '유형을 먼저 골라 주세요';
     } else if (!pool.length) {
-      const dl = state.diff === 'all' ? '' : DIFF_LABEL[state.diff] + ' 난이도에는 ';
-      info.textContent = albTag + dl + '이 모드 문제가 없어요. 난이도나 모드를 바꿔 주세요.';
+      info.textContent = '이 조합엔 문제가 없어요 · 난이도를 바꿔 주세요';
       info.classList.add('warn');
     } else {
-      info.textContent = albTag + '이 모드 ' + pool.length.toLocaleString() + '문제 · 정복 ' + scopeMastered + '문제'
-        + (state.album && pool.length < state.len ? ' · 전체 ' + pool.length + '문제로 진행' : '');
+      info.textContent = what + ' · ' + n + '문제' + (pool.length < state.len ? ' (전부)' : '');
     }
+    $('start-tx').textContent = pool.length ? '퀴즈 시작' : '문제 없음';
+    renderTplList();
+    syncAxis();
     syncAlbumChip();
     $('start-btn').disabled = pool.length === 0;
     const note = state.mode === 'beginner' ? '쉬움 고정 · 단독곡 위주 · 객관식 + 힌트'
@@ -783,12 +780,14 @@
     const best = ls.get('best_' + state.mode + (state.diff === 'all' ? '' : '_' + state.diff), '0');
     const dname = state.mode === 'beginner' ? '초보자 연습 · '
       : state.diff === 'all' ? '' : DIFF_LABEL[state.diff] + ' · ';
-    $('hero-sub').textContent = '최고 ' + best + '점 · ' + dname + pool.length.toLocaleString() + '문제 풀 수 있어요.';
+    $('hero-sub').textContent = (Number(best) ? '이 설정 최고 ' + best + '점 · ' : '') + dname + '풀 수 있는 문제 ' + pool.length.toLocaleString() + '개 · 정복 ' + scopeMastered;
+    renderResumeBar();
     const nb = notebookCount();
     $('nb-count').textContent = nb;
     if ($('nb-open')) $('nb-open').disabled = false;
     const songs = Object.keys(SONG_STATS).length;
     if ($('songs-mini')) $('songs-mini').textContent = songs + '곡';
+    if ($('songs-mini-2')) $('songs-mini-2').textContent = songs + '곡';
     if ($('sug-mini')) $('sug-mini').textContent = '익명 게시판';
     syncHomeChips();
   }
@@ -825,14 +824,57 @@
     state.mode = mode;
     syncHomeChips();
   }
-  $('mode-grid').addEventListener('click', e => {
-    const b = e.target.closest('.mode-card');
-    if (!b) return;
-    setMode(b.dataset.mode);
-    if (state.mode === 'type') openSheet();
+  /* 들어가는 길은 하나만 고른다 — 바로 시작 / 곡으로 / 유형으로 */
+  function modeForAxis() {
+    if (state.axis === 'tpl') return state.mode === 'type' && state.type ? 'type' : 'tpl';
+    return 'mixed';
+  }
+  function setAxis(ax) {
+    if (state.mode === 'beginner') setMode('mixed');
+    state.axis = ax;
+    if (ax !== 'song') state.album = '';
+    if (ax !== 'tpl') state.type = null;
+    state.mode = modeForAxis();
     renderHome();
-    if (state.mode === 'beginner') startRound();  // 초보자 연습은 한 번에 바로 시작
+  }
+  function syncAxis() {
+    document.querySelectorAll('.axis-btn').forEach(b => {
+      const on = b.dataset.axis === state.axis;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.axis-panel').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== state.axis));
+    const th = $('type-hint');
+    if (th) th.textContent = state.mode === 'type' && state.type ? typeLabel(state.type) : '20가지';
+  }
+  function renderTplList() {
+    const box = $('tpl-list');
+    if (!box) return;
+    const base = diffPool();
+    const cnt = {}, done = {};
+    base.forEach(q => { const t = tplOf(q); cnt[t] = (cnt[t] || 0) + 1; if (isMastered(q.id)) done[t] = (done[t] || 0) + 1; });
+    box.innerHTML = TPL_KEYS.map(k => {
+      const on = state.mode === 'tpl' && state.tpl === k;
+      const n = cnt[k] || 0;
+      return '<button class="tpl-row' + (on ? ' is-on' : '') + '" type="button" data-tpl="' + k + '"' + (n ? '' : ' disabled') + '>' +
+        '<span class="tp-nm"><b>' + TPL[k].label + '</b><small>' + TPL[k].sub + '</small></span>' +
+        '<span class="tp-cnt"><b>' + (done[k] || 0) + '</b>/' + n + '</span></button>';
+    }).join('');
+  }
+  $('axis').addEventListener('click', e => {
+    const b = e.target.closest('.axis-btn');
+    if (b) setAxis(b.dataset.axis);
   });
+  $('tpl-list').addEventListener('click', e => {
+    const b = e.target.closest('.tpl-row');
+    if (!b || b.disabled) return;
+    state.tpl = b.dataset.tpl;
+    state.type = null;
+    state.mode = 'tpl';
+    renderHome();
+  });
+  $('type-open').onclick = () => openSheet();
+  $('songs-open-2').onclick = () => openSongs();
   $('diff-row').addEventListener('click', e => {
     const b = e.target.closest('.diff-btn');
     if (!b) return;
@@ -851,6 +893,7 @@
   });
   $('start-btn').onclick = () => {
     if (state.mode === 'beginner') { startRound(); return; }
+    state.mode = modeForAxis();
     if (state.mode === 'type' && !state.type) { openSheet(); return; }
     startRound();
   };
@@ -865,17 +908,19 @@
       byType[q.type] = (byType[q.type] || 0) + 1;
       if (isMastered(q.id)) doneBy[q.type] = (doneBy[q.type] || 0) + 1;
     });
-    const cats = { mc: '객관식', subj: '주관식', inter: '인터랙티브' };
     $('sheet-diff').textContent = state.diff === 'all' ? '· 전체 난이도' : '· ' + DIFF_LABEL[state.diff] + ' 난이도';
-    list.innerHTML = Object.keys(TYPES).map(t => {
-      const info = TYPES[t];
-      const n = byType[t] || 0;
-      const done = doneBy[t] || 0;
-      const off = n === 0;
-      return '<div class="type-row' + (off ? ' off' : '') + '" data-type="' + t + '"' + (off ? ' data-off="1"' : '') + '>' +
-        '<div><div class="tl">' + esc(info[0]) + '</div><div class="ts">' + cats[info[1]] + ' · ' + esc(info[2]) +
-        (off ? ' · 이 난이도엔 없음' : '') + '</div></div>' +
-        '<div class="cnt"><b>' + done + '</b>/' + n + '</div></div>';
+    list.innerHTML = TPL_KEYS.map(k => {
+      const types = Object.keys(TYPES).filter(t => tplOfType(t) === k);
+      return '<div class="type-grp">' + TPL[k].label + '<span>' + types.length + '개 유형</span></div>' + types.map(t => {
+        const info = TYPES[t];
+        const n = byType[t] || 0;
+        const done = doneBy[t] || 0;
+        const off = n === 0;
+        return '<div class="type-row' + (off ? ' off' : '') + '" data-type="' + t + '"' + (off ? ' data-off="1"' : '') + '>' +
+          '<div><div class="tl">' + esc(info[0]) + '</div><div class="ts">' + esc(info[2]) +
+          (off ? ' · 이 난이도엔 없음' : '') + '</div></div>' +
+          '<div class="cnt"><b>' + done + '</b>/' + n + '</div></div>';
+      }).join('');
     }).join('');
     $('sheet').classList.add('open');
     $('sheet-bg').classList.add('open');
@@ -891,8 +936,8 @@
     if (r.dataset.off === '1') return;
     state.type = r.dataset.type;
     state.mode = 'type';
-    document.querySelectorAll('.mode-card').forEach(x => x.classList.toggle('active', x.dataset.mode === 'type'));
-    $('type-hint').textContent = TYPES[state.type][0];
+    state.axis = 'tpl';
+    state.tpl = tplOfType(state.type);
     closeSheet();
     renderHome();
     startRound();
@@ -1080,7 +1125,9 @@
 
   function renderQuestion() {
     state.locked = false;
+    state.retry = false;
     const q = state.deck[state.idx];
+    saveResume(false);
     $('hud-q').textContent = 'Q ' + (state.idx + 1) + '/' + state.deck.length;
     $('hud-streak').textContent = 'STREAK ' + state.streak;
     $('hud-score').textContent = state.score + '점';
@@ -1138,7 +1185,7 @@
     area.innerHTML = '';
     const c = catOf(q);
 
-    if (q.type === 'ox') {
+    if (isOX(q)) {
       area.innerHTML = '<div class="ox-row">' +
         '<button class="ox-btn" data-v="O" type="button">O</button>' +
         '<button class="ox-btn" data-v="X" type="button">X</button></div>';
@@ -1169,13 +1216,24 @@
         '<button class="btn-ghost" id="order-clear" type="button">지우기</button></div>';
       setupOrder(area, q);
     } else {
-      area.innerHTML = '<input class="input" id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="정답 입력">' +
-        '<div class="actions"><button class="btn-primary" id="sub-submit" type="button">정답 확인</button></div>' +
+      area.innerHTML = '<div class="fill-dock" id="fill-dock">' +
+        '<input class="input" id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="정답 입력">' +
+        '<button class="btn-primary" id="sub-submit" type="button">확인</button></div>' +
+        '<p class="near-msg hidden" id="near-msg" role="status"></p>' +
         '<p class="hint">띄어쓰기·대소문자·철자가 조금 달라도 뉘앙스가 맞으면 정답이에요.</p>';
       const input = $('ans');
       $('sub-submit').onclick = () => finishText(input.value, q);
-      input.addEventListener('keydown', e => { if (e.key === 'Enter') finishText(input.value, q); });
-      setTimeout(() => { try { input.focus(); } catch (e) {} }, 60);
+      /* 한글 조합 중 Enter는 글자 확정용이라 제출하지 않는다 */
+      input.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+        e.preventDefault();
+        finishText(input.value, q);
+      });
+      input.addEventListener('focus', () => document.body.classList.add('typing'));
+      input.addEventListener('blur', () => setTimeout(() => {
+        if (document.activeElement !== input) document.body.classList.remove('typing');
+      }, 120));
+      setTimeout(() => { try { input.focus({ preventScroll: true }); } catch (e) {} }, 60);
     }
   }
 
@@ -1319,13 +1377,37 @@
     showFeedback(ok, false, q, '');
   }
 
+  /* 정답 기준(judge)은 그대로 두고, 그 바깥에 '아까움' 띠를 하나 더 둔다 —
+     조금 모자란 답이면 한 번 더 쓸 기회를 준다 */
+  function nearMiss(input, q) {
+    const u = norm(input);
+    if (u.length < 2) return false;
+    const cands = [q.answer].concat(q.accepted || []).map(norm).filter(Boolean);
+    for (const c of cands) {
+      const maxD = c.length <= 3 ? 1 : c.length <= 6 ? 2 : c.length <= 12 ? 3 : Math.min(6, Math.floor(c.length * 0.16));
+      const extra = Math.max(1, Math.ceil(c.length * 0.15));
+      if (c.length >= 3 && lev(u, c) <= maxD + extra) return true;
+      if (c.length >= 4 && c.indexOf(u) >= 0 && u.length >= c.length * 0.5) return true;
+      if (u.indexOf(c) >= 0 && c.length >= 3) return true;
+    }
+    return false;
+  }
   function finishText(val, q) {
     if (state.locked) return;
-    if (!String(val).trim()) { try { $('ans').focus(); } catch (e) {} return; }
-    const r = judge(val, q);
-    state.locked = true;
     const input = $('ans');
-    if (input) { input.disabled = true; input.classList.add(r.ok ? 'correct' : 'wrong'); }
+    if (!String(val).trim()) { try { input.focus(); } catch (e) {} return; }
+    const r = judge(val, q);
+    if (!r.ok && !state.retry && nearMiss(val, q)) {
+      state.retry = true;
+      const m = $('near-msg');
+      if (m) { m.textContent = '아까워요. 거의 맞았어요, 한 번만 더 써 보세요.'; m.classList.remove('hidden'); }
+      if (input) { input.classList.add('near'); try { input.focus(); input.select(); } catch (e) {} }
+      return;
+    }
+    state.locked = true;
+    const m = $('near-msg'); if (m) m.classList.add('hidden');
+    if (input) { input.disabled = true; input.classList.remove('near'); input.classList.add(r.ok ? 'correct' : 'wrong'); try { input.blur(); } catch (e) {} }
+    document.body.classList.remove('typing');
     const btn = $('sub-submit'); if (btn) btn.disabled = true;
     showFeedback(r.ok, r.fuzzy, q, val);
   }
@@ -1340,12 +1422,13 @@
       state.streak++;
       state.correct++;
       if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-      const pts = state.mode === 'beginner' ? beginnerPts() : (10 + Math.min(state.streak - 1, 10) * 2);
+      let pts = state.mode === 'beginner' ? beginnerPts() : (10 + Math.min(state.streak - 1, 10) * 2);
+      if (state.retry) pts = Math.ceil(pts / 2);  // 두 번째에 맞히면 절반
       state.score += pts;
       markMastered(q.id);
       const grad = graduateFromNotebook(q.id);
       if (grad) state.graduated++;
-      $('fb-head').innerHTML = (fuzzy ? '정답 인정 (+' + pts + ')' : '정답 (+' + pts + '점)') +
+      $('fb-head').innerHTML = (state.retry ? '두 번째에 정답 (+' + pts + '점)' : fuzzy ? '정답 인정 (+' + pts + ')' : '정답 (+' + pts + '점)') +
         (grad ? '<span class="nb-tag">오답노트 졸업</span>' : '');
       $('fb-head').style.color = 'var(--ok)';
     } else {
@@ -1358,7 +1441,7 @@
     $('hud-streak').textContent = 'STREAK ' + state.streak;
     $('hud-score').textContent = state.score + '점';
 
-    const isChoice = (q.type === 'ox') || catOf(q) === 'mc';
+    const isChoice = isOX(q) || catOf(q) === 'mc';
     if (q.type === 'order' && !ok) {
       const seqTxt = String(q.answer || '').split('|').map((t, i) => (i + 1) + ') ' + t).join('  ');
       $('fb-answer').textContent = '정답 순서 — ' + seqTxt;
@@ -1373,6 +1456,7 @@
     $('fb').classList.add('open');
     $('play-actions').classList.add('hidden');
     $('next-btn').textContent = state.idx + 1 >= state.deck.length ? '결과 보기' : '다음 문제 →';
+    saveResume(true);
     $('fb').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
@@ -1421,6 +1505,12 @@
   }
   function hintStepFor(q, step) {
     const ans = String(q.answer || '').trim();
+    if (q.type === 'ox_artist') {
+      const alb = albumOf(q.song), info = ALBUM_INFO[alb] || {};
+      if (step === 1) return '〈' + q.song + '〉의 원곡자를 먼저 떠올려 보세요.';
+      if (step === 2) return '수록: ' + (alb || '앨범 미상') + (info.year ? ' · ' + info.year + '년' : '');
+      return '정답은 ' + ans + '예요 · 원곡자는 ' + (q.artist || '') + ' — 이제 O / X 중에 골라요.';
+    }
     if (q.type === 'ox') {
       const alb = albumOf(q.song), info = ALBUM_INFO[alb] || {};
       if (step === 1) return '〈' + q.song + '〉' + (info.year ? ' · ' + info.year + '년' : '') + ' 곡이에요. 이 곡의 가사인지 떠올려 보세요.';
@@ -1450,7 +1540,7 @@
     if (state.qHints >= 3) { showToast('힌트는 문제마다 3번까지예요.'); return; }
     state.qHints++;
     state.hints++;
-    const msg = (catOf(q) === 'mc' && q.type !== 'ox') ? eliminateOneWrong(q) : hintStepFor(q, state.qHints);
+    const msg = (catOf(q) === 'mc' && !isOX(q)) ? eliminateOneWrong(q) : hintStepFor(q, state.qHints);
     state.qHintMsgs.push(msg);
     box.innerHTML = '<b>힌트 ' + state.qHints + '/3</b> · 이 문제 +' + beginnerPts() + '점' +
       state.qHintMsgs.map(m => '<br>· ' + esc(m)).join('');
@@ -1465,7 +1555,8 @@
     if (state.locked) return;
     const q = state.deck[state.idx];
     state.locked = true;
-    const input = $('ans'); if (input) { input.disabled = true; input.classList.add('wrong'); }
+    const input = $('ans'); if (input) { input.disabled = true; input.classList.add('wrong'); try { input.blur(); } catch (e) {} }
+    document.body.classList.remove('typing');
     document.querySelectorAll('.opt, .ox-btn').forEach(b => b.disabled = true);
     showFeedback(false, false, q, '', true);
   };
@@ -1473,10 +1564,70 @@
     showResult();
   };
 
+  /* ---------------- 이어서 풀기 — 풀던 판을 기기에 저장 ---------------- */
+  const RESUME_KEY = 'jq_resume';
+  function saveResume(answered) {
+    if (state.finished || !state.deck.length) return;
+    const data = {
+      v: 1, t: Date.now(), answered: !!answered,
+      mode: state.mode, diff: state.diff, len: state.len, type: state.type, tpl: state.tpl, axis: state.axis,
+      song: state.song, album: state.album,
+      ids: state.deck.map(q => q.id), idx: state.idx,
+      score: state.score, streak: state.streak, bestStreak: state.bestStreak, correct: state.correct,
+      results: state.results, wrong: state.wrong, newMastered: state.newMastered, graduated: state.graduated, hints: state.hints
+    };
+    try { localStorage.setItem(RESUME_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  function clearResume() { ls.del(RESUME_KEY); }
+  function readResume() {
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null'); } catch (e) { d = null; }
+    if (!d || d.v !== 1 || !Array.isArray(d.ids)) return null;
+    if (Date.now() - d.t > 14 * 864e5) { clearResume(); return null; }
+    const next = d.idx + (d.answered ? 1 : 0);
+    if (next >= d.ids.length) { clearResume(); return null; }
+    d.next = next;
+    return d;
+  }
+  function renderResumeBar() {
+    const bar = $('resume-bar');
+    if (!bar) return;
+    const d = readResume();
+    bar.classList.toggle('hidden', !d);
+    if (!d) return;
+    const prev = { mode: state.mode, tpl: state.tpl, type: state.type, song: state.song, album: state.album };
+    Object.assign(state, { mode: d.mode, tpl: d.tpl || 'pick', type: d.type, song: d.song, album: d.album });
+    const nm = modeName();
+    Object.assign(state, prev);
+    $('resume-meta').textContent = nm + ' · ' + d.ids.length + '문제 중 ' + d.next + '문제 풀었어요 · ' + d.score + '점';
+  }
+  function resumeRound() {
+    const d = readResume();
+    if (!d) { renderHome(); return; }
+    const byId = {};
+    QS.forEach(q => { byId[q.id] = q; });
+    const deck = d.ids.map(id => byId[id]).filter(Boolean);
+    if (!deck.length) { clearResume(); renderHome(); return; }
+    Object.assign(state, {
+      mode: d.mode, diff: d.diff, len: d.len, type: d.type, tpl: d.tpl || 'pick', axis: d.axis || 'quick',
+      song: d.song || '', album: d.album || '', deck: deck, idx: Math.min(d.next, deck.length - 1),
+      score: d.score, streak: d.streak, bestStreak: d.bestStreak, correct: d.correct,
+      results: d.results || [], wrong: d.wrong || [], newMastered: d.newMastered || 0, graduated: d.graduated || 0,
+      hints: d.hints || 0, finished: false, rankDone: false
+    });
+    ['view-home', 'view-result', 'view-rank', 'view-stats', 'view-songs', 'view-notebook', 'view-sug'].forEach(id => $(id).classList.add('hidden'));
+    $('view-play').classList.remove('hidden');
+    renderQuestion();
+  }
+  $('resume-go').onclick = resumeRound;
+  $('resume-drop').onclick = () => { clearResume(); renderHome(); };
+
   /* ---------------- result ---------------- */
   function showResult() {
     if (state.finished) return;
     state.finished = true;
+    clearResume();
+    document.body.classList.remove('typing');
     const answered = state.idx >= state.deck.length ? state.deck.length : state.idx + (state.locked ? 1 : 0);
     const acc = answered ? Math.round((state.correct / answered) * 100) : 0;
     const dk = state.diff === 'all' ? '' : '_' + state.diff;
@@ -1499,7 +1650,8 @@
     $('rank').textContent = 'RANK · ' + (state.diff === 'all' ? '전체 난이도' : (DIFF_LABEL[state.diff] || '') + ' 난이도') + ' · ' + modeName()
       + (state.mode !== 'album' && state.album ? ' · ' + state.album : '');
     $('result-sub').textContent = (state.diff === 'all' ? '전체' : DIFF_LABEL[state.diff]) + ' 난이도 · ' + pct + '% 정답 · 최고 기록 ' + Math.max(best, state.score) + '점 · 전체 정복 ' +
-      masteredCount() + '/' + TOTAL + (state.hints ? ' · 힌트 ' + state.hints + '회' : '') + (state.graduated ? ' · 오답노트 졸업 ' + state.graduated : '');
+      masteredCount() + '/' + TOTAL + (state.hints ? ' · 힌트 ' + state.hints + '회' : '') + (state.graduated ? ' · 오답노트 졸업 ' + state.graduated : '')
+      + (state.mode === 'song' && state.song ? ' · 〈' + state.song + '〉 정복 ' + songDone(state.song) + '/' + (SONG_STATS[state.song] ? SONG_STATS[state.song].total : 0) : '');
 
     if (state.wrong.length) {
       $('wrong-list').innerHTML = '<h4>틀린 문제</h4>' + state.wrong.slice(0, 8).map(w =>
@@ -1534,7 +1686,7 @@
     $('view-stats').classList.add('hidden');
     $('view-rank').classList.add('hidden');
     $('view-home').classList.remove('hidden');
-    if (state.mode !== 'beginner') setMode('mixed');
+    if (state.mode !== 'beginner') { setMode('mixed'); state.mode = modeForAxis(); }
     renderHome();
   };
 
@@ -1767,7 +1919,19 @@
       String(x.album).localeCompare(String(y.album))
     );
   }
+  function songDone(song) {
+    let n = 0;
+    for (let i = 0; i < QS.length; i++) if (QS[i].song === song && isMastered(QS[i].id)) n++;
+    return n;
+  }
+  let SONG_DONE = {};
+  function refreshSongDone() {
+    SONG_DONE = {};
+    QS.forEach(q => { if (isMastered(q.id)) SONG_DONE[q.song] = (SONG_DONE[q.song] || 0) + 1; });
+  }
   function songRowHTML(r, f, grouped) {
+    const dn = SONG_DONE[r.song] || 0;
+    const full = dn >= r.total;
     const counts = (f === 'all' ? ['easy', 'normal', 'hard'] : [f]).map(d =>
       '<span class="chip-cnt ' + d.charAt(0) + '">' + DIFF_LABEL[d].charAt(0) + ' ' + r.n[d] + '</span>').join('');
     const own = albumOwn(r.album);
@@ -1777,7 +1941,9 @@
       : '<div class="art">·</div>';
     return '<div class="song-row" data-album="' + esc(r.album) + '"' + (r.track ? ' data-track="' + r.track + '"' : '') + '>' +
       art +
-      '<div class="info"><div class="t">' + esc(r.song) + '</div><div class="a">' + esc(r.artist || 'JUSTHIS') + ' · ' + r.total + '문제</div>' + albumLine + '<div class="cs">' + counts + '</div></div>' +
+      '<div class="info"><div class="t">' + esc(r.song) + (full ? '<span class="sg-clear">완주</span>' : '') + '</div><div class="a">' + esc(r.artist || 'JUSTHIS') + ' · ' + r.total + '문제 · 정복 ' + dn + '/' + r.total + '</div>' + albumLine +
+      '<div class="sg-meter" aria-hidden="true"><i style="width:' + Math.round(dn / r.total * 100) + '%"></i></div>' +
+      '<div class="cs">' + counts + '</div></div>' +
       '<button class="go" data-song="' + esc(r.song) + '" type="button">풀기</button>' +
       '</div>';
   }
@@ -1808,6 +1974,7 @@
     document.querySelectorAll('.sk-btn').forEach(x => x.classList.toggle('on', x.dataset.k === songView.kind));
   }
   function renderSongs() {
+    refreshSongDone();
     const f = songView.filter, qq = norm(songView.q), mode = songView.sort, kind = songView.kind || 'all';
     syncSongTab();
     if (songView.tab === 'album') { renderAlbumList(f, qq); return; }
@@ -1967,6 +2134,7 @@
     if (state.mode === 'album') return '앨범 ' + (state.album || '');
     if (state.mode === 'beginner') return '초보자 연습';
     if (state.mode === 'type') return state.type ? typeLabel(state.type) : '유형 선택';
+    if (state.mode === 'tpl') return TPL[state.tpl].label;
     if (state.mode === 'subj') return '주관식 집중';
     if (state.mode === 'inter') return '인터랙티브';
     if (state.mode === 'mc') return '객관식';
@@ -2545,6 +2713,7 @@
       if (typeof closeAlbumSheet === 'function') closeAlbumSheet();
       hideAllViews();
       $('view-home').classList.remove('hidden');
+      if (['song', 'album', 'notebook'].indexOf(state.mode) >= 0) state.mode = modeForAxis();
       renderHome();
     },
     songs: function () { hideAllViews(); openSongs(); },
@@ -2575,6 +2744,18 @@
       if (ox.length && n <= 2) { e.preventDefault(); ox[n - 1].click(); }
     }
   });
+
+  /* ---------------- 모바일 키보드 — 입력칸과 확인 버튼이 키보드에 가리지 않게 ---------------- */
+  if (window.visualViewport) {
+    const vv = window.visualViewport;
+    const syncKb = () => {
+      const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      document.body.style.setProperty('--kb', kb + 'px');
+    };
+    vv.addEventListener('resize', syncKb);
+    vv.addEventListener('scroll', syncKb);
+    syncKb();
+  }
 
   /* ---------------- boot ---------------- */
   renderHome();
