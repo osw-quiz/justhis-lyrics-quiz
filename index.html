@@ -12,6 +12,21 @@
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/quiz.css?v=20261217o">
 <link rel="stylesheet" href="assets/hand.css?v=20261230a">
+<style>
+/* 오늘의 퀴즈 · 타임어택 · 서든데스 — 시작 버튼과 겨루지 않게 상자 없이 세로선으로만 나눈 한 줄 */
+.ch { margin-top: 26px; }
+.ch-hd { font-size: 13px; font-weight: 700; padding-bottom: 9px; border-bottom: 1px solid var(--hair); }
+.ch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ch-btn { padding: 14px 6px 14px 14px; text-align: left; color: var(--ink); background: none; border: 0; border-left: 1px solid var(--hair); border-radius: 0; cursor: pointer; }
+.ch-btn:first-child { padding-left: 0; border-left: 0; }
+.ch-btn b { display: block; font-size: 15px; font-weight: 700; letter-spacing: -.025em; }
+.ch-btn small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--dim); }
+.ch-btn:hover b { color: var(--accent-ink); }
+.ch + .packs { margin-top: 0; }
+/* 타임어택은 문제가 길어 화면을 내려도 남은 시간이 보이게 한다 */
+#view-play.timed .hud { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: 8px; }
+body[data-view="pc"] #view-play.timed .hud { top: var(--bar-h, 0px); }
+</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="저스디스 가사 퀴즈">
 <meta property="og:locale" content="ko_KR">
@@ -166,6 +181,14 @@
             <div class="sc-grid" id="start-row">
               <button class="start-btn" id="start-btn" type="button">퀴즈 시작</button>
               <button class="beg-btn" id="beg-open" type="button">초보자 연습</button>
+            </div>
+            <div class="ch">
+              <h3 class="ch-hd">설정 없이 바로 풀기</h3>
+              <div class="ch-grid" id="ch-row">
+                <button class="ch-btn" data-ch="daily" type="button"><b>오늘의 퀴즈</b><small id="ch-daily">매일 5문제</small></button>
+                <button class="ch-btn" data-ch="time" type="button"><b>타임어택</b><small id="ch-time">60초 객관식</small></button>
+                <button class="ch-btn" data-ch="sudden" type="button"><b>서든데스</b><small id="ch-sudden">틀리면 끝</small></button>
+              </div>
             </div>
             <div class="packs">
               <span>색 조합</span>
@@ -391,7 +414,7 @@
         <div class="tier-emb" id="tier-emb">🟤</div>
         <div class="tier-name" id="tier-name">브론즈</div>
         <div class="tier-tag" id="tier-tag">VVS 찍먹</div>
-        <div class="tier-score"><span id="score">0</span><small>점</small></div>
+        <div class="tier-score"><span id="score">0</span><small id="score-unit">점</small></div>
         <div class="tier-cmt" id="tier-cmt"></div>
         <div class="sum-chips" id="sum-chips"></div>
         <div class="grid-preview" id="grid-preview"></div>
@@ -401,7 +424,7 @@
       <div class="result-grid">
         <div class="rg"><b id="r-correct">0</b><span>정답</span></div>
         <div class="rg"><b id="r-streak">0</b><span>최대 연속</span></div>
-        <div class="rg"><b id="r-new">0</b><span>새로 정복</span></div>
+        <div class="rg"><b id="r-new">0</b><span id="r-new-lbl">새로 정복</span></div>
       </div>
       <button class="btn-primary" id="share-btn" type="button" style="width:100%;margin-top:14px">점수 자랑 복사</button>
       <div class="wrong-list" id="wrong-list"></div>
@@ -740,6 +763,9 @@
 
   /* ---------------- home render ---------------- */
   function renderHome() {
+    /* 도전 모드의 문제·결과 화면을 벗어났으면 타이머를 끄고 원래 고른 모드로 되돌린다 */
+    if (isChallenge() && $('view-play').classList.contains('hidden') && $('view-result').classList.contains('hidden')) leaveChallenge();
+    renderChallengeButtons();
     const m = masteredCount();
     const pct = Math.round((m / TOTAL) * 100);
     $('ring-pct').textContent = pct + '%';
@@ -1093,6 +1119,7 @@
     const bd = $('b-diff');
     bd.textContent = DIFF_LABEL[q.difficulty] || '보통';
     bd.className = 'badge diff d-' + q.difficulty;
+    syncChallengeHud();
 
     const lyr = $('q-lyric');
     const hasLyric = !!(q.lyric || '').trim();
@@ -1147,13 +1174,13 @@
         '<button class="ox-btn" data-v="X" type="button">X</button></div>';
       area.querySelectorAll('.ox-btn').forEach(b => b.onclick = () => finishChoice(b, b.dataset.v, q));
     } else if (c === 'mc') {
-      const opts = shuffle(q.choices || []);
+      const opts = mixFor(q, q.choices || []);
       area.innerHTML = '<div class="opts">' + opts.map((o, i) =>
         '<button class="opt" data-v="' + esc(o) + '" type="button"><span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<span>' + esc(o) + '</span></button>').join('') + '</div>';
       area.querySelectorAll('.opt').forEach(b => b.onclick = () => finishChoice(b, b.dataset.v, q));
     } else if (q.type === 'chips') {
-      const chips = shuffle(q.chips || []);
+      const chips = mixFor(q, q.chips || []);
       area.innerHTML = '<div class="build" id="build"><span class="ph">단어를 순서대로 눌러 보세요</span></div>' +
         '<div class="chips-wrap" id="chips">' + chips.map((w, i) =>
           '<button class="chip" data-i="' + i + '" type="button" aria-pressed="false">' + esc(w) + '</button>').join('') + '</div>' +
@@ -1162,7 +1189,7 @@
       setupChips(area, q, chips);
     } else if (q.type === 'order') {
       const items = q.items || [];
-      const order = shuffle(items.map((t, i) => i));
+      const order = mixFor(q, items.map((t, i) => i));
       area.innerHTML = '<div class="seq" id="seq"><span class="ph">아래 줄을 순서대로 탭하세요</span></div>' +
         '<div class="order-list" id="order-list">' + order.map((i, pos) =>
           '<button class="order-item" data-i="' + i + '" data-pos="' + pos + '" type="button" aria-pressed="false">' +
@@ -1315,6 +1342,7 @@
 
   function finishChoice(btn, val, q) {
     if (state.locked) return;
+    if (state.mode === 'time' && timeLeft() <= 0) { showResult(); return; }
     state.locked = true;
     const ok = norm(val) === norm(q.answer);
     document.querySelectorAll('.opt, .ox-btn').forEach(b => {
@@ -1351,7 +1379,7 @@
       markMastered(q.id);
       const grad = graduateFromNotebook(q.id);
       if (grad) state.graduated++;
-      $('fb-head').innerHTML = (fuzzy ? '정답 인정 (+' + pts + ')' : '정답 (+' + pts + '점)') +
+      $('fb-head').innerHTML = (isChallenge() ? (fuzzy ? '정답 인정' : '정답') : fuzzy ? '정답 인정 (+' + pts + ')' : '정답 (+' + pts + '점)') +
         (grad ? '<span class="nb-tag">오답노트 졸업</span>' : '');
       $('fb-head').style.color = 'var(--ok)';
     } else {
@@ -1363,6 +1391,11 @@
     }
     $('hud-streak').textContent = '연속 ' + state.streak;
     $('hud-score').textContent = state.score + '점';
+    if (isChallenge()) {
+      recordChallenge(q, ok);
+      syncChallengeHud();
+      if (state.mode === 'time') { nextTimed(ok, q); return; }
+    }
 
     const isChoice = isOX(q) || catOf(q) === 'mc';
     if (q.type === 'order' && !ok) {
@@ -1378,12 +1411,13 @@
     $('fb').dataset.state = ok ? 'ok' : 'bad';
     $('fb').classList.add('open');
     $('play-actions').classList.add('hidden');
-    $('next-btn').textContent = state.idx + 1 >= state.deck.length ? '결과 보기' : '다음 문제';
+    $('next-btn').textContent = state.idx + 1 >= state.deck.length || (state.mode === 'sudden' && !ok) ? '결과 보기' : '다음 문제';
     $('fb').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   $('next-btn').onclick = () => {
     if (state.finished) return;
+    if (state.mode === 'sudden' && state.wrong.length) { showResult(); return; }
     state.idx++;
     if (state.idx >= state.deck.length) showResult();
     else renderQuestion();
@@ -1483,6 +1517,7 @@
     showFeedback(false, false, q, '', true);
   };
   $('quit-btn').onclick = () => {
+    if (state.mode === 'daily') { quitDaily(); return; }
     showResult();
   };
 
@@ -1490,6 +1525,11 @@
   function showResult() {
     if (state.finished) return;
     state.finished = true;
+    if (isChallenge()) { showChallengeResult(); return; }
+    $('score-unit').textContent = '점';
+    $('r-new-lbl').textContent = '새로 정복';
+    $('again-btn').textContent = '같은 모드로 다시';
+    $('again-btn').classList.remove('hidden');
     const answered = state.idx >= state.deck.length ? state.deck.length : state.idx + (state.locked ? 1 : 0);
     const acc = answered ? Math.round((state.correct / answered) * 100) : 0;
     const dk = state.diff === 'all' ? '' : '_' + state.diff;
@@ -1520,6 +1560,12 @@
     } else {
       $('wrong-list').innerHTML = '';
     }
+    renderResultNotebook();
+    renderRankSubmit();
+    renderHome();
+  }
+
+  function renderResultNotebook() {
     const nbNow = notebookCount();
     $('result-extra').innerHTML = nbNow
       ? '<div class="nb-card" id="res-nb" type="button"><span class="em"></span>' +
@@ -1529,16 +1575,16 @@
         ? '<p class="hint" style="margin-top:10px;color:var(--ok);font-weight:700">오답노트 ' + state.graduated + '문제를 정복했어요.</p>'
         : '');
     if ($('res-nb')) $('res-nb').onclick = () => openNotebook();
-    renderRankSubmit();
-    renderHome();
   }
 
   $('again-btn').onclick = () => {
+    if (isChallenge()) { startChallenge(state.mode); return; }
     if (state.mode === 'notebook') startNotebookRound();
     else if (state.mode === 'song' && state.song) startSongRound(state.song);
     else startRound();
   };
   $('home-btn').onclick = () => {
+    leaveChallenge();
     $('view-result').classList.add('hidden');
     $('view-play').classList.add('hidden');
     $('view-notebook').classList.add('hidden');
@@ -1550,6 +1596,259 @@
     if (state.mode !== 'beginner') setMode('mixed');
     renderHome();
   };
+
+  /* ---------------- 오늘의 퀴즈 · 타임어택 · 서든데스 ----------------
+     기록은 새 저장 키(jq_*)만 쓰고, 온라인 랭킹에는 올리지 않는다. */
+  const CH_NAME = { daily: '오늘의 퀴즈', time: '타임어택', sudden: '서든데스' };
+  const CH_KEY = { daily: 'jq_daily', streak: 'jq_daily_streak', time: 'jq_time_best', sudden: 'jq_sudden_best' };
+  const DAILY_N = 5, TIME_MS = 60000, DAY_MS = 86400000, KST_MS = 9 * 3600000;
+  let timeEnd = 0, timeTick = null, timeNext = null, dailyTick = null;
+
+  function isChallenge() { return !!CH_NAME[state.mode]; }
+  function chBest(mode) { return Number(ls.get(CH_KEY[mode], '0')) || 0; }
+  function timeLeft() { return Math.max(0, timeEnd - Date.now()); }
+  function stopChallengeTimers() {
+    clearInterval(timeTick); clearTimeout(timeNext); clearInterval(dailyTick);
+    timeTick = timeNext = dailyTick = null;
+    $('view-play').classList.remove('timed');
+    $('play-sug').classList.remove('hidden');
+  }
+  function leaveChallenge() {
+    stopChallengeTimers();
+    if (isChallenge()) state.mode = state.chPrev || 'mixed';
+  }
+
+  /* 한국 시간 날짜를 1970년부터 센 날수로 바꾼다 — 기기 시간대와 상관없이 같다 */
+  function kstDay() { return Math.floor((Date.now() + KST_MS) / DAY_MS); }
+  function dayLabel(day) { const d = new Date(day * DAY_MS); return (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일'; }
+  function untilNextDay() {
+    const s = Math.ceil((DAY_MS - (Date.now() + KST_MS) % DAY_MS) / 1000);
+    return Math.floor(s / 3600) + '시간 ' + Math.floor(s / 60) % 60 + '분 ' + s % 60 + '초';
+  }
+  function hash32(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+    h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+    h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  /* 씨앗이 같으면 누구에게나 같은 순서 */
+  function seededOrder(list, seed, keyOf) {
+    return list.map((v, i) => ({ v: v, i: i, h: hash32(seed + ':' + keyOf(v, i)) }))
+      .sort((a, b) => (a.h - b.h) || (a.i - b.i)).map(x => x.v);
+  }
+  function mixFor(q, list) {
+    return state.mode === 'daily' ? seededOrder(list, state.chDay + ':' + q.id, (v, i) => i) : shuffle(list);
+  }
+
+  /* 오늘의 퀴즈 저장값 { day, ids: [문제 id 5개], r: [1 또는 0, …] } — r이 다 차면 그날은 끝 */
+  function loadDaily() {
+    try {
+      const v = JSON.parse(ls.get(CH_KEY.daily, 'null'));
+      if (v && typeof v.day === 'number' && Array.isArray(v.ids) && v.ids.length && Array.isArray(v.r)) return v;
+    } catch (e) {}
+    return null;
+  }
+  function dailyDone(rec) { return !!rec && rec.r.length >= rec.ids.length; }
+  function loadDailyStreak() {
+    try {
+      const v = JSON.parse(ls.get(CH_KEY.streak, 'null'));
+      if (v && typeof v.last === 'number' && typeof v.n === 'number') return v;
+    } catch (e) {}
+    return { last: -1, n: 0 };
+  }
+  /* 어제나 오늘 푼 기록이 있어야 연속이 살아 있다 */
+  function dailyStreak() {
+    const v = loadDailyStreak();
+    return v.last === kstDay() || v.last === kstDay() - 1 ? v.n : 0;
+  }
+  function bumpDailyStreak(day) {
+    const v = loadDailyStreak();
+    if (v.last >= day && v.last <= kstDay()) return;   // 기기 시계가 앞서 있던 날의 기록은 무시한다
+    ls.set(CH_KEY.streak, JSON.stringify({ last: day, n: v.last === day - 1 ? v.n + 1 : 1 }));
+  }
+
+  function startChallenge(mode) {
+    hideAllViews();
+    let deck, past = [];
+    if (mode === 'daily') {
+      const day = kstDay();
+      let rec = loadDaily();
+      const byId = {};
+      QS.forEach(q => { byId[q.id] = q; });
+      if (!rec || rec.day !== day || (!dailyDone(rec) && rec.ids.some(id => !byId[id]))) {
+        rec = { day: day, ids: seededOrder(QS, 'daily:' + day, q => q.id).slice(0, DAILY_N).map(q => q.id), r: [] };
+      }
+      state.chDay = day;
+      deck = rec.ids.map(id => byId[id]);
+      past = rec.r;
+    } else {
+      deck = shuffle(QS.filter(q => catOf(q) === 'mc'));
+    }
+    state.chPrev = state.mode;
+    state.mode = mode;
+    state.chBest = mode === 'daily' ? 0 : chBest(mode);
+    state.deck = deck;
+    state.idx = past.length;
+    state.score = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0;
+    state.wrong = []; state.results = [];
+    state.newMastered = 0; state.graduated = 0; state.hints = 0;
+    state.finished = false; state.rankDone = false;
+    /* 오늘의 퀴즈를 풀다 나갔으면 푼 데까지 되살린다 */
+    past.forEach((v, i) => {
+      const q = deck[i];
+      state.results.push(!!v);
+      if (v) {
+        state.correct++; state.streak++;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+      } else {
+        state.streak = 0;
+        if (q) state.wrong.push({ id: q.id, song: q.song, answer: q.answer, type: q.type });
+      }
+    });
+    if (state.idx >= deck.length) {
+      showResult();
+    } else {
+      $('view-play').classList.remove('hidden');
+      if (mode === 'time') startClock();
+      renderQuestion();
+    }
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+  }
+
+  function startClock() {
+    const bar = document.querySelector('.bar');
+    if (bar) document.body.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+    $('view-play').classList.add('timed');
+    $('play-sug').classList.add('hidden');   // 제보 화면에 다녀오는 동안 시간이 흐르지 않게 감춘다
+    timeEnd = Date.now() + TIME_MS;
+    timeTick = setInterval(() => {
+      if (state.mode !== 'time' || $('view-play').classList.contains('hidden')) { stopChallengeTimers(); return; }
+      if (timeLeft() <= 0) { showResult(); return; }
+      syncChallengeHud();
+    }, 100);
+  }
+  /* 타임어택은 답을 고르면 맞고 틀림만 보여 주고 바로 다음 문제로 넘어간다 */
+  function nextTimed(ok, q) {
+    document.querySelectorAll('.opt').forEach(b => { if (norm(b.dataset.v) === norm(q.answer)) b.classList.add('correct'); });
+    timeNext = setTimeout(() => {
+      state.idx++;
+      if (state.idx >= state.deck.length) showResult();
+      else renderQuestion();
+    }, ok ? 350 : 1000);
+  }
+  function syncChallengeHud() {
+    if (!isChallenge()) return;
+    const no = $('hud-q'), sc = $('hud-score'), fill = $('bar-fill');
+    if (state.mode === 'time') {
+      no.innerHTML = '남은 시간 <b>' + Math.ceil(timeLeft() / 1000) + '</b>초';
+      sc.textContent = '정답 ' + state.correct;
+      fill.style.width = (timeLeft() / TIME_MS * 100) + '%';
+    } else if (state.mode === 'sudden') {
+      const best = Math.max(state.chBest, state.bestStreak);
+      no.textContent = (state.idx + 1) + '번째 문제';
+      sc.textContent = '최고 ' + best;
+      fill.style.width = (best ? state.bestStreak / best * 100 : 0) + '%';
+    } else {
+      sc.textContent = '정답 ' + state.correct;
+    }
+  }
+  /* 답할 때마다 바로 저장한다 — 창을 닫아도 그때까지의 기록이 남는다 */
+  function recordChallenge(q, ok) {
+    if (state.mode === 'daily') {
+      const cur = loadDaily();
+      if (cur && ((cur.day > state.chDay && cur.day <= kstDay()) || (cur.day === state.chDay && cur.r.length >= state.results.length))) return;
+      const rec = { day: state.chDay, ids: state.deck.map(x => x.id), r: state.results.map(v => (v ? 1 : 0)) };
+      ls.set(CH_KEY.daily, JSON.stringify(rec));
+      if (dailyDone(rec)) bumpDailyStreak(state.chDay);
+      return;
+    }
+    const n = state.mode === 'time' ? state.correct : state.bestStreak;
+    if (n > chBest(state.mode)) ls.set(CH_KEY[state.mode], String(n));
+  }
+  function quitDaily() {
+    $('view-play').classList.add('hidden');
+    $('view-home').classList.remove('hidden');
+    renderHome();
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+    if (state.results.length) showToast('푼 데까지 저장했어요. 오늘 안에 이어서 풀 수 있어요.');
+  }
+
+  function showChallengeResult() {
+    stopChallengeTimers();
+    const mode = state.mode, daily = mode === 'daily', answered = state.results.length;
+    const value = mode === 'sudden' ? state.bestStreak : state.correct;
+    const best = Math.max(state.chBest, value);
+    const pct = answered ? Math.round((state.correct / answered) * 100) : 0;
+    $('view-play').classList.add('hidden');
+    $('view-result').classList.remove('hidden');
+    $('tier-card').className = 'tier-card tier-challenger';
+    $('tier-emb').textContent = '';
+    $('confetti').innerHTML = '';
+    $('grid-preview').textContent = '';
+    $('tier-name').textContent = CH_NAME[mode];
+    $('tier-tag').textContent = daily ? dayLabel(state.chDay) : mode === 'time' ? '60초 객관식' : '한 번 틀리면 끝';
+    $('score-unit').textContent = daily ? '/ ' + state.deck.length : mode === 'time' ? '개' : '연속';
+    countUp($('score'), value);
+    $('new-best').classList.toggle('on', !daily && value > state.chBest);
+    $('tier-cmt').textContent = '최고 기록 ' + best + (mode === 'time' ? '개' : '연속');
+    $('sum-chips').innerHTML = '<span class="sum-chip">정답률 ' + pct + '%</span>' +
+      '<span class="sum-chip">' + answered + '문제</span>';
+    $('rank').textContent = '';
+    $('result-sub').textContent = daily
+      ? '오늘 기록은 저장됐어요. 새 문제는 한국 시간 자정에 열려요.'
+      : '이 모드의 기록은 이 기기에만 저장돼요.';
+    $('r-correct').textContent = state.correct + '/' + answered;
+    $('r-streak').textContent = state.bestStreak;
+    $('r-new').textContent = daily ? dailyStreak() + '일' : state.newMastered;
+    $('r-new-lbl').textContent = daily ? '연속 참여' : '새로 정복';
+    $('wrong-list').innerHTML = state.wrong.length
+      ? '<h4>틀린 문제</h4>' + state.wrong.slice(0, 8).map(w =>
+        '<div class="wl">' + esc(w.song) + ' — <b>' + esc(w.type === 'order' ? String(w.answer).split('|').join(' → ') : w.answer) + '</b></div>').join('')
+      : '';
+    renderResultNotebook();
+    $('rank-submit').innerHTML = '';
+    $('again-btn').textContent = daily ? '새 문제 풀기' : '같은 모드로 다시';
+    $('again-btn').classList.toggle('hidden', daily);
+    if (daily) {
+      const tick = () => {
+        const open = kstDay() > state.chDay;
+        $('tier-cmt').textContent = open ? '새 문제가 열렸어요.' : '다음 문제까지 ' + untilNextDay();
+        $('again-btn').classList.toggle('hidden', !open);
+        if (open) clearInterval(dailyTick);
+      };
+      dailyTick = setInterval(() => {
+        if (state.mode !== 'daily' || $('view-result').classList.contains('hidden')) { clearInterval(dailyTick); return; }
+        tick();
+      }, 1000);
+      tick();
+    }
+    renderHome();
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+  }
+
+  function renderChallengeButtons() {
+    const rec = loadDaily(), today = !!rec && rec.day === kstDay(), n = dailyStreak();
+    $('ch-daily').textContent = today && dailyDone(rec) ? '오늘 완료 ' + rec.r.filter(Boolean).length + '/' + rec.ids.length
+      : today && rec.r.length ? '이어서 ' + rec.r.length + '/' + rec.ids.length
+      : n ? n + '일 연속' : '매일 5문제';
+    $('ch-time').textContent = chBest('time') ? '최고 ' + chBest('time') + '개' : '60초 객관식';
+    $('ch-sudden').textContent = chBest('sudden') ? '최고 ' + chBest('sudden') + '연속' : '틀리면 끝';
+  }
+  function challengeShareText() {
+    const answered = state.results.length, head = '저스디스 가사 퀴즈\n' + CH_NAME[state.mode];
+    if (state.mode === 'daily') {
+      return head + ' · ' + dayLabel(state.chDay) + '\n정답 ' + state.correct + '/' + answered + ' · 연속 참여 ' + dailyStreak() + '일\n' +
+        state.results.map(v => (v ? 'O' : 'X')).join(' ');
+    }
+    return head + '\n' + (state.mode === 'time'
+      ? '60초에 정답 ' + state.correct + '개 · 최대 연속 ' + state.bestStreak
+      : '연속 정답 ' + state.bestStreak + '개');
+  }
+  $('ch-row').addEventListener('click', e => {
+    const b = e.target.closest('.ch-btn');
+    if (b) startChallenge(b.dataset.ch);
+  });
 
   /* ---------------- notebook bindings ---------------- */
   $('nb-open').onclick = openNotebook;
@@ -1609,6 +1908,9 @@
       const v = Number(ls.get('best_' + mo[0] + di[0], '0'));
       if (v > 0) rows.push('<div class="rec-row"><span>' + mo[1] + ' · ' + di[1] + ' 난이도</span><b>' + v + '점</b></div>');
     }));
+    [['daily', dailyStreak(), '일'], ['time', chBest('time'), '개'], ['sudden', chBest('sudden'), '연속']].forEach(x => {
+      if (x[1] > 0) rows.push('<div class="rec-row"><span>' + CH_NAME[x[0]] + (x[0] === 'daily' ? ' · 연속 참여' : '') + '</span><b>' + x[1] + x[2] + '</b></div>');
+    });
     $('stats-records').innerHTML = rows.length ? rows.join('') : '<p class="hint">아직 점수 기록이 없어요.</p>';
     $('stats-ladder').innerHTML = TIERS.map(x =>
       '<div class="tr' + (x.key === t.key && topPct > 0 ? ' now' : '') + '"><span>' + x.name + '</span>' +
@@ -1986,6 +2288,7 @@
     return '전체 믹스';
   }
   function buildShareText() {
+    if (isChallenge()) return challengeShareText();
     const answered = state.results.length || 0;
     const pct = resultPct();
     const t = tierOf(pct);
@@ -2462,7 +2765,7 @@
     if (viewBtn) viewBtn.onclick = function () { openRank(state.diff, 'result'); };
   }
   function submitScore() {
-    if (state.rankDone) return;
+    if (state.rankDone || isChallenge()) return;
     const nickEl = $('rs-nick'), send = $('rs-send'), msg = $('rs-msg');
     const answered = state.results.length || 0;
     if (!answered) return;
@@ -2552,6 +2855,7 @@
   /* 화면 이동 훅 — 헤더 바·모바일 탭바가 같은 화면 전환을 쓴다.
      어느 화면에서든 먼저 모든 뷰를 닫아 두 개가 겹쳐 보이는 일이 없게 한다. */
   function hideAllViews() {
+    leaveChallenge();
     ['home', 'play', 'result', 'songs', 'notebook', 'stats', 'rank', 'sug'].forEach(function (v) {
       var el = $('view-' + v); if (el) el.classList.add('hidden');
     });
